@@ -9,7 +9,7 @@ from datetime import datetime
 from fastapi import APIRouter, HTTPException
 
 from ..net.facts import compare
-from ..net.live import key, runs, snapshot
+from ..net.live import VERY_LATE, key, runs, snapshot
 from ..net.policies import RULE
 from ..net.sim import AWAY, DONE, RUN, WAIT
 from ..net.world import world
@@ -93,18 +93,20 @@ def match(code: str, rows: list[dict]) -> int:
     """Join a station's real report to our trains, by number and booked time at that station."""
     w, (now, weekday, t0) = world(), clock()
     s, today, by = w.code[code], day_key(t0), {}
-    for t, shift in runs(weekday, now):
+    for t, shift in runs(weekday, now, VERY_LATE):
         for c, arr, dep, _ in t["path"]:
             if c == code:
                 for number in [t["id"], *t["also"]]:
                     by.setdefault(number, []).append((dep + shift, t, shift))
     found = 0
     for r in rows:
-        best = None
+        best, told = None, r.get("expected")
+        told = told and (told[0] - today) * 1440 + told[1]          # the exact time tells yesterday's train from today's, however late
         for due, t, shift in by.get(r["number"], ()):
             off = abs((due - r["booked"] + 720) % 1440 - 720)
-            if off <= 45 and abs(due + r["late"] - now) <= 420:
-                best = min(best or (1e9,), (abs(due + r["late"] - now), t["id"], t["part"], shift))
+            far = abs(due + r["late"] - (now if told is None else told))
+            if off <= 45 and far <= (420 if told is None else 90):
+                best = min(best or (1e9,), (far, t["id"], t["part"], shift))
         if best:
             found += 1
             known[(best[1], best[2], today + best[3] // 1440)] = {

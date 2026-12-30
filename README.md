@@ -6,7 +6,7 @@
 ![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
 ![agents: 1 master, 4 zones](https://img.shields.io/badge/agents-1_master_%2B_4_zones-b9a5f0?style=for-the-badge&labelColor=0d1216)
 ![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
-![tests: 124 passing](https://img.shields.io/badge/tests-124_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
+![tests: 125 passing](https://img.shields.io/badge/tests-125_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
 
 ### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/) &nbsp;|&nbsp; [Meet the agent team](https://saiadithya-k.github.io/rail-copilot/#/agents)
 
@@ -226,7 +226,7 @@ web_demo/                runs the same Python inside the browser
 scripts/                 build the data, train, test and draw
 models/                  trained agents
 results/                 every table and chart in this README
-tests/                   124 automated tests
+tests/                   125 automated tests
 docs/                    assumptions, research, interview notes, version 1
 ```
 
@@ -234,7 +234,7 @@ docs/                    assumptions, research, interview notes, version 1
 
 ## Limits
 
-- **Real delays are not proven yet.** The RailRadar connection is tested only with made-up answers in the format of its documentation, not with a working key.
+- Real delays have been checked with one real station answer so far. The free plan covers only a few stations at a time, so most trains are shown on time until a report arrives.
 - The agents give advice. They control nothing.
 - Freight, delays and weather are simulated. Real delay records could change the ranking.
 - Station layouts and most running-time margins are assumed. Conflicts inside large junctions are not modelled.

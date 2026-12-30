@@ -128,6 +128,15 @@ def minute(text) -> int | None:
     return int(m[1]) * 60 + int(m[2]) if m else None
 
 
+def moment(text) -> tuple[int, int] | None:
+    """(day number, minute) in Indian time, from a time such as 2026-12-31T09:10:00+05:30."""
+    try:
+        t = datetime.fromisoformat(text).astimezone(IST)
+    except (TypeError, ValueError):
+        return None
+    return t.toordinal(), t.hour * 60 + t.minute
+
+
 def read_board(body: dict) -> list[dict]:
     """Keep only what we use. Trains without a live report are left out, never guessed."""
     out = []
@@ -140,6 +149,7 @@ def read_board(body: dict) -> list[dict]:
             continue
         if kind != "cancelled" and not isinstance(late, (int, float)):
             continue
-        out.append({"number": str(train["number"]), "booked": booked, "late": max(0, round(late or 0)),
+        times = [now.get(k) for k in ("expectedDepartureTime", "expectedArrivalTime", "actualDepartureTime", "actualArrivalTime")]
+        out.append({"expected": next((e for e in map(moment, times) if e), None), "number": str(train["number"]), "booked": booked, "late": max(0, round(late or 0)),
                     "cancelled": kind == "cancelled", "platform": str(stop.get("platform") or "")})
     return out

@@ -1,5 +1,6 @@
 """The live page: real clock, honest labels, and a feed that never overspends."""
 import json
+from pathlib import Path
 from email.message import Message
 from io import BytesIO
 
@@ -13,6 +14,8 @@ from railcopilot.net.world import world
 from railcopilot.web import now as live
 from railcopilot.web.feed import Feed, FeedError, minute, read_board
 from railcopilot.web.server import app
+
+ROOT = Path(__file__).resolve().parents[1]
 
 web = TestClient(app)
 
@@ -127,3 +130,31 @@ def test_the_next_hour(feed):
     for c in r["choices"]:
         assert r["minute"] <= c["at"] <= r["minute"] + 61 and len(c["options"]) >= 2
     assert web.get("/api/now/ahead/NOWHERE").status_code == 404 and world()
+
+
+def test_real_answer_for_a_very_late_train():
+    """The first real answer, 31 December 2026 at 00:56: a train due at 03:20 and expected at 09:10. The app once ignored it."""
+    import os, subprocess, sys
+    if not (ROOT / "data/south/trains.json.gz").exists():
+        pytest.skip("needs the five-state data")
+    code = '''
+from datetime import datetime
+from railcopilot.web import now as live, server as S
+from railcopilot.web.feed import IST, read_board
+from railcopilot.net.live import snapshot
+rows = read_board({"data": {"trains": [{"train": {"number": "12839"}, "stop": {"arrival": "03:20", "departure": None, "platform": "5"},
+    "live": {"type": "upcoming", "startDate": "2026-12-29", "expectedArrivalTime": "2026-12-31T09:10:00+05:30", "delayMinutes": 350}}]}})
+for minute in (56, 500):                                    # five hours after its booked end it is still on the line
+    live.known.clear()
+    live.clock = lambda: (minute, 3, datetime(2026, 12, 31, minute // 60, minute % 60, tzinfo=IST))
+    assert live.match("MAS", rows) == 1
+    (k, r), = live.current().items()
+    assert k[0] == "12839" and r["late"] == 350
+    sim = snapshot(minute, 3, {k: 350})
+    train, = [i for i, t in enumerate(sim.day.trains) if t.service["key"] == k]
+    assert sim.status[train] != 3 and sim.exit[train] is None
+    if minute == 500:
+        assert S.world().stations[sim.day.trains[train].path[sim.pos[train]]]["lat"] < 14.2      # close to Chennai
+'''
+    run = subprocess.run([sys.executable, "-W", "ignore", "-c", code], cwd=ROOT, env={**os.environ, "RAIL_REGION": "south"}, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr[-1500:]

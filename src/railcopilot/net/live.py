@@ -27,13 +27,16 @@ def key(service: dict, shift: int) -> tuple:
     return service["id"], service["part"], shift
 
 
-def runs(weekday: int, now: int):
+VERY_LATE = 900         # minutes: a train this late can still be on the line, if a real report says so
+
+
+def runs(weekday: int, now: int, back: int = 300):
     """Trains that can be on the line around now: yesterday's, today's and early tomorrow's."""
     for shift, day in ((-1440, weekday - 1), (0, weekday), (1440, weekday + 1)):
         for t in world().services:
             if day % 7 in t["days"]:
                 first, last = t["path"][0][2] + shift, t["path"][-1][1] + shift
-                if last > now - 300 and first < now + 240:
+                if last > now - back and first < now + 240:
                     yield t, shift
 
 
@@ -41,9 +44,9 @@ def snapshot(now: int, weekday: int, delays: dict | None = None, cancelled: froz
     """The state of the railway at minute `now` (0 = midnight today). delays: key -> minutes late."""
     w, delays = world(), delays or {}
     trains = []
-    for t, shift in runs(weekday, now):
+    for t, shift in runs(weekday, now, VERY_LATE):
         k = key(t, shift)
-        if k in cancelled:
+        if k in cancelled or (k not in delays and t["path"][-1][1] + shift <= now - 300):
             continue
         stops = [(w.code[c], a + shift, d + shift) for c, a, d, _ in t["path"]]
         trains.append(build(w, t["id"], t["name"], t["cls"], stops, delays.get(k, 0), NoLuck, {**t, "key": k}))
