@@ -98,29 +98,7 @@ because the 2026 data marks them as withdrawn or renumbered.
 
 ## How it works
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#0d1216","primaryTextColor":"#f6efe0","primaryBorderColor":"#ffb52e","lineColor":"#4fb0f5","fontSize":"15px"}}}%%
-flowchart LR
-  T["Two timetable<br/>copies"] --> N["Network and<br/>every train"]
-  N --> S["Simulator"]
-  K["Safety and<br/>deadlock checks"] --> S
-  S -->|safe moves only| A["Learning agent"]
-  A --> C["What-if check"]
-  C --> P["Simulator page"]
-  S --> M["Monitor page"]
-  N --> L["Live page"]
-  F["Real delays<br/>RailRadar"] --> L
-  F --> M
-  A --> L
-  R["Railway rules"] --> X["Explanation<br/>checked by code"]
-  C --> X --> P
-  classDef hot fill:#ffb52e,stroke:#0d1216,color:#0d1216,font-weight:bold
-  classDef page fill:#1a5fa8,stroke:#0d1216,color:#ffffff,font-weight:bold
-  classDef safe fill:#1f7a45,stroke:#0d1216,color:#ffffff,font-weight:bold
-  class A hot
-  class P,M,L page
-  class K,X safe
-```
+![How it works. The timetable becomes a network and a simulator. The simulator, guarded by safety checks, asks the learning agent, whose proposal is tested in a copy, explained with the matching railway rule, and shown to the controller. The live and monitor pages also use real delays.](docs/images/how_it_works.png)
 
 1. **Simulate.** Trains leave, stop, wait and cross on single, double and four-track lines, with station lines and two-minute gaps.
 2. **Learn.** At a choice, the simulator tries every option in a copy of the nearby railway and measures the delay. A small neural network learns to
