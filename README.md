@@ -21,6 +21,10 @@ choices, and shows the advice, its reasons and its cost to a human who stays in 
 
 ## See it
 
+### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/)
+
+It runs entirely in your browser, with invented trains on lines between real towns. The first visit downloads about 10 MB. The full version, with the public timetable of five states, runs on your own computer.
+
 ![A tour of the simulator, the monitor and the live page](docs/images/tour.gif)
 
 | Page | Who it is for | What it does |
@@ -120,6 +124,7 @@ because the 2026 data marks them as withdrawn or renumbered.
 | Delay prediction (version 1) | Graph neural network in PyTorch, compared with boosted trees in scikit-learn | Mean error 5.55 minutes against 7.42 |
 | Network building | NetworkX, Shapely | Routes, borders and distances |
 | Server | FastAPI, Uvicorn | Serves the three pages and their data |
+| Live demo | Pyodide, GitHub Pages | The same Python code runs in the browser, so there is no server to pay for or wake up |
 | Pages | Plain JavaScript, Canvas, CSS | No framework and no build step |
 | Explanations | Rule search in plain Python, Llama 3.1 8B through Ollama | Runs on your own computer, free |
 | Real delays | RailRadar API | One question covers every train due at a big station |
