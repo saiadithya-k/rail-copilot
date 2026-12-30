@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail co-pilot, live demo</title>
+<meta name="description" content="Who goes first when two trains want the same track? Try the simulator with invented trains.">
+<style>
+@font-face { font-family: "Anek"; src: url(static/anek-tamil-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+* { margin: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #0d1216; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; }
+iframe.on { opacity: 1; }
+#wait { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; font: 400 18px/1.45 Anek, system-ui, sans-serif; color: #f6efe0; }
+#wait h1 { font-size: 40px; font-stretch: 85%; line-height: 1.1; max-width: 17ch; }
+#wait p { margin-top: 14px; max-width: 46ch; color: #a9b8bf; }
+#wait #now { color: #ffb52e; font-weight: 600; }
+#line { height: 6px; margin-top: 26px; background: #22313a; border-radius: 3px; overflow: hidden; }
+#line i { display: block; height: 100%; width: 8%; background: #ffb52e; border-radius: 3px; transition: width 6s ease-out; }
+#wait a { color: #ffb52e; }
+@media (prefers-reduced-motion: reduce) { #line i { transition: none; } }
+</style>
+</head>
+<body>
+<div id="wait">
+  <h1>Two trains, one track. Who goes first?</h1>
+  <p>This demo runs a day on a railway with invented trains. The first visit downloads about 10 MB, and later visits open faster.</p>
+  <div id="line"><i></i></div>
+  <p id="now" role="status">Starting</p>
+</div>
+<iframe id="view" title="Rail co-pilot demo"></iframe>
+<script>
+const view = document.getElementById("view"), note = document.getElementById("now"), bar = document.querySelector("#line i");
+const worker = new Worker("worker.js", { type: "module" }), open = new Map(); let n = 0;
+window.ask = (method, path, query, body) => new Promise(done => { open.set(++n, done); worker.postMessage({ id: n, method, path, query, body }); });
+const PAGES = { "/": "simulator.html", "/monitor": "monitor.html", "/live": "live.html" };
+window.go = (link, keep) => {
+  const u = new URL(link, "http://demo"), page = PAGES[u.pathname]; if (!page) return;
+  view.contentWindow.location.replace(page + u.search);
+  if (!keep) history.pushState(link, "", "#" + link);
+};
+const here = () => location.hash.startsWith("#/") ? location.hash.slice(1) : "/";
+addEventListener("popstate", () => go(here(), true));
+view.onload = () => { if (view.contentWindow.location.href !== "about:blank") { view.classList.add("on"); document.title = view.contentDocument.title; view.focus(); } };
+const stop = text => { note.innerHTML = ""; note.append(text + " "); const a = document.createElement("a"); a.href = "https://github.com/saiadithya-k/rail-copilot"; a.textContent = "See pictures and a video instead"; note.append(a); };
+worker.onerror = () => stop("The demo could not start in this browser.");
+worker.onmessage = ({ data: m }) => {
+  if (m.say) { note.textContent = m.say; bar.style.width = m.say.startsWith("Load") ? "70%" : "95%"; }
+  else if (m.ready) go(here(), true);
+  else if (m.failed) { console.error(m.failed); stop("The demo could not start. Check your connection and reload."); }
+  else { open.get(m.id)?.(m); open.delete(m.id); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network monitor</title>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/monitor.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121619'/%3E%3Cpath d='M6 22V14M13 22V8M20 22v-5M27 22V11' stroke='%23ffb52e' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+<body class="monitor is-sample">
+<p id="sample">Demo with invented trains. <a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>
+<script src="page.js"></script>
+<header>
+  <div id="when"><b id="time">00:00</b><span id="date"></span></div>
+  <div id="source" role="group" aria-label="What to watch">
+    <button data-s="day" aria-pressed="true">Simulated day</button><button data-s="now" aria-pressed="false">Right now</button>
+  </div>
+  <button id="run" class="plain"></button>
+  <nav aria-label="Pages"><a href="/">Simulator</a><a href="/live">Live map</a></nav>
+</header>
+<main>
+  <section id="summary" aria-live="polite"><h1 id="head">Loading the network</h1><p id="sub"></p><div id="share"></div><ul id="key"></ul></section>
+  <section id="attention"><div class="top"><h2>Needs attention</h2><button id="clear" hidden></button></div><div id="alerts"></div></section>
+  <div id="middle">
+  <section id="states"><h2>By state</h2><div id="statelist"></div></section>
+  <section id="kinds"><h2>By type of train</h2><div id="kindlist"></div></section>
+  </div>
+  <div id="right">
+  <section id="trend"><h2 id="trendname">Late trains, last 3 hours</h2><div id="chart"></div></section>
+  <section id="spots"><h2>Trouble spots</h2><p class="soft sm">Busiest delays first, counting important trains more</p><div id="spotlist"></div></section>
+  </div>
+</main>
+<footer id="foot"></footer>
+<div id="tip" role="status"></div>
+<script src="static/monitor.js"></script>
+</body>
+</html>

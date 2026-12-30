@@ -1,0 +1,36 @@
+body.live #panel { bottom: 16px; width: 440px; }
+body.live #zoom { right: 472px; bottom: 16px; }
+body.live #legend { bottom: 16px; padding: 6px 10px 5px; font-size: 14.5px; }
+#legend p + p { margin-top: 2px; }
+.dot.hollow { background: transparent; border: 2px solid var(--soft); }
+
+/* The platform display: amber lamps on black */
+#head { background: #121619; color: #ffb52e; padding: 14px 20px 11px; display: flex; justify-content: space-between; align-items: end; }
+#head div { display: grid; line-height: 1; gap: 3px; }
+#head #time { font-size: 44px; font-weight: 600; font-stretch: 80%; letter-spacing: .01em; }
+#head #date { font-size: 15px; color: #d9c9a6; }
+#head .pages { display: flex; gap: 16px; }
+#head a { color: #f3ead6; font-size: 14.5px; padding: 4px 0; }
+#source { padding: 14px 20px 14px; border-bottom: 1px solid var(--line); }
+#source b { font-weight: 650; }
+#source .row { margin-top: 10px; }
+#source code { font-size: 14px; background: var(--wash); padding: 1px 5px; border-radius: 3px; }
+
+.choice { padding: 14px 0 15px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 58px 1fr; gap: 0 12px; width: 100%; text-align: left; }
+.choice:first-of-type { padding-top: 10px; }
+.choice time { font-size: 20px; font-weight: 700; font-stretch: 85%; line-height: 1.25; }
+.choice h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+.choice p { font-size: 15px; margin-top: 4px; }
+.choice .show { color: var(--blue); font-weight: 600; font-size: 14.5px; padding: 6px 0 0; }
+
+.led { background: #121619; color: #f3ead6; margin: 12px -20px 0; padding: 4px 20px 12px; }
+.led table { margin: 0; } .led th { color: #a89a7c; } .led th, .led td { border-color: #2a3035; }
+.led td { padding: 8px 6px 7px 0; } .led td.n, .led th.n { padding-left: 6px; }
+.led tr[data-k] { cursor: pointer; } .led tr[data-k]:hover td { background: #1c2226; }
+.led .no { color: #ffb52e; font-weight: 600; } .led small { color: #a89a7c; display: block; font-size: 13.5px; }
+.led .late { color: #ff8278; font-weight: 600; } .led .unknown { color: #a89a7c; }
+.led .good { color: #8fd694; font-weight: 600; }
+@media (max-width: 820px) {
+  body.live #panel { width: auto; bottom: 0; height: 58vh; } #head #time { font-size: 32px; }
+  body.live #legend { display: none; } body.live #zoom { right: 6px; bottom: calc(58vh + 8px); }
+}
