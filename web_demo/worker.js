@@ -10,7 +10,7 @@ const ready = (async () => {
   py.unpackArchive(files, "zip", { extractDir: "/app" });
   py.runPython(`
 import os, sys
-os.environ["RAIL_REGION"] = "sample"
+os.environ["RAIL_REGION"] = "REGION"
 sys.path[:0] = ["/app", "/app/src"]
 import shim
 from railcopilot.web import server

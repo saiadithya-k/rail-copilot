@@ -205,7 +205,7 @@ function control() {
   const best = d.options[d.choice], f = d.facts;
   body.innerHTML = `<h1>${best.goes_now ? `Send ${esc(best.train)} first` : `Wait for ${esc(best.train)}`}</h1>
     <p class="lead">${esc(best.name)}</p><p class="soft">Track from ${esc(f.track.replace(/ Jn/g, ""))}, ${f.single_line ? "single line" : "double line"}</p>
-    <div class="row"><button class="primary" id="accept">Accept</button>${W.region.sample ? "" : `<button class="plain" id="why">Ask the LLM to explain</button>`}</div>
+    <div class="row"><button class="primary" id="accept">Accept</button>${W.region.web ? "" : `<button class="plain" id="why">Ask the LLM to explain</button>`}</div>
     <div class="advice"><p id="reason">${esc(d.text)}</p></div>
     <h2>Your options</h2>${d.options.map((o, i) => `<button class="option ${i === d.choice ? "best" : ""}" data-i="${i}">
       <b>${o.goes_now ? "Send" : "Wait for"} ${esc(o.train)}</b><span class="cost">${o.extra ? "+" + o.extra : "Best"}</span>
@@ -214,7 +214,7 @@ function control() {
     <details><summary>Rules that apply</summary>${d.rules.map(r => `<div class="rule"><b>${esc(r.id)}: ${esc(r.title)}.</b> ${esc(r.text)} ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Source</a>` : ""}</div>`).join("")}</details>`;
   const go = async i => { $$("button", body).forEach(b => b.disabled = true); try { epoch++; const r = await api("decide", { choice: i }); now = server; take(r); setPlaying(true); panel(); } catch (e) { toast(e.message); panel(); } };
   $("#accept").onclick = () => go(d.choice); $$(".option").forEach(b => b.onclick = () => go(+b.dataset.i));
-  if (!W.region.sample) $("#why").onclick = async e => { e.target.disabled = true; e.target.textContent = "Writing"; try { const r = await api("explain", {}); $("#reason").textContent = r.text; toast(r.text_source === "template" ? (r.problems.length ? "LLM text not used: " + r.problems[0] : "No LLM is set up. See the README.") : "Written by the LLM and fact-checked"); } catch (x) { toast(x.message); } if (e.target.isConnected) { e.target.textContent = "Ask the LLM to explain"; e.target.disabled = false; } };
+  if (!W.region.web) $("#why").onclick = async e => { e.target.disabled = true; e.target.textContent = "Writing"; try { const r = await api("explain", {}); $("#reason").textContent = r.text; toast(r.text_source === "template" ? (r.problems.length ? "LLM text not used: " + r.problems[0] : "No LLM is set up. See the README.") : "Written by the LLM and fact-checked"); } catch (x) { toast(x.message); } if (e.target.isConnected) { e.target.textContent = "Ask the LLM to explain"; e.target.disabled = false; } };
 }
 const row = t => `<button data-k="${t.k}"><b>${esc(t.id)}</b><span>${esc(t.name)}</span>${lateTag(t.late)}<small>${esc(t.kind)}, near ${esc(W.stations[t.a][1])}, to ${esc(day.roster[t.k][6])}</small></button>`;
 

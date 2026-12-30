@@ -1,5 +1,5 @@
 "use strict";
-const SAMPLE = document.body.classList.contains("is-sample");
+const WEB = parent !== window || document.body.classList.contains("is-sample"), SAMPLE = document.body.classList.contains("is-sample");
 const $ = s => document.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
@@ -26,7 +26,7 @@ function draw() {
   const run = $("#run"); run.hidden = source !== "day" || D.over; run.textContent = running ? "Pause the day" : "Run the day"; run.disabled = D.waiting;
   // headline
   const pct = n => Math.round(100 * n / Math.max(1, D.known)), unknown = D.total - D.known;
-  if (!D.known) { $("#head").textContent = `${many(D.total, "train", "trains")} on the line`; $("#sub").innerHTML = `No real delays are known yet. ${D.has_key ? `<a href="/live">Ask for real delays on the live map</a>, and they appear here.` : SAMPLE ? `This demo uses invented trains, so there are no real delays to show. Choose Simulated day to see the monitor at work.` : `Add your RailRadar key to the .env file, then ask for real delays on the <a href="/live">live map</a>.`}`; }
+  if (!D.known) { $("#head").textContent = `${many(D.total, "train", "trains")} on the line`; $("#sub").innerHTML = `No real delays are known yet. ${D.has_key ? `<a href="/live">Ask for real delays on the live map</a>, and they appear here.` : WEB ? `Real delays need a private key, so this website cannot show them. Choose Simulated day to see the monitor at work.` : `Add your RailRadar key to the .env file, then ask for real delays on the <a href="/live">live map</a>.`}`; }
   else {
     $("#head").textContent = D.very ? `${many(D.very, "train is", "trains are")} 30 minutes late or more` : "No train is badly late";
     $("#sub").textContent = `${pct(D.good)}% of ${unknown ? `the ${D.known} trains with a real report` : `${D.total} trains on the line`} are under 5 minutes late.` + (D.ended ? ` Of ${D.ended.toLocaleString("en-IN")} passenger trains that finished today, ${Math.round(100 * D.ended_ok / D.ended)}% arrived within 15 minutes.` : "") + (D.source === "now" ? ` Reports are up to ${D.updated < 1 ? "date" : D.updated + " minutes old or newer"}.` : "");

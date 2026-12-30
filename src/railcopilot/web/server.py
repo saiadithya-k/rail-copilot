@@ -9,6 +9,7 @@ import csv
 import json
 import re
 import secrets
+import sys
 import threading
 from collections import Counter, OrderedDict
 from contextvars import ContextVar
@@ -34,7 +35,8 @@ RESULTS = Path(__file__).resolve().parents[3] / "results"
 AREA_KM = 70
 MATTERS = 15         # weighted late minutes between best and worst option before we ask you
 app = FastAPI(title="Rail co-pilot")
-if not REGION.sample:
+ON_WEB = REGION.sample or sys.platform == "emscripten"        # inside a visitor's browser: no language model, no real delays
+if not ON_WEB:
     threading.Thread(target=warm_up, daemon=True).start()
 
 
@@ -225,7 +227,7 @@ def html(name: str) -> HTMLResponse:
     """A page. The public demo says clearly that its trains are invented."""
     text = (HERE / "static" / f"{name}.html").read_text(encoding="utf-8")
     if REGION.sample:
-        text = re.sub(r"<body(?: class=\"(\w+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample">\n<p id="sample">Demo with invented trains. '
+        text = re.sub(r"<body(?: class=\"(\w+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample on-web">\n<p id="sample">Demo with invented trains. '
                       '<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>', text, count=1)
     return HTMLResponse(text)
 
@@ -267,7 +269,7 @@ def api_world():
         stations.append([s["code"], english, tamil, round(s["lon"], 5), round(s["lat"], 5), len(w.next[i]) >= 3, s["inside"]])
     return {"stations": stations, "links": [[w.code[l["a"]], w.code[l["b"]], l["tracks"], l["km"]] for l in w.links],
             "land": json.loads((DATA / "land.json").read_text()), "cities": [w.code[c] for c in (CITIES if REGION.key == "tamilnadu" else SOUTH_CITIES) if c in w.code],
-            "region": {"key": REGION.key, "title": REGION.title, "place": REGION.place, "labels": REGION.labels, "freight": REGION.freight, "sample": REGION.sample},
+            "region": {"key": REGION.key, "title": REGION.title, "place": REGION.place, "labels": REGION.labels, "freight": REGION.freight, "sample": REGION.sample, "web": ON_WEB},
             "km": round(sum(l["km"] for l in w.links)), "area_km": AREA_KM}
 
 

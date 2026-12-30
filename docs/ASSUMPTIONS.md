@@ -58,8 +58,10 @@ This is a study tool. It is not a signalling or safety system.
 - The page knows nothing about freight trains, signals, speed limits or track repairs, so its advice for the next hour is for study only.
 - Two trains can appear on one single track, because timetable positions are estimates. Then the later one is shown waiting at the station behind.
 
-## The public demo (`RAIL_REGION=sample`)
+## The website
 
-The public demo runs in the visitor's own browser (`scripts/build_web_demo.py`), so there is no server to fall asleep. It uses 680 invented trains on lines between real towns, made by `scripts/make_sample.py`. Town positions are approximate.
-Stops between towns, track counts, train numbers, times and running days are made up. It covers Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana. The agent is the one trained on the five states, and was not tested formally on this small railway.
-Results shown in the demo are those of the full project. The demo never uses RailRadar or a language model.
+The website runs in the visitor's own browser (`scripts/build_web_demo.py`), so there is no server to fall asleep. It has the five-state railway with the
+public 2026 timetable copies, which have no confirmed licence. Delays, freight and weather are simulated. It never uses RailRadar or a language model.
+
+`--region sample` builds the same site with 680 invented trains instead (`scripts/make_sample.py`): towns are real with approximate positions, and the stops
+between towns, track counts, train numbers, times and running days are made up. The agent was not tested formally on that railway.

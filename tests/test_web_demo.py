@@ -1,4 +1,4 @@
-"""The browser demo must answer exactly like the normal server, and must not carry the real timetable."""
+"""The browser demo must answer exactly like the normal server, and the invented one must not carry the real timetable."""
 import json
 import os
 import subprocess
@@ -52,7 +52,7 @@ def test_same_answers_as_the_server():
 
 
 def test_real_timetable_is_not_inside(tmp_path):
-    subprocess.run([sys.executable, "scripts/build_web_demo.py", "--out", tmp_path / "site"], cwd=ROOT, check=True, capture_output=True)
-    names = zipfile.ZipFile(tmp_path / "site/app.zip").namelist()
+    subprocess.run([sys.executable, "scripts/build_web_demo.py", "--region", "sample", "--out", tmp_path / "site"], cwd=ROOT, check=True, capture_output=True)
+    names = zipfile.ZipFile(next((tmp_path / "site").glob("*/app.zip"))).namelist()
     assert "data/sample/trains.json.gz" in names
     assert not [n for n in names if n.startswith(("data/south", "data/tamilnadu", "data/raw")) or ".env" in n]
