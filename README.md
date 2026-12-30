@@ -4,16 +4,19 @@
 
 ![less delay: 21.8%](https://img.shields.io/badge/less_delay-21.8%25-ffb52e?style=for-the-badge&labelColor=0d1216)
 ![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
+![agents: 1 master, 4 zones](https://img.shields.io/badge/agents-1_master_%2B_4_zones-b9a5f0?style=for-the-badge&labelColor=0d1216)
 ![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
 ![tests: 124 passing](https://img.shields.io/badge/tests-124_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
 
-**[See it](#see-it)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Technology](#technology)** &nbsp;|&nbsp; **[Run it](#run-it)** &nbsp;|&nbsp; **[Limits](#limits)**
+### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/) &nbsp;|&nbsp; [Meet the agent team](https://saiadithya-k.github.io/rail-copilot/#/agents)
+
+**[See it](#see-it)** &nbsp;|&nbsp; **[Agent team](#the-agent-team)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Technology](#technology)** &nbsp;|&nbsp; **[Run it](#run-it)** &nbsp;|&nbsp; **[Limits](#limits)**
 
 </div>
 
 Railway controllers decide, many times an hour, which train gets a track first. One poor choice spreads delay down the line.
-This project rebuilds the railway of **Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana** in a simulator, trains an agent to make those
-choices, and shows the advice, its reasons and its cost to a human who stays in charge.
+This project rebuilds the railway of **Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana** in a simulator and trains agents to make those
+choices. A master agent and four zone agents plan the next hour on the real clock, and a person decides the doubtful cases.
 
 > [!IMPORTANT]
 > This is a study tool. It is not connected to Indian Railways. Trains, stations and times come from public 2026 timetable copies.
@@ -21,9 +24,8 @@ choices, and shows the advice, its reasons and its cost to a human who stays in 
 
 ## See it
 
-### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/)
-
-This is the complete simulator, monitor, agent team and live page, with all 4,337 trains, running entirely in your browser. The first visit downloads about 12 MB. Only two things need your own computer: explanations written by a language model, and real delays, which need a private key.
+The [live demo](https://saiadithya-k.github.io/rail-copilot/) has all four pages and all 4,337 trains, and runs entirely in your browser. The first visit downloads about 12 MB.
+Explanations written by a language model and real delays need the version on your own computer.
 
 ![A tour of the simulator, the monitor and the live page](docs/images/tour.gif)
 
@@ -32,7 +34,7 @@ This is the complete simulator, monitor, agent team and live page, with all 4,33
 | **Simulator** `/` | The controller | Runs a whole day. The clock stops when a choice in your area matters. You see each option's cost and the reason, then decide. Includes what-if tests, a train search and a control chart |
 | **Monitor** `/monitor` | The supervisor | Ranks what needs attention, compares states and train types, shows trouble spots and whether delays are growing |
 | **Agent team** `/agents` | The supervisor | A master agent and four zone agents plan the next hour on the real clock. They decide the clear cases, hand the doubtful ones to you, and follow your orders |
-| **Trains right now** `/live` | Anyone | Follows the real clock. Shows where the timetable puts every train, real delays with a free key, and the hard choices of the next hour |
+| **Trains right now** `/live` | Anyone | Follows the real clock. Shows where the timetable puts every train, and the hard choices of the next hour |
 
 <table>
 <tr>
@@ -42,6 +44,31 @@ This is the complete simulator, monitor, agent team and live page, with all 4,33
 </table>
 
 Longer video: [results/control_room_demo.mp4](results/control_room_demo.mp4)
+
+## The agent team
+
+![A master agent above four zone agents. A what-if check tests their choices. The agents decide the clear ones and a person decides the doubtful ones](docs/images/agent_team.png)
+
+One **master** works above four **zone agents**: Southern, South Western, South Central and South Coast Railway.
+Their areas follow the official divisions, and three short pieces of other zones are looked after by a neighbour.
+
+- **A zone agent** decides inside its zone. What lies beyond its border is hidden from it.
+- **The master** sees all zones. It joins only when a train in the choice will cross a border within an hour, about 6% of choices. It also decides which station to ask for real delays, because the free plan allows 500 questions a month.
+- **A person** gets the choices where the what-if check strongly disagrees with the team.
+
+![The agents page at work on the real clock](results/agents.png)
+
+**Two kinds of delay.** *Practice delays* are invented, so the agents always have work, and the page says so. *Real delays* come from RailRadar when a key is set.
+
+**Is a team better than one agent?**
+
+| 84 unseen days | Weighted delay against one agent for everything | 95% interval |
+|---|---:|---:|
+| One agent, with the same extra training | +0.1% | -0.3 to +0.4% |
+| Zone agents alone | 0.0% | -0.6 to +0.5% |
+| **Master and zone agents** | **-0.4%** | -1.0 to +0.1% |
+
+**In plain words:** the team is as good as the single agent, not clearly better. What it adds is structure: each zone needs only its own information, as in a real railway. There were no safety violations. A first version, trained on too few examples, was worse, so a retrained agent was kept only if whole validation days improved.
 
 ## Results
 
@@ -87,24 +114,6 @@ for that caution.
 
 </details>
 
-## The agent team
-
-![The agents page: a master agent above four zone agents, with the choices that need a person](results/agents.png)
-
-One **master** works above four **zone agents**: Southern, South Western, South Central and South Coast Railway, with the official divisions.
-
-- **A zone agent** decides inside its zone. What lies beyond its border is hidden from it.
-- **The master** sees all zones. It joins only when a train in the choice will cross a border within an hour, about 6% of choices. It also decides which station to ask for real delays, because the free plan allows 500 questions a month.
-- **You** get the choices where the what-if check strongly disagrees with the team.
-
-| 84 unseen days | Weighted delay against one agent for everything | 95% interval |
-|---|---:|---:|
-| One agent, with the same extra training | +0.1% | -0.3 to +0.4% |
-| Zone agents alone | 0.0% | -0.6 to +0.5% |
-| **Master and zone agents** | **-0.4%** | -1.0 to +0.1% |
-
-**In plain words:** the team is as good as the single agent, not clearly better. What it adds is structure: each zone needs only its own information, as in a real railway. There were no safety violations. A first version, trained on too few examples, was worse, so a retrained agent was kept only if whole validation days improved.
-
 ## What is inside
 
 | | Five states | Tamil Nadu only |
@@ -121,14 +130,16 @@ because the 2026 data marks them as withdrawn or renumbered.
 
 ## How it works
 
-![How it works. The timetable becomes a network and a simulator. The simulator, guarded by safety checks, asks the learning agent, whose proposal is tested in a copy, explained with the matching railway rule, and shown to the controller. The live and monitor pages also use real delays.](docs/images/how_it_works.png)
+![How it works. The timetable becomes a network and a simulator. The simulator, guarded by safety checks, asks the learning agent, whose proposal is tested in a copy, explained with the matching railway rule, and shown to the controller. The live and monitor pages can also use real delays.](docs/images/how_it_works.png)
 
 1. **Simulate.** Trains leave, stop, wait and cross on single, double and four-track lines, with station lines and two-minute gaps.
 2. **Learn.** At a choice, the simulator tries every option in a copy of the nearby railway and measures the delay. A small neural network learns to
    prefer the better options, then plays the next round. This is policy iteration with rollouts, a form of reinforcement learning.
 3. **Stay safe.** Plain code checks every move. The track must be free, the next station needs a free line, and the move must not lead to a deadlock.
    Neither the agent nor the language model can skip this.
-4. **Explain.** A language model may word the advice. Code adds the railway rule word for word, checks the numbers and trains, and uses its own text if
+4. **Work as a team.** Each zone has its own network. The master adds its opinion only near a border, and a choice goes to a person when the what-if check
+   rates another option at least 60 weighted late minutes better.
+5. **Explain.** A language model may word the advice. Code adds the railway rule word for word, checks the numbers and trains, and uses its own text if
    anything is wrong.
 
 ## Technology
@@ -143,11 +154,11 @@ because the 2026 data marks them as withdrawn or renumbered.
 | Exact solver (version 1) | OR-Tools CP-SAT | Shows how close each method gets to the best possible plan |
 | Delay prediction (version 1) | Graph neural network in PyTorch, compared with boosted trees in scikit-learn | Mean error 5.55 minutes against 7.42 |
 | Network building | NetworkX, Shapely | Routes, borders and distances |
-| Server | FastAPI, Uvicorn | Serves the three pages and their data |
+| Server | FastAPI, Uvicorn | Serves the four pages and their data |
 | Live demo | Pyodide, GitHub Pages | The same Python code runs in the browser, so there is no server to pay for or wake up |
 | Pages | Plain JavaScript, Canvas, CSS | No framework and no build step |
 | Explanations | Rule search in plain Python, Llama 3.1 8B through Ollama | Runs on your own computer, free |
-| Real delays | RailRadar API | One question covers every train due at a big station |
+| Real delays (optional) | RailRadar API | One question covers every train due at a big station |
 | Typeface | Anek, in Latin, Tamil, Telugu, Kannada and Malayalam | Station boards in their own script |
 | Statistics and charts | pandas, Matplotlib, bootstrap intervals | Every comparison uses the same days for both methods |
 
@@ -168,6 +179,7 @@ py -m venv .venv
 |---|---|---|
 | Simulator | http://127.0.0.1:8000 | `start.bat` |
 | Monitor | http://127.0.0.1:8000/monitor | `monitor.bat` |
+| Agent team | http://127.0.0.1:8000/agents | `start.bat`, then **Agents** |
 | Trains right now | http://127.0.0.1:8000/live | `live_trains.bat` |
 
 Add `--region tamilnadu` for Tamil Nadu only. On Linux or macOS, use `.venv/bin/python` instead.
@@ -176,7 +188,7 @@ Add `--region tamilnadu` for Tamil Nadu only. On Linux or macOS, use `.venv/bin/
 
 | Setting | What it adds |
 |---|---|
-| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks only when you press the button, reuses answers for ten minutes and stops before the monthly limit |
+| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks when you press the button, or when you let the master ask while the agents page is open. It reuses answers for ten minutes and stops before the monthly limit. `check_live.bat` tells you whether the key works |
 | `LLM_BASE_URL`, `LLM_MODEL` | AI-written explanations. [Ollama](https://ollama.com) works without a key |
 
 <details>
@@ -189,6 +201,14 @@ $env:RAIL_REGION = "south"        # or "tamilnadu"
 .\.venv\Scripts\python.exe scripts\train_network.py      # one to two hours on two processor cores
 .\.venv\Scripts\python.exe scripts\evaluate_network.py   # look-ahead and co-pilot take much longer
 .\.venv\Scripts\python.exe scripts\draw_network.py
+
+# the agent team, five states only
+.\.venv\Scripts\python.exe scripts\train_team.py         # about an hour: plays days and learns
+.\.venv\Scripts\python.exe scripts\pick_team.py          # keeps what helped, then trains the master
+.\.venv\Scripts\python.exe scripts\evaluate_team.py
+
+# the website
+.\.venv\Scripts\python.exe scripts\build_web_demo.py
 ```
 
 Trained models are included, so you can use the app without training.
@@ -199,9 +219,10 @@ Trained models are included, so you can use the app without training.
 <summary><b>Project structure</b></summary>
 
 ```text
-src/railcopilot/net/     network, simulator, agent and live positions
-src/railcopilot/web/     server and the three pages
+src/railcopilot/net/     network, simulator, zones, agents and live positions
+src/railcopilot/web/     server and the four pages
 src/railcopilot/         version 1: one line, exact solver, delay prediction, explanations
+web_demo/                runs the same Python inside the browser
 scripts/                 build the data, train, test and draw
 models/                  trained agents
 results/                 every table and chart in this README
@@ -213,6 +234,8 @@ docs/                    assumptions, research, interview notes, version 1
 
 ## Limits
 
+- **Real delays are not proven yet.** The RailRadar connection is tested only with made-up answers in the format of its documentation, not with a working key.
+- The agents give advice. They control nothing.
 - Freight, delays and weather are simulated. Real delay records could change the ranking.
 - Station layouts and most running-time margins are assumed. Conflicts inside large junctions are not modelled.
 - Track counts come from public pages, some out of date. Lines whose doubling we could not confirm are taken as single.
@@ -226,9 +249,10 @@ More detail: [assumptions](docs/ASSUMPTIONS.md), [research and sources](docs/RES
 
 | Data | Source |
 |---|---|
-| Timetable | [RailGrid India](https://github.com/134shubhamyadav/railgrid-india) (December 2026) and the [GTFS by P. Radha Krishna](https://github.com/Neo2308/indianrailways-gtfs) (August 2026). The timetable has no confirmed open licence, so it is **not in this repository**: `setup_data.py` fetches it |
+| Timetable | [RailGrid India](https://github.com/134shubhamyadav/railgrid-india) (December 2026) and the [GTFS by P. Radha Krishna](https://github.com/Neo2308/indianrailways-gtfs) (August 2026). The timetable has no confirmed open licence. The code here does not include it: `setup_data.py` fetches it. The demo website carries a processed copy of the five-state timetable. If you own this data and object, please open an issue and it will be removed |
 | Version 1 timetable | [DataMeet railways](https://github.com/datameet/railways), CC0 |
 | State outlines | [DataMeet maps](https://github.com/datameet/maps), CC BY 4.0 |
+| Stations by zone and division | RailGrid India, as above |
 | Real delays | [RailRadar](https://railradar.in), an independent service |
 | Typeface | [Anek](https://github.com/EkType/Anek), SIL Open Font License |
 
