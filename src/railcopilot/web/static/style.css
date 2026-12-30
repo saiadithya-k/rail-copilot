@@ -138,12 +138,12 @@ dialog::backdrop { background: rgba(8, 26, 34, .45); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Public website: says what is real and what is simulated */
-#sample { position: fixed; z-index: 6; left: 190px; top: 14px; background: #16181a; color: #fff; padding: 6px 12px 4px; border-radius: 4px; font-size: 15px; font-weight: 500; max-width: 500px; }
+#sample { position: fixed; z-index: 6; left: 190px; top: 14px; background: #16181a; color: #fff; padding: 6px 12px 4px; border-radius: 4px; font-size: 15px; font-weight: 500; max-width: min(500px, calc(100vw - 640px)); }
 #sample a { color: #ffcf0d; font-weight: 600; }
 .monitor #sample { position: static; max-width: none; border-radius: 0; text-align: center; background: #ffcf0d; color: #16181a; }
 .monitor #sample a { color: inherit; }
 @media (max-width: 860px) {
-  #sample { left: 136px; right: 10px; font-size: 14px; }
+  #sample { left: 136px; right: 10px; max-width: none; font-size: 14px; }
   .on-web #legend { bottom: calc(46vh + 108px); }
    .on-web #zoom { flex-wrap: nowrap; } .on-web #zoom #z-state, .on-web #zoom #z-area { display: none; }
 }
