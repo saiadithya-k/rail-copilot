@@ -19,3 +19,5 @@ data/south/every_train.csv
 data/south/network.json
 _to_delete/
 site/
+data/live_check.txt
+data/lessons/

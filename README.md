@@ -5,7 +5,7 @@
 ![less delay: 21.8%](https://img.shields.io/badge/less_delay-21.8%25-ffb52e?style=for-the-badge&labelColor=0d1216)
 ![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
 ![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
-![tests: 117 passing](https://img.shields.io/badge/tests-117_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
+![tests: 124 passing](https://img.shields.io/badge/tests-124_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
 
 **[See it](#see-it)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Technology](#technology)** &nbsp;|&nbsp; **[Run it](#run-it)** &nbsp;|&nbsp; **[Limits](#limits)**
 
@@ -23,7 +23,7 @@ choices, and shows the advice, its reasons and its cost to a human who stays in 
 
 ### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/)
 
-This is the complete simulator, monitor and live page, with all 4,337 trains, running entirely in your browser. The first visit downloads about 12 MB. Only two things need your own computer: explanations written by a language model, and real delays, which need a private key.
+This is the complete simulator, monitor, agent team and live page, with all 4,337 trains, running entirely in your browser. The first visit downloads about 12 MB. Only two things need your own computer: explanations written by a language model, and real delays, which need a private key.
 
 ![A tour of the simulator, the monitor and the live page](docs/images/tour.gif)
 
@@ -31,6 +31,7 @@ This is the complete simulator, monitor and live page, with all 4,337 trains, ru
 |---|---|---|
 | **Simulator** `/` | The controller | Runs a whole day. The clock stops when a choice in your area matters. You see each option's cost and the reason, then decide. Includes what-if tests, a train search and a control chart |
 | **Monitor** `/monitor` | The supervisor | Ranks what needs attention, compares states and train types, shows trouble spots and whether delays are growing |
+| **Agent team** `/agents` | The supervisor | A master agent and four zone agents plan the next hour on the real clock. They decide the clear cases, hand the doubtful ones to you, and follow your orders |
 | **Trains right now** `/live` | Anyone | Follows the real clock. Shows where the timetable puts every train, real delays with a free key, and the hard choices of the next hour |
 
 <table>
@@ -86,6 +87,24 @@ for that caution.
 
 </details>
 
+## The agent team
+
+![The agents page: a master agent above four zone agents, with the choices that need a person](results/agents.png)
+
+One **master** works above four **zone agents**: Southern, South Western, South Central and South Coast Railway, with the official divisions.
+
+- **A zone agent** decides inside its zone. What lies beyond its border is hidden from it.
+- **The master** sees all zones. It joins only when a train in the choice will cross a border within an hour, about 6% of choices. It also decides which station to ask for real delays, because the free plan allows 500 questions a month.
+- **You** get the choices where the what-if check strongly disagrees with the team.
+
+| 84 unseen days | Weighted delay against one agent for everything | 95% interval |
+|---|---:|---:|
+| One agent, with the same extra training | +0.1% | -0.3 to +0.4% |
+| Zone agents alone | 0.0% | -0.6 to +0.5% |
+| **Master and zone agents** | **-0.4%** | -1.0 to +0.1% |
+
+**In plain words:** the team is as good as the single agent, not clearly better. What it adds is structure: each zone needs only its own information, as in a real railway. There were no safety violations. A first version, trained on too few examples, was worse, so a retrained agent was kept only if whole validation days improved.
+
 ## What is inside
 
 | | Five states | Tamil Nadu only |
@@ -119,6 +138,7 @@ because the 2026 data marks them as withdrawn or renumbered.
 | Part | Technology | Why |
 |---|---|---|
 | Railway simulator | Pure Python, event-driven | A normal five-state day of 3,400 trains runs in under 10 seconds |
+| Agent team | Five small networks: one master, four zones | Follows the real structure of the railway, and splits the work |
 | Learning agent | PyTorch to train, NumPy to run | The app does not need PyTorch, so it starts fast and installs small |
 | Exact solver (version 1) | OR-Tools CP-SAT | Shows how close each method gets to the best possible plan |
 | Delay prediction (version 1) | Graph neural network in PyTorch, compared with boosted trees in scikit-learn | Mean error 5.55 minutes against 7.42 |
@@ -185,7 +205,7 @@ src/railcopilot/         version 1: one line, exact solver, delay prediction, ex
 scripts/                 build the data, train, test and draw
 models/                  trained agents
 results/                 every table and chart in this README
-tests/                   117 automated tests
+tests/                   124 automated tests
 docs/                    assumptions, research, interview notes, version 1
 ```
 

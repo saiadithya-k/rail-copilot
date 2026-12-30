@@ -67,8 +67,13 @@ class Feed:
         u = self.usage()
         return max(0, min(self.limit - u["used"], u.get("left", self.limit)) - RESERVE)
 
+    def today(self) -> int:
+        u = self.usage()
+        return u.get("today", 0) if u.get("day") == datetime.now(IST).day else 0
+
     def _count(self, headers) -> None:
         u = self.usage()
+        u["today"], u["day"] = self.today() + 1, datetime.now(IST).day
         u["used"] += 1
         told = headers.get("X-RateLimit-Remaining-Month") if headers else None
         u["left"] = int(told) if told and told.isdigit() else max(0, u.get("left", self.limit) - 1)
@@ -99,8 +104,11 @@ class Feed:
             if error.code not in (401, 403):
                 self._count(error.headers)
             raise FeedError(PROBLEM.get(error.code, f"RailRadar answered with error {error.code}.")) from None
-        except (OSError, ValueError):
-            raise FeedError("RailRadar could not be reached. Check the internet connection.") from None
+        except ValueError:
+            raise FeedError("RailRadar sent an answer this program cannot read.") from None
+        except OSError as error:
+            reason = getattr(error, "reason", error)
+            raise FeedError(f"RailRadar could not be reached ({type(reason).__name__}). Check the internet connection, a VPN or an antivirus filter.") from None
         rows = read_board(body)
         self.answers[code] = (time.time(), rows)
         return rows

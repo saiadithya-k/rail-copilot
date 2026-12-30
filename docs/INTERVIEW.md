@@ -86,6 +86,18 @@ five reports.
 **What would you do next?** Get real delay records, link each rake's trips so that a late train delays its next trip, and test
 the screen with a real section controller.
 
+**Why a master and zone agents, and did it help?** Real railways are run by zones, so one agent that sees five states is not realistic.
+Each zone agent sees only its own zone, and the master settles choices with trains that will soon cross a border. On 84 unseen days the
+team had 0.4% less weighted delay than one agent, with a 95% interval from -1.0 to +0.1%. So I say it is as good, not better. The gain is
+that no zone needs the other zones' data.
+
+**What went wrong in training?** The first version had too few examples and got worse. With more, single choices looked better on days
+kept aside, but whole days did not always improve, because a choice that helps nearby can hurt further away. So I kept a retrained zone agent only
+if 40 whole validation days improved, and gave the single agent the same extra training as a fair comparison.
+
+**What does "real time" mean here?** The clock and timetable are real. Real delays come from RailRadar when a key is set, for the stations the master asks.
+Without a key, practice mode uses invented delays and says so. It gives advice only.
+
 ## Resume points
 - Built a simulator of the South Indian rail network (1,768 stations, 14,050 km) running 4,337 real services from two joined public
   timetables; 97.5% of trains keep time with no simulated delays.

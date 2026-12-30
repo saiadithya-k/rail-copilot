@@ -18,11 +18,11 @@ MARGIN = 10
 RULE = PatientPriority(REGION.patience)       # the normal rule here
 
 
-def option_costs(sim: NetSim, d, base=RULE, horizon: int = HORIZON, forecast: bool = True) -> list[int]:
+def option_costs(sim: NetSim, d, base=RULE, horizon: int = HORIZON, forecast: bool = True, radius: float = 80) -> list[int]:
     """Try every option in a copy of the nearby railway. Lower is better."""
     out = []
     for i in range(len(d.options)):
-        trial = sim.local_copy(d.res, horizon, forecast)
+        trial = sim.local_copy(d.res, horizon, forecast, radius)
         before = trial.cost()
         trial.apply(d, i)
         play(trial, base, sim.t + horizon)

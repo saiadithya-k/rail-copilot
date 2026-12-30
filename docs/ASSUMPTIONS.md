@@ -58,6 +58,14 @@ This is a study tool. It is not a signalling or safety system.
 - The page knows nothing about freight trains, signals, speed limits or track repairs, so its advice for the next hour is for study only.
 - Two trains can appear on one single track, because timetable positions are estimates. Then the later one is shown waiting at the station behind.
 
+## The agent team
+
+- Zones and divisions are the official ones since the South Coast Railway started on 1 June 2026. The division of each station comes from the 2026 station list. A station that differs from all its neighbours follows them.
+- Short pieces of other zones are looked after by a neighbour: the Kalaburagi line by South Central, the Konkan line by South Western, the lines towards Odisha by South Coast.
+- The master joins when a border is at most 60 minutes away. A choice goes to a person when the what-if check rates another option at least 60 weighted late minutes better.
+- "Practice delays" are invented and stay the same all day. Real delays need a RailRadar key.
+- The team works only while the page is open, so it spends no questions unseen.
+
 ## The website
 
 The website runs in the visitor's own browser (`scripts/build_web_demo.py`), so there is no server to fall asleep. It has the five-state railway with the

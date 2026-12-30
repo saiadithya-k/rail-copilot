@@ -359,8 +359,9 @@ def main(region):
         quick, slow = ceil(d["km"] / 130 * 60), ceil(d["km"] / 70 * 60)
         links.append({"a": a, "b": b, "km": round(d["km"], 1), "tracks": d["tracks"],
                       "min_run": fastest[e] if e in hill else max(quick, min(fastest[e], slow), 1)})
+    division = {s["station_code"]: s.get("railway_division_name") for s in json.loads((RAW / "railgrid_stations.json").read_text(encoding="utf-8"))}
     stations = [{"code": c, "name": " ".join(name[c].replace("JN", "Jn").split()).title(), "lon": where[c][0], "lat": where[c][1],
-                 "inside": c in core, "state": min(borders, key=lambda n: borders[n].distance(Point(where[c]))) if c in core else "", "halt": c in halt or " HALT" in name[c].upper()} for c in sorted(used)]
+                 "inside": c in core, "division": division.get(c), "state": min(borders, key=lambda n: borders[n].distance(Point(where[c]))) if c in core else "", "halt": c in halt or " HALT" in name[c].upper()} for c in sorted(used)]
     out_dir.mkdir(parents=True, exist_ok=True)
     shapes = [p for p in getattr(land.simplify(0.012), "geoms", [land]) if p.area > 0.02]
     (out_dir / "network.json").write_text(json.dumps({"stations": stations, "links": links, "outline": [

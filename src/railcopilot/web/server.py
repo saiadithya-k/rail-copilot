@@ -227,7 +227,7 @@ def html(name: str) -> HTMLResponse:
     """A page. The public demo says clearly that its trains are invented."""
     text = (HERE / "static" / f"{name}.html").read_text(encoding="utf-8")
     if REGION.sample:
-        text = re.sub(r"<body(?: class=\"(\w+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample on-web">\n<p id="sample">Demo with invented trains. '
+        text = re.sub(r"<body(?: class=\"([\w ]+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample on-web">\n<p id="sample">Demo with invented trains. '
                       '<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>', text, count=1)
     return HTMLResponse(text)
 
@@ -482,6 +482,6 @@ def home():
     return html("index")
 
 
-from . import monitor, now  # noqa: E402,F401  (these pages add themselves to the app; they need the functions above)
+from . import agents, monitor, now  # noqa: E402,F401  (these pages add themselves to the app; they need the functions above)
 
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")

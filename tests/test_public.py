@@ -33,7 +33,7 @@ n = one.get("/api/now").json()
 assert not n["has_key"] and n["trains"]
 """,
 "every page says the trains are invented": """
-for page in ("/", "/monitor", "/live"):
+for page in ("/", "/monitor", "/live", "/agents"):
     r = one.get(page)
     assert r.status_code == 200 and "Demo with invented trains" in r.text
 assert one.get("/api/monitor/day").json()["total"] > 0

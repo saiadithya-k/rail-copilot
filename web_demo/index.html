@@ -33,7 +33,7 @@ iframe.on { opacity: 1; }
 const view = document.getElementById("view"), note = document.getElementById("now"), bar = document.querySelector("#line i");
 const worker = new Worker("FILES/worker.js", { type: "module" }), open = new Map(); let n = 0;
 window.ask = (method, path, query, body) => new Promise(done => { open.set(++n, done); worker.postMessage({ id: n, method, path, query, body }); });
-const PAGES = { "/": "FILES/simulator.html", "/monitor": "FILES/monitor.html", "/live": "FILES/live.html" };
+const PAGES = { "/": "FILES/simulator.html", "/monitor": "FILES/monitor.html", "/live": "FILES/live.html", "/agents": "FILES/agents.html" };
 window.go = (link, keep) => {
   const u = new URL(link, "http://demo"), page = PAGES[u.pathname]; if (!page) return;
   view.contentWindow.location.replace(new URL(page + u.search, document.baseURI).href);

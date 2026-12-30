@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent team</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/monitor.css">
+<link rel="stylesheet" href="/static/agents.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121619'/%3E%3Cpath d='M16 9v7M6 23v-7h20v7M16 16v7' stroke='%23ffb52e' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+</head>
+<body class="monitor team">
+<header>
+  <div id="when"><b id="time">00:00</b><span id="date"></span></div>
+  <div id="source" role="group" aria-label="Which delays to use">
+    <button data-p="1" aria-pressed="true">Practice delays</button><button data-p="0" aria-pressed="false">Real delays</button>
+  </div>
+  <nav aria-label="Pages"><a href="/">Simulator</a><a href="/monitor">Monitor</a><a href="/live">Live map</a></nav>
+</header>
+<main>
+  <section id="master"><div><h1 id="head">Calling the agents</h1><p id="sub"></p></div><div id="facts"></div><div id="ask"></div><div id="bar" role="progressbar" aria-label="Patrol of the next hour"><i></i></div></section>
+  <section id="zones" aria-label="Zone agents"></section>
+  <section id="plan"><div class="top"><h2 id="planname">Decisions for the next hour</h2><button id="more" hidden></button></div><div id="choices"></div></section>
+  <section id="side">
+    <div id="mapbox"><canvas id="map2" aria-label="The four zones and the trains on the line now"></canvas></div>
+    <h2>About to cross a border</h2><div id="cross"></div>
+    <h2>What the team decided so far</h2><div id="log"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div id="tip" role="status"></div>
+<script src="/static/agents.js"></script>
+</body>
+</html>

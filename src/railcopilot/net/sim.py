@@ -300,14 +300,14 @@ class NetSim:
             heappush(self.heap, (max(self.t + 1, min(self.t + 5, self.ready[k])), _LOOK, d.res))
 
     # ---------- what-if copies ----------
-    def local_copy(self, res: int, horizon: int, forecast: bool = True) -> "NetSim":
+    def local_copy(self, res: int, horizon: int, forecast: bool = True, radius: float = 80) -> "NetSim":
         """A small copy with only the trains near this track. Far trains cannot matter
         within the horizon, and leaving them out makes 'what if' runs many times faster."""
         w = self.day.world
-        close = w.near(w.res_name[res][0])
+        close = w.near(w.res_name[res][0], radius)
         c = object.__new__(NetSim)
         c.day = without_luck(self.day) if forecast else self.day
-        c.t, c.over = self.t, False
+        c.t, c.over, c._zones = self.t, False, getattr(self, "_zones", None)
         keep = []
         for k, s in enumerate(self.status):
             if s == DONE:
