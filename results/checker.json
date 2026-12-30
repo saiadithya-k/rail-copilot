@@ -1,0 +1,18 @@
+{
+  "true texts": 5695,
+  "true texts rejected": 0,
+  "caught %": {
+    "wrong_number": 99.9,
+    "invented_rule": 100.0,
+    "swapped_trains": 100.0,
+    "swapped_numbers": 100.0,
+    "overclaim": 100.0
+  },
+  "tried": {
+    "wrong_number": 5695,
+    "invented_rule": 5695,
+    "swapped_trains": 5695,
+    "swapped_numbers": 5695,
+    "overclaim": 5695
+  }
+}

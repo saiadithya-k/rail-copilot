@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/raw/*
+!data/raw/.gitkeep
+models/copied_teacher.pt
+.env
+# Timetable copies have no confirmed open licence: fetch them with scripts/setup_data.py
+data/tamilnadu/trains.json.gz
+data/tamilnadu/every_train.csv
+data/tamilnadu/network.json
+
+# Counts live-data requests on this computer
+data/live_usage.json
+data/south/trains.json.gz
+data/south/every_train.csv
+data/south/network.json
+_to_delete/

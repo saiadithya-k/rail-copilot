@@ -1,0 +1,22 @@
+import argparse
+import os
+import threading
+import webbrowser
+
+import uvicorn
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Open the control room")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--region", choices=("south", "tamilnadu"), help="five southern states (default) or Tamil Nadu only")
+    ap.add_argument("--live", action="store_true", help="open the live page instead of the simulator")
+    ap.add_argument("--monitor", action="store_true", help="open the monitor page")
+    args = ap.parse_args()
+    if args.region:
+        os.environ["RAIL_REGION"] = args.region
+    page = "/live" if args.live else "/monitor" if args.monitor else "/"
+    if not args.no_browser:
+        threading.Timer(2.0, webbrowser.open, [f"http://127.0.0.1:{args.port}{page}"]).start()
+    print(f"Simulator:   http://127.0.0.1:{args.port}\nLive trains: http://127.0.0.1:{args.port}/live\nMonitor:     http://127.0.0.1:{args.port}/monitor   (press Ctrl+C to stop)")
+    uvicorn.run("railcopilot.web.server:app", host="127.0.0.1", port=args.port, log_level="warning")

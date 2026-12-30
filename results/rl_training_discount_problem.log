@@ -1,0 +1,24 @@
+validation, priority: 3523
+validation, look-ahead: 3309
+copied teacher: 43776 choices, agrees 84%
+after copying: validation 3354
+start: validation 3354
+  0.3 min, round 10: validation 3368
+  0.7 min, round 20: validation 3380
+  1.0 min, round 30: validation 3326  <- best, saved
+  1.4 min, round 40: validation 3244  <- best, saved
+  1.7 min, round 50: validation 3273
+  2.0 min, round 60: validation 3791
+  2.3 min, round 70: validation 4552
+  2.8 min, round 80: validation 4475
+  3.2 min, round 90: validation 4482
+  3.6 min, round 100: validation 4427
+  4.0 min, round 110: validation 4766
+  4.5 min, round 120: validation 4746
+  4.9 min, round 130: validation 4779
+  5.3 min, round 140: validation 4634
+  5.7 min, round 150: validation 4630
+  6.3 min, round 160: validation 4747
+  6.9 min, round 170: validation 4630
+  7.4 min, round 180: validation 4673
+  8.0 min, round 190: validation 4544

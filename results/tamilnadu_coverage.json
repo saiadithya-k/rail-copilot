@@ -1,0 +1,44 @@
+{
+  "trains_in_sources": 2783,
+  "status": {
+    "included": 2446,
+    "included, joined": 160,
+    "not used": 177
+  },
+  "lost": [],
+  "movements": 2474,
+  "per_weekday": [
+    1459,
+    1460,
+    1450,
+    1455,
+    1463,
+    1452,
+    1571
+  ],
+  "kinds": {
+    "Suburban": 1326,
+    "Superfast": 322,
+    "Passenger and MEMU": 283,
+    "Special": 260,
+    "Mail and express": 205,
+    "Amrit Bharat": 24,
+    "Nilgiri mountain railway": 18,
+    "Vande Bharat": 18,
+    "Rajdhani, Shatabdi, Duronto, Tejas": 16,
+    "Parcel": 2
+  },
+  "scope": {
+    "to Tamil Nadu": 290,
+    "from Tamil Nadu": 300,
+    "passes through": 236,
+    "within Tamil Nadu": 1648
+  },
+  "stations_in_state": 550,
+  "route_km": 3984,
+  "alone_worst_delay_min": 4,
+  "alone_trains": 1775,
+  "on_time_pct": 96.9,
+  "mean_delay_min": 2.4,
+  "violations": 0
+}

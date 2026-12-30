@@ -1,0 +1,21 @@
+validation, priority: 3523
+validation, look-ahead: 3309
+start: validation 7224
+  0.1 min, round 10: validation 7334
+  0.5 min, round 20: validation 4955  <- best, saved
+  0.8 min, round 30: validation 5153
+  1.1 min, round 40: validation 4964
+  1.4 min, round 50: validation 5033
+  1.7 min, round 60: validation 4881  <- best, saved
+  2.0 min, round 70: validation 4944
+  2.3 min, round 80: validation 4914
+  2.6 min, round 90: validation 4890
+  2.9 min, round 100: validation 4843  <- best, saved
+  3.2 min, round 110: validation 4767  <- best, saved
+  3.5 min, round 120: validation 4745  <- best, saved
+  3.8 min, round 130: validation 4742  <- best, saved
+  4.1 min, round 140: validation 4632  <- best, saved
+  4.4 min, round 150: validation 4582  <- best, saved
+  4.7 min, round 160: validation 4533  <- best, saved
+  5.0 min, round 170: validation 4607
+best validation 4533

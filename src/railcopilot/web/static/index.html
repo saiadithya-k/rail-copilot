@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control room</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffcf0d'/%3E%3Cpath d='M9 6h14v13a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4zM12 9v5h8V9zM11 27l3-4h4l3 4' fill='%2316242b'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="map" aria-label="Map of trains in the simulation"></canvas>
+
+<button id="board" class="nameboard" aria-haspopup="dialog" title="Change the area you control">
+  <span class="ta" id="board-ta"></span><span class="en" id="board-en"></span>
+</button>
+<p id="area-note"></p>
+
+<div id="legend" role="group" aria-label="Show trains by lateness">
+  <button data-late="0" aria-pressed="true"><i class="dot ok"></i><b id="n0">0</b> under 5 min late</button>
+  <button data-late="1" aria-pressed="true"><i class="dot mid"></i><b id="n1">0</b> 5 to 29 min late</button>
+  <button data-late="2" aria-pressed="true"><i class="dot bad"></i><b id="n2">0</b> 30 min or more</button>
+</div>
+
+<div id="zoom" role="group" aria-label="Map view">
+  <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button>
+  <button id="z-state">Whole state</button><button id="z-area">My area</button><a class="golive" href="/monitor">Monitor</a><a class="golive" href="/live">Trains right now</a>
+</div>
+
+<aside id="panel">
+  <nav role="tablist" aria-label="Panels">
+    <button role="tab" data-tab="control" aria-selected="true">Control</button>
+    <button role="tab" data-tab="find" aria-selected="false">Find a train</button>
+    <button role="tab" data-tab="chart" aria-selected="false">Chart</button>
+    <button role="tab" data-tab="whatif" aria-selected="false">What if</button>
+    <button role="tab" data-tab="results" aria-selected="false">Results</button>
+  </nav>
+  <div id="body" tabindex="-1"></div>
+</aside>
+
+<footer id="clockbar">
+  <button id="play" aria-label="Pause"></button>
+  <div id="clock"><b id="time">00:00</b><span id="weekday"></span></div>
+  <div id="speeds" role="group" aria-label="Speed">
+    <button data-speed="1">1 min/s</button><button data-speed="4" aria-pressed="true">4 min/s</button><button data-speed="15">15 min/s</button>
+  </div>
+  <div id="strip"><canvas id="load" aria-label="Trains on the line through the day. Click a later time to jump there."></canvas></div>
+  <div id="count"></div>
+  <button id="newday">New day</button>
+</footer>
+
+<div id="tip" role="status"></div>
+<dialog id="dialog"></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

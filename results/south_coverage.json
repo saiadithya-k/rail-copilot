@@ -1,0 +1,44 @@
+{
+  "trains_in_sources": 4858,
+  "status": {
+    "included": 4115,
+    "included, joined": 222,
+    "not used": 521
+  },
+  "lost": [],
+  "movements": 4166,
+  "per_weekday": [
+    2596,
+    2559,
+    2564,
+    2567,
+    2589,
+    2567,
+    2625
+  ],
+  "kinds": {
+    "Suburban": 1490,
+    "Passenger and MEMU": 802,
+    "Mail and express": 601,
+    "Superfast": 570,
+    "Special": 555,
+    "Vande Bharat": 50,
+    "Rajdhani, Shatabdi, Duronto, Tejas": 37,
+    "Amrit Bharat": 34,
+    "Nilgiri mountain railway": 18,
+    "Parcel": 9
+  },
+  "scope": {
+    "to the five states": 511,
+    "from the five states": 523,
+    "within the five states": 3078,
+    "passes through": 54
+  },
+  "stations_in_state": 1768,
+  "route_km": 14050,
+  "alone_worst_delay_min": 4,
+  "alone_trains": 3329,
+  "on_time_pct": 97.9,
+  "mean_delay_min": 2.3,
+  "violations": 0
+}

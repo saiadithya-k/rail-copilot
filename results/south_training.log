@@ -1,0 +1,5 @@
+Five states, starting from the Tamil Nadu agent. Stopped after round 2, which was no better.
+validation, patient priority rule: 59129
+starting model: 44516
+ 26.1 min, round 1: 5548 studied decisions, validation 44461 (-24.8% vs rule)  <- best, saved
+ 48.1 min, round 2: 11029 studied decisions, validation 44631 (-24.5% vs rule)

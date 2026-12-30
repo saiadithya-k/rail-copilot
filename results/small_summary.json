@@ -1,0 +1,15 @@
+{
+  "cases": 44,
+  "proved_optimal": 43,
+  "mean_cost": {
+    "Solver (perfect hindsight)": 379.3,
+    "FCFS": 522.8,
+    "Priority": 504.7,
+    "Patient priority": 497.3,
+    "Look-ahead": 474.6,
+    "RL": 453.0,
+    "Co-pilot": 470.7
+  },
+  "median_solver_seconds": 0.32,
+  "solver_beaten": 0
+}

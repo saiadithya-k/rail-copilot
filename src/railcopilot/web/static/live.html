@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trains right now</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/live.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121619'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb52e'/%3E%3C/svg%3E">
+</head>
+<body class="live">
+<canvas id="map" aria-label="Map of trains running now"></canvas>
+
+<button id="board" class="nameboard" aria-haspopup="dialog" title="Change the place you are watching">
+  <span class="ta" id="board-ta"></span><span class="en" id="board-en"></span>
+</button>
+
+<div id="legend">
+  <p><i class="dot ok"></i>on time</p>
+  <p><i class="dot mid"></i>5 to 29 min late</p>
+  <p><i class="dot bad"></i>30 min or more</p>
+  <p><i class="dot hollow"></i>timetable position, delay not known</p>
+</div>
+
+<div id="zoom" role="group" aria-label="Map view">
+  <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button>
+  <button id="z-state">All states</button><button id="z-area">My area</button>
+</div>
+
+<aside id="panel">
+  <header id="head">
+    <div><b id="time">00:00:00</b><span id="date"></span></div>
+    <span class="pages"><a href="/monitor?source=now">Monitor</a><a href="/">Simulator</a></span>
+  </header>
+  <section id="source"></section>
+  <nav role="tablist" aria-label="Panels">
+    <button role="tab" data-tab="ahead" aria-selected="true">Next hour</button>
+    <button role="tab" data-tab="station" aria-selected="false">Station board</button>
+    <button role="tab" data-tab="find" aria-selected="false">Find a train</button>
+  </nav>
+  <div id="body" tabindex="-1"></div>
+</aside>
+
+<div id="tip" role="status"></div>
+<dialog id="dialog"></dialog>
+<script src="/static/live.js"></script>
+</body>
+</html>

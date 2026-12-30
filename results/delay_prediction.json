@@ -1,0 +1,32 @@
+{
+  "seen weather (none, light fog)": {
+    "rows": 18835,
+    "persistence": {
+      "mae": 14.61,
+      "rmse": 25.37
+    },
+    "boosted trees": {
+      "mae": 7.42,
+      "rmse": 13.63
+    },
+    "GNN": {
+      "mae": 5.55,
+      "rmse": 10.57
+    }
+  },
+  "dense fog (never trained on)": {
+    "rows": 20579,
+    "persistence": {
+      "mae": 23.27,
+      "rmse": 37.4
+    },
+    "boosted trees": {
+      "mae": 11.58,
+      "rmse": 21.08
+    },
+    "GNN": {
+      "mae": 9.13,
+      "rmse": 16.9
+    }
+  }
+}

@@ -1,0 +1,8 @@
+validation, patient priority rule: 30519
+  6.4 min, round 1: 7307 studied decisions, validation 27425 (-10.1% vs rule)  <- best, saved
+ 20.6 min, round 2: 14494 studied decisions, validation 27306 (-10.5% vs rule)  <- best, saved
+ 35.1 min, round 3: 21644 studied decisions, validation 27031 (-11.4% vs rule)  <- best, saved
+ 49.3 min, round 4: 21603 studied decisions, validation 27181 (-10.9% vs rule)
+validation, patient priority rule: 30519
+starting model: 27031
+ 26.1 min, round 1: 13611 studied decisions, validation 26950 (-11.7% vs rule)  <- best, saved
