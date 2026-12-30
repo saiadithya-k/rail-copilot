@@ -133,7 +133,7 @@ async function show() {
         const t = c.options.find(o => o.k === c.options[c.choice].k);
         return `<article class="choice"><time>${hm(c.at)}</time><div><h2>${t.goes_now ? "Send" : "Wait for"} ${esc(t.train)}${t.goes_now ? " first" : ""}</h2><p class="soft">${esc(t.name)}</p><p>${esc(why(c))}</p>
           <p class="soft">${c.real === c.options.length ? "Uses real delays for these trains" : c.real ? `Uses real delays for ${c.real} of these ${c.options.length} trains` : "Assumes these trains run to the timetable"}</p><button class="show" data-i="${i}">Show on the map</button></div></article>`;
-      }).join("") || `<h1>No hard choices</h1><p class="lead">Nothing near ${esc(areaName())} needs a difficult decision before ${hm(r.minute + 60)}. Choose a busier place on the map, such as ${W.region.sample ? "Chennai or Villupuram" : "Chennai or Vijayawada"}.</p>`)
+      }).join("") || `<h1>No hard choices</h1><p class="lead">Nothing near ${esc(areaName())} needs a difficult decision before ${hm(r.minute + 60)}. Choose a busier place on the map, such as Chennai or Vijayawada.</p>`)
         + `<p class="soft sm" style="margin-top:16px">For study only. Freight trains, signals and track repairs are not known here, and nothing is sent to Indian Railways.</p>`;
       $$(".show", body).forEach(b => b.onclick = () => { link = r.choices[+b.dataset.i].link; const [a, z] = link.map(i => S[i]), x = (a[0] + z[0]) / 2, y = (a[1] + z[1]) / 2; look(x - 22, y - 22, x + 22, y + 22); });
     } catch (e) { body.innerHTML = `<p>${esc(e.message)}</p>`; }
