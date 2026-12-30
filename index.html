@@ -6,7 +6,7 @@
 <title>Rail co-pilot, live demo</title>
 <meta name="description" content="Who goes first when two trains want the same track? Try the simulator with invented trains.">
 <style>
-@font-face { font-family: "Anek"; src: url(va3c31f8952/static/anek-tamil-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: "Anek"; src: url(v292345e1c9/static/anek-tamil-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
 * { margin: 0; box-sizing: border-box; }
 html, body { height: 100%; background: #0d1216; }
 iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; }
@@ -31,9 +31,9 @@ iframe.on { opacity: 1; }
 <iframe id="view" title="Rail co-pilot demo"></iframe>
 <script>
 const view = document.getElementById("view"), note = document.getElementById("now"), bar = document.querySelector("#line i");
-const worker = new Worker("va3c31f8952/worker.js", { type: "module" }), open = new Map(); let n = 0;
+const worker = new Worker("v292345e1c9/worker.js", { type: "module" }), open = new Map(); let n = 0;
 window.ask = (method, path, query, body) => new Promise(done => { open.set(++n, done); worker.postMessage({ id: n, method, path, query, body }); });
-const PAGES = { "/": "va3c31f8952/simulator.html", "/monitor": "va3c31f8952/monitor.html", "/live": "va3c31f8952/live.html", "/agents": "va3c31f8952/agents.html" };
+const PAGES = { "/": "v292345e1c9/simulator.html", "/monitor": "v292345e1c9/monitor.html", "/live": "v292345e1c9/live.html", "/agents": "v292345e1c9/agents.html" };
 window.go = (link, keep) => {
   const u = new URL(link, "http://demo"), page = PAGES[u.pathname]; if (!page) return;
   view.contentWindow.location.replace(new URL(page + u.search, document.baseURI).href);
