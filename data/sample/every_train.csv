@@ -1,403 +1,681 @@
 number,name,kind,from,to,days,status,note,source,from_code,to_code
-S101,SAMPLE,Superfast,Chennai Central,Coimbatore,Daily,included,,Invented for the demo,MAS,CBE
-S102,SAMPLE,Mail and express,Chennai Central,Coimbatore,Daily,included,,Invented for the demo,MAS,CBE
-S103,SAMPLE,Mail and express,Chennai Central,Coimbatore,Wed Thu Fri Sun,included,,Invented for the demo,MAS,CBE
-S104,SAMPLE,Superfast,Coimbatore,Chennai Central,Daily,included,,Invented for the demo,CBE,MAS
-S105,SAMPLE,Mail and express,Coimbatore,Chennai Central,Daily,included,,Invented for the demo,CBE,MAS
-S106,SAMPLE,Mail and express,Coimbatore,Chennai Central,Mon Thu Fri Sat,included,,Invented for the demo,CBE,MAS
-S107,SAMPLE,Superfast,Chennai Central,Tirunelveli,Daily,included,,Invented for the demo,MAS,TEN
-S108,SAMPLE,Mail and express,Chennai Central,Tirunelveli,Daily,included,,Invented for the demo,MAS,TEN
-S109,SAMPLE,Mail and express,Chennai Central,Tirunelveli,Wed Thu Fri Sat,included,,Invented for the demo,MAS,TEN
-S110,SAMPLE,Mail and express,Tirunelveli,Chennai Central,Daily,included,,Invented for the demo,TEN,MAS
-S111,SAMPLE,Mail and express,Tirunelveli,Chennai Central,Daily,included,,Invented for the demo,TEN,MAS
-S112,SAMPLE,Mail and express,Tirunelveli,Chennai Central,Thu Fri Sat Sun,included,,Invented for the demo,TEN,MAS
-S113,SAMPLE,Superfast,Chennai Egmore,Madurai,Daily,included,,Invented for the demo,MS,MDU
-S114,SAMPLE,Superfast,Chennai Egmore,Madurai,Daily,included,,Invented for the demo,MS,MDU
-S115,SAMPLE,Mail and express,Chennai Egmore,Madurai,Wed Thu Fri Sun,included,,Invented for the demo,MS,MDU
-S116,SAMPLE,Mail and express,Madurai,Chennai Egmore,Daily,included,,Invented for the demo,MDU,MS
-S117,SAMPLE,Mail and express,Madurai,Chennai Egmore,Daily,included,,Invented for the demo,MDU,MS
-S118,SAMPLE,Superfast,Madurai,Chennai Egmore,Mon Thu Fri Sun,included,,Invented for the demo,MDU,MS
-S119,SAMPLE,Mail and express,Chennai Egmore,Tiruchchirappalli,Daily,included,,Invented for the demo,MS,TPJ
-S120,SAMPLE,Superfast,Chennai Egmore,Tiruchchirappalli,Daily,included,,Invented for the demo,MS,TPJ
-S121,SAMPLE,Superfast,Chennai Egmore,Tiruchchirappalli,Tue Wed Thu Sat,included,,Invented for the demo,MS,TPJ
-S122,SAMPLE,Mail and express,Tiruchchirappalli,Chennai Egmore,Daily,included,,Invented for the demo,TPJ,MS
-S123,SAMPLE,Mail and express,Tiruchchirappalli,Chennai Egmore,Daily,included,,Invented for the demo,TPJ,MS
-S124,SAMPLE,Superfast,Tiruchchirappalli,Chennai Egmore,Mon Tue Wed Thu,included,,Invented for the demo,TPJ,MS
-S125,SAMPLE,Superfast,Chennai Egmore,Nagercoil,Daily,included,,Invented for the demo,MS,NCJ
-S126,SAMPLE,Superfast,Chennai Egmore,Nagercoil,Daily,included,,Invented for the demo,MS,NCJ
-S127,SAMPLE,Mail and express,Chennai Egmore,Nagercoil,Mon Tue Fri Sat,included,,Invented for the demo,MS,NCJ
-S128,SAMPLE,Mail and express,Nagercoil,Chennai Egmore,Daily,included,,Invented for the demo,NCJ,MS
-S129,SAMPLE,Mail and express,Nagercoil,Chennai Egmore,Daily,included,,Invented for the demo,NCJ,MS
-S130,SAMPLE,Mail and express,Nagercoil,Chennai Egmore,Mon Tue Wed Thu,included,,Invented for the demo,NCJ,MS
-S131,SAMPLE,Mail and express,Chennai Egmore,Thoothukudi,Daily,included,,Invented for the demo,MS,TN
-S132,SAMPLE,Superfast,Chennai Egmore,Thoothukudi,Daily,included,,Invented for the demo,MS,TN
-S133,SAMPLE,Mail and express,Chennai Egmore,Thoothukudi,Mon Wed Fri Sat,included,,Invented for the demo,MS,TN
-S134,SAMPLE,Superfast,Thoothukudi,Chennai Egmore,Daily,included,,Invented for the demo,TN,MS
-S135,SAMPLE,Mail and express,Thoothukudi,Chennai Egmore,Daily,included,,Invented for the demo,TN,MS
-S136,SAMPLE,Superfast,Thoothukudi,Chennai Egmore,Tue Thu Fri Sat,included,,Invented for the demo,TN,MS
-S137,SAMPLE,Superfast,Chennai Central,Salem,Daily,included,,Invented for the demo,MAS,SA
-S138,SAMPLE,Superfast,Chennai Central,Salem,Daily,included,,Invented for the demo,MAS,SA
-S139,SAMPLE,Superfast,Chennai Central,Salem,Mon Wed Fri Sat,included,,Invented for the demo,MAS,SA
-S140,SAMPLE,Superfast,Salem,Chennai Central,Daily,included,,Invented for the demo,SA,MAS
-S141,SAMPLE,Mail and express,Salem,Chennai Central,Daily,included,,Invented for the demo,SA,MAS
-S142,SAMPLE,Superfast,Salem,Chennai Central,Tue Thu Fri Sun,included,,Invented for the demo,SA,MAS
-S143,SAMPLE,Superfast,Chennai Egmore,Ramanathapuram,Daily,included,,Invented for the demo,MS,RMD
-S144,SAMPLE,Superfast,Chennai Egmore,Ramanathapuram,Daily,included,,Invented for the demo,MS,RMD
-S145,SAMPLE,Superfast,Chennai Egmore,Ramanathapuram,Mon Tue Thu Sat,included,,Invented for the demo,MS,RMD
-S146,SAMPLE,Superfast,Ramanathapuram,Chennai Egmore,Daily,included,,Invented for the demo,RMD,MS
-S147,SAMPLE,Mail and express,Ramanathapuram,Chennai Egmore,Daily,included,,Invented for the demo,RMD,MS
-S148,SAMPLE,Mail and express,Ramanathapuram,Chennai Egmore,Tue Thu Sat Sun,included,,Invented for the demo,RMD,MS
-S149,SAMPLE,Mail and express,Chennai Egmore,Thanjavur,Daily,included,,Invented for the demo,MS,TJ
-S150,SAMPLE,Superfast,Chennai Egmore,Thanjavur,Daily,included,,Invented for the demo,MS,TJ
-S151,SAMPLE,Superfast,Chennai Egmore,Thanjavur,Tue Thu Sat Sun,included,,Invented for the demo,MS,TJ
-S152,SAMPLE,Superfast,Thanjavur,Chennai Egmore,Daily,included,,Invented for the demo,TJ,MS
-S153,SAMPLE,Superfast,Thanjavur,Chennai Egmore,Daily,included,,Invented for the demo,TJ,MS
-S154,SAMPLE,Superfast,Thanjavur,Chennai Egmore,Tue Wed Thu Sun,included,,Invented for the demo,TJ,MS
-S155,SAMPLE,Superfast,Coimbatore,Nagercoil,Daily,included,,Invented for the demo,CBE,NCJ
-S156,SAMPLE,Superfast,Coimbatore,Nagercoil,Daily,included,,Invented for the demo,CBE,NCJ
-S157,SAMPLE,Superfast,Coimbatore,Nagercoil,Mon Wed Thu Fri,included,,Invented for the demo,CBE,NCJ
-S158,SAMPLE,Mail and express,Nagercoil,Coimbatore,Daily,included,,Invented for the demo,NCJ,CBE
-S159,SAMPLE,Superfast,Nagercoil,Coimbatore,Daily,included,,Invented for the demo,NCJ,CBE
-S160,SAMPLE,Mail and express,Nagercoil,Coimbatore,Tue Wed Thu Fri,included,,Invented for the demo,NCJ,CBE
-S161,SAMPLE,Mail and express,Chennai Central,Erode,Daily,included,,Invented for the demo,MAS,ED
-S162,SAMPLE,Mail and express,Chennai Central,Erode,Daily,included,,Invented for the demo,MAS,ED
-S163,SAMPLE,Mail and express,Chennai Central,Erode,Mon Tue Fri Sun,included,,Invented for the demo,MAS,ED
-S164,SAMPLE,Mail and express,Erode,Chennai Central,Daily,included,,Invented for the demo,ED,MAS
-S165,SAMPLE,Mail and express,Erode,Chennai Central,Daily,included,,Invented for the demo,ED,MAS
-S166,SAMPLE,Mail and express,Erode,Chennai Central,Tue Wed Fri Sun,included,,Invented for the demo,ED,MAS
-S167,SAMPLE,Superfast,Coimbatore,Nagapattinam,Daily,included,,Invented for the demo,CBE,NGT
-S168,SAMPLE,Superfast,Coimbatore,Nagapattinam,Daily,included,,Invented for the demo,CBE,NGT
-S169,SAMPLE,Superfast,Coimbatore,Nagapattinam,Mon Tue Wed Sun,included,,Invented for the demo,CBE,NGT
-S170,SAMPLE,Superfast,Nagapattinam,Coimbatore,Daily,included,,Invented for the demo,NGT,CBE
-S171,SAMPLE,Mail and express,Nagapattinam,Coimbatore,Daily,included,,Invented for the demo,NGT,CBE
-S172,SAMPLE,Superfast,Nagapattinam,Coimbatore,Mon Tue Wed Sat,included,,Invented for the demo,NGT,CBE
-S173,SAMPLE,Superfast,Chennai Egmore,Karaikkudi,Daily,included,,Invented for the demo,MS,KKDI
-S174,SAMPLE,Superfast,Chennai Egmore,Karaikkudi,Daily,included,,Invented for the demo,MS,KKDI
-S175,SAMPLE,Superfast,Chennai Egmore,Karaikkudi,Mon Wed Fri Sun,included,,Invented for the demo,MS,KKDI
-S176,SAMPLE,Mail and express,Karaikkudi,Chennai Egmore,Daily,included,,Invented for the demo,KKDI,MS
-S177,SAMPLE,Mail and express,Karaikkudi,Chennai Egmore,Daily,included,,Invented for the demo,KKDI,MS
-S178,SAMPLE,Superfast,Karaikkudi,Chennai Egmore,Mon Fri Sat Sun,included,,Invented for the demo,KKDI,MS
-S179,SAMPLE,Mail and express,Coimbatore,Madurai,Daily,included,,Invented for the demo,CBE,MDU
-S180,SAMPLE,Mail and express,Coimbatore,Madurai,Daily,included,,Invented for the demo,CBE,MDU
-S181,SAMPLE,Superfast,Coimbatore,Madurai,Mon Wed Fri Sat,included,,Invented for the demo,CBE,MDU
-S182,SAMPLE,Superfast,Madurai,Coimbatore,Daily,included,,Invented for the demo,MDU,CBE
-S183,SAMPLE,Superfast,Madurai,Coimbatore,Daily,included,,Invented for the demo,MDU,CBE
-S184,SAMPLE,Mail and express,Madurai,Coimbatore,Mon Wed Sat Sun,included,,Invented for the demo,MDU,CBE
-S185,SAMPLE,Superfast,Chennai Central,Madurai,Daily,included,,Invented for the demo,MAS,MDU
-S186,SAMPLE,Superfast,Chennai Central,Madurai,Daily,included,,Invented for the demo,MAS,MDU
-S187,SAMPLE,Superfast,Chennai Central,Madurai,Mon Tue Fri Sat,included,,Invented for the demo,MAS,MDU
-S188,SAMPLE,Superfast,Madurai,Chennai Central,Daily,included,,Invented for the demo,MDU,MAS
-S189,SAMPLE,Superfast,Madurai,Chennai Central,Daily,included,,Invented for the demo,MDU,MAS
-S190,SAMPLE,Superfast,Madurai,Chennai Central,Mon Wed Sat Sun,included,,Invented for the demo,MDU,MAS
-S191,SAMPLE,Superfast,Katpadi,Tiruchchirappalli,Daily,included,,Invented for the demo,KPD,TPJ
-S192,SAMPLE,Superfast,Katpadi,Tiruchchirappalli,Daily,included,,Invented for the demo,KPD,TPJ
-S193,SAMPLE,Superfast,Katpadi,Tiruchchirappalli,Tue Fri Sat Sun,included,,Invented for the demo,KPD,TPJ
-S194,SAMPLE,Superfast,Tiruchchirappalli,Katpadi,Daily,included,,Invented for the demo,TPJ,KPD
-S195,SAMPLE,Mail and express,Tiruchchirappalli,Katpadi,Daily,included,,Invented for the demo,TPJ,KPD
-S196,SAMPLE,Mail and express,Tiruchchirappalli,Katpadi,Mon Tue Wed Sat,included,,Invented for the demo,TPJ,KPD
-S197,SAMPLE,Premium day train,Chennai Central,Coimbatore,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MAS,CBE
-S198,SAMPLE,Premium day train,Coimbatore,Chennai Central,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,CBE,MAS
-S199,SAMPLE,Premium day train,Chennai Egmore,Tirunelveli,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MS,TEN
-S200,SAMPLE,Premium day train,Tirunelveli,Chennai Egmore,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,TEN,MS
-S201,SAMPLE,Premium day train,Chennai Egmore,Madurai,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MS,MDU
-S202,SAMPLE,Premium day train,Madurai,Chennai Egmore,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MDU,MS
-S203,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Thanjavur,Daily,included,,Invented for the demo,TPJ,TJ
-S204,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Thanjavur,Daily,included,,Invented for the demo,TPJ,TJ
-S205,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Thanjavur,Daily,included,,Invented for the demo,TPJ,TJ
-S206,SAMPLE,Passenger and MEMU,Thanjavur,Tiruchchirappalli,Daily,included,,Invented for the demo,TJ,TPJ
-S207,SAMPLE,Passenger and MEMU,Thanjavur,Tiruchchirappalli,Daily,included,,Invented for the demo,TJ,TPJ
-S208,SAMPLE,Passenger and MEMU,Thanjavur,Tiruchchirappalli,Daily,included,,Invented for the demo,TJ,TPJ
-S209,SAMPLE,Passenger and MEMU,Thanjavur,Nagapattinam,Daily,included,,Invented for the demo,TJ,NGT
-S210,SAMPLE,Passenger and MEMU,Thanjavur,Nagapattinam,Daily,included,,Invented for the demo,TJ,NGT
-S211,SAMPLE,Passenger and MEMU,Thanjavur,Nagapattinam,Daily,included,,Invented for the demo,TJ,NGT
-S212,SAMPLE,Passenger and MEMU,Nagapattinam,Thanjavur,Daily,included,,Invented for the demo,NGT,TJ
-S213,SAMPLE,Passenger and MEMU,Nagapattinam,Thanjavur,Daily,included,,Invented for the demo,NGT,TJ
-S214,SAMPLE,Passenger and MEMU,Nagapattinam,Thanjavur,Daily,included,,Invented for the demo,NGT,TJ
-S215,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Karaikkudi,Daily,included,,Invented for the demo,TPJ,KKDI
-S216,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Karaikkudi,Daily,included,,Invented for the demo,TPJ,KKDI
-S217,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Karaikkudi,Daily,included,,Invented for the demo,TPJ,KKDI
-S218,SAMPLE,Passenger and MEMU,Karaikkudi,Tiruchchirappalli,Daily,included,,Invented for the demo,KKDI,TPJ
-S219,SAMPLE,Passenger and MEMU,Karaikkudi,Tiruchchirappalli,Daily,included,,Invented for the demo,KKDI,TPJ
-S220,SAMPLE,Passenger and MEMU,Karaikkudi,Tiruchchirappalli,Daily,included,,Invented for the demo,KKDI,TPJ
-S221,SAMPLE,Passenger and MEMU,Madurai,Ramanathapuram,Daily,included,,Invented for the demo,MDU,RMD
-S222,SAMPLE,Passenger and MEMU,Madurai,Ramanathapuram,Daily,included,,Invented for the demo,MDU,RMD
-S223,SAMPLE,Passenger and MEMU,Madurai,Ramanathapuram,Daily,included,,Invented for the demo,MDU,RMD
-S224,SAMPLE,Passenger and MEMU,Ramanathapuram,Madurai,Daily,included,,Invented for the demo,RMD,MDU
-S225,SAMPLE,Passenger and MEMU,Ramanathapuram,Madurai,Daily,included,,Invented for the demo,RMD,MDU
-S226,SAMPLE,Passenger and MEMU,Ramanathapuram,Madurai,Daily,included,,Invented for the demo,RMD,MDU
-S227,SAMPLE,Passenger and MEMU,Tirunelveli,Nagercoil,Daily,included,,Invented for the demo,TEN,NCJ
-S228,SAMPLE,Passenger and MEMU,Tirunelveli,Nagercoil,Daily,included,,Invented for the demo,TEN,NCJ
-S229,SAMPLE,Passenger and MEMU,Tirunelveli,Nagercoil,Daily,included,,Invented for the demo,TEN,NCJ
-S230,SAMPLE,Passenger and MEMU,Nagercoil,Tirunelveli,Daily,included,,Invented for the demo,NCJ,TEN
-S231,SAMPLE,Passenger and MEMU,Nagercoil,Tirunelveli,Daily,included,,Invented for the demo,NCJ,TEN
-S232,SAMPLE,Passenger and MEMU,Nagercoil,Tirunelveli,Daily,included,,Invented for the demo,NCJ,TEN
-S233,SAMPLE,Passenger and MEMU,Tirunelveli,Thoothukudi,Daily,included,,Invented for the demo,TEN,TN
-S234,SAMPLE,Passenger and MEMU,Tirunelveli,Thoothukudi,Daily,included,,Invented for the demo,TEN,TN
-S235,SAMPLE,Passenger and MEMU,Tirunelveli,Thoothukudi,Daily,included,,Invented for the demo,TEN,TN
-S236,SAMPLE,Passenger and MEMU,Thoothukudi,Tirunelveli,Daily,included,,Invented for the demo,TN,TEN
-S237,SAMPLE,Passenger and MEMU,Thoothukudi,Tirunelveli,Daily,included,,Invented for the demo,TN,TEN
-S238,SAMPLE,Passenger and MEMU,Thoothukudi,Tirunelveli,Daily,included,,Invented for the demo,TN,TEN
-S239,SAMPLE,Passenger and MEMU,Villupuram,Puducherry,Daily,included,,Invented for the demo,VM,PDY
-S240,SAMPLE,Passenger and MEMU,Villupuram,Puducherry,Daily,included,,Invented for the demo,VM,PDY
-S241,SAMPLE,Passenger and MEMU,Villupuram,Puducherry,Daily,included,,Invented for the demo,VM,PDY
-S242,SAMPLE,Passenger and MEMU,Puducherry,Villupuram,Daily,included,,Invented for the demo,PDY,VM
-S243,SAMPLE,Passenger and MEMU,Puducherry,Villupuram,Daily,included,,Invented for the demo,PDY,VM
-S244,SAMPLE,Passenger and MEMU,Puducherry,Villupuram,Daily,included,,Invented for the demo,PDY,VM
-S245,SAMPLE,Passenger and MEMU,Villupuram,Katpadi,Daily,included,,Invented for the demo,VM,KPD
-S246,SAMPLE,Passenger and MEMU,Villupuram,Katpadi,Daily,included,,Invented for the demo,VM,KPD
-S247,SAMPLE,Passenger and MEMU,Villupuram,Katpadi,Daily,included,,Invented for the demo,VM,KPD
-S248,SAMPLE,Passenger and MEMU,Katpadi,Villupuram,Daily,included,,Invented for the demo,KPD,VM
-S249,SAMPLE,Passenger and MEMU,Katpadi,Villupuram,Daily,included,,Invented for the demo,KPD,VM
-S250,SAMPLE,Passenger and MEMU,Katpadi,Villupuram,Daily,included,,Invented for the demo,KPD,VM
-S251,SAMPLE,Passenger and MEMU,Salem,Vriddhachalam,Daily,included,,Invented for the demo,SA,VRI
-S252,SAMPLE,Passenger and MEMU,Salem,Vriddhachalam,Daily,included,,Invented for the demo,SA,VRI
-S253,SAMPLE,Passenger and MEMU,Salem,Vriddhachalam,Daily,included,,Invented for the demo,SA,VRI
-S254,SAMPLE,Passenger and MEMU,Vriddhachalam,Salem,Daily,included,,Invented for the demo,VRI,SA
-S255,SAMPLE,Passenger and MEMU,Vriddhachalam,Salem,Daily,included,,Invented for the demo,VRI,SA
-S256,SAMPLE,Passenger and MEMU,Vriddhachalam,Salem,Daily,included,,Invented for the demo,VRI,SA
-S257,SAMPLE,Passenger and MEMU,Erode,Tiruchchirappalli,Daily,included,,Invented for the demo,ED,TPJ
-S258,SAMPLE,Passenger and MEMU,Erode,Tiruchchirappalli,Daily,included,,Invented for the demo,ED,TPJ
-S259,SAMPLE,Passenger and MEMU,Erode,Tiruchchirappalli,Daily,included,,Invented for the demo,ED,TPJ
-S260,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Erode,Daily,included,,Invented for the demo,TPJ,ED
-S261,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Erode,Daily,included,,Invented for the demo,TPJ,ED
-S262,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Erode,Daily,included,,Invented for the demo,TPJ,ED
-S263,SAMPLE,Passenger and MEMU,Madurai,Dindigul,Daily,included,,Invented for the demo,MDU,DG
-S264,SAMPLE,Passenger and MEMU,Madurai,Dindigul,Daily,included,,Invented for the demo,MDU,DG
-S265,SAMPLE,Passenger and MEMU,Madurai,Dindigul,Daily,included,,Invented for the demo,MDU,DG
-S266,SAMPLE,Passenger and MEMU,Dindigul,Madurai,Daily,included,,Invented for the demo,DG,MDU
-S267,SAMPLE,Passenger and MEMU,Dindigul,Madurai,Daily,included,,Invented for the demo,DG,MDU
-S268,SAMPLE,Passenger and MEMU,Dindigul,Madurai,Daily,included,,Invented for the demo,DG,MDU
-S269,SAMPLE,Passenger and MEMU,Salem,Karur,Daily,included,,Invented for the demo,SA,KRR
-S270,SAMPLE,Passenger and MEMU,Salem,Karur,Daily,included,,Invented for the demo,SA,KRR
-S271,SAMPLE,Passenger and MEMU,Salem,Karur,Daily,included,,Invented for the demo,SA,KRR
-S272,SAMPLE,Passenger and MEMU,Karur,Salem,Daily,included,,Invented for the demo,KRR,SA
-S273,SAMPLE,Passenger and MEMU,Karur,Salem,Daily,included,,Invented for the demo,KRR,SA
-S274,SAMPLE,Passenger and MEMU,Karur,Salem,Daily,included,,Invented for the demo,KRR,SA
-S275,SAMPLE,Passenger and MEMU,Villupuram,Mayiladuthurai,Daily,included,,Invented for the demo,VM,MV
-S276,SAMPLE,Passenger and MEMU,Villupuram,Mayiladuthurai,Daily,included,,Invented for the demo,VM,MV
-S277,SAMPLE,Passenger and MEMU,Villupuram,Mayiladuthurai,Daily,included,,Invented for the demo,VM,MV
-S278,SAMPLE,Passenger and MEMU,Mayiladuthurai,Villupuram,Daily,included,,Invented for the demo,MV,VM
-S279,SAMPLE,Passenger and MEMU,Mayiladuthurai,Villupuram,Daily,included,,Invented for the demo,MV,VM
-S280,SAMPLE,Passenger and MEMU,Mayiladuthurai,Villupuram,Daily,included,,Invented for the demo,MV,VM
-S281,SAMPLE,Passenger and MEMU,Erode,Coimbatore,Daily,included,,Invented for the demo,ED,CBE
-S282,SAMPLE,Passenger and MEMU,Erode,Coimbatore,Daily,included,,Invented for the demo,ED,CBE
-S283,SAMPLE,Passenger and MEMU,Erode,Coimbatore,Daily,included,,Invented for the demo,ED,CBE
-S284,SAMPLE,Passenger and MEMU,Coimbatore,Erode,Daily,included,,Invented for the demo,CBE,ED
-S285,SAMPLE,Passenger and MEMU,Coimbatore,Erode,Daily,included,,Invented for the demo,CBE,ED
-S286,SAMPLE,Passenger and MEMU,Coimbatore,Erode,Daily,included,,Invented for the demo,CBE,ED
-S287,SAMPLE,Passenger and MEMU,Arakkonam,Katpadi,Daily,included,,Invented for the demo,AJJ,KPD
-S288,SAMPLE,Passenger and MEMU,Arakkonam,Katpadi,Daily,included,,Invented for the demo,AJJ,KPD
-S289,SAMPLE,Passenger and MEMU,Arakkonam,Katpadi,Daily,included,,Invented for the demo,AJJ,KPD
-S290,SAMPLE,Passenger and MEMU,Katpadi,Arakkonam,Daily,included,,Invented for the demo,KPD,AJJ
-S291,SAMPLE,Passenger and MEMU,Katpadi,Arakkonam,Daily,included,,Invented for the demo,KPD,AJJ
-S292,SAMPLE,Passenger and MEMU,Katpadi,Arakkonam,Daily,included,,Invented for the demo,KPD,AJJ
-S293,SAMPLE,Passenger and MEMU,Chengalpattu,Villupuram,Daily,included,,Invented for the demo,CGL,VM
-S294,SAMPLE,Passenger and MEMU,Chengalpattu,Villupuram,Daily,included,,Invented for the demo,CGL,VM
-S295,SAMPLE,Passenger and MEMU,Chengalpattu,Villupuram,Daily,included,,Invented for the demo,CGL,VM
-S296,SAMPLE,Passenger and MEMU,Villupuram,Chengalpattu,Daily,included,,Invented for the demo,VM,CGL
-S297,SAMPLE,Passenger and MEMU,Villupuram,Chengalpattu,Daily,included,,Invented for the demo,VM,CGL
-S298,SAMPLE,Passenger and MEMU,Villupuram,Chengalpattu,Daily,included,,Invented for the demo,VM,CGL
-S299,SAMPLE,Passenger and MEMU,Mayiladuthurai,Thanjavur,Daily,included,,Invented for the demo,MV,TJ
-S300,SAMPLE,Passenger and MEMU,Mayiladuthurai,Thanjavur,Daily,included,,Invented for the demo,MV,TJ
-S301,SAMPLE,Passenger and MEMU,Mayiladuthurai,Thanjavur,Daily,included,,Invented for the demo,MV,TJ
-S302,SAMPLE,Passenger and MEMU,Thanjavur,Mayiladuthurai,Daily,included,,Invented for the demo,TJ,MV
-S303,SAMPLE,Passenger and MEMU,Thanjavur,Mayiladuthurai,Daily,included,,Invented for the demo,TJ,MV
-S304,SAMPLE,Passenger and MEMU,Thanjavur,Mayiladuthurai,Daily,included,,Invented for the demo,TJ,MV
-S305,SAMPLE,Passenger and MEMU,Virudhunagar,Karaikkudi,Daily,included,,Invented for the demo,VPT,KKDI
-S306,SAMPLE,Passenger and MEMU,Virudhunagar,Karaikkudi,Daily,included,,Invented for the demo,VPT,KKDI
-S307,SAMPLE,Passenger and MEMU,Virudhunagar,Karaikkudi,Daily,included,,Invented for the demo,VPT,KKDI
-S308,SAMPLE,Passenger and MEMU,Karaikkudi,Virudhunagar,Daily,included,,Invented for the demo,KKDI,VPT
-S309,SAMPLE,Passenger and MEMU,Karaikkudi,Virudhunagar,Daily,included,,Invented for the demo,KKDI,VPT
-S310,SAMPLE,Passenger and MEMU,Karaikkudi,Virudhunagar,Daily,included,,Invented for the demo,KKDI,VPT
-S311,SAMPLE,Passenger and MEMU,Madurai,Virudhunagar,Daily,included,,Invented for the demo,MDU,VPT
-S312,SAMPLE,Passenger and MEMU,Madurai,Virudhunagar,Daily,included,,Invented for the demo,MDU,VPT
-S313,SAMPLE,Passenger and MEMU,Madurai,Virudhunagar,Daily,included,,Invented for the demo,MDU,VPT
-S314,SAMPLE,Passenger and MEMU,Virudhunagar,Madurai,Daily,included,,Invented for the demo,VPT,MDU
-S315,SAMPLE,Passenger and MEMU,Virudhunagar,Madurai,Daily,included,,Invented for the demo,VPT,MDU
-S316,SAMPLE,Passenger and MEMU,Virudhunagar,Madurai,Daily,included,,Invented for the demo,VPT,MDU
-S317,SAMPLE,Passenger and MEMU,Jolarpettai,Salem,Daily,included,,Invented for the demo,JTJ,SA
-S318,SAMPLE,Passenger and MEMU,Jolarpettai,Salem,Daily,included,,Invented for the demo,JTJ,SA
-S319,SAMPLE,Passenger and MEMU,Jolarpettai,Salem,Daily,included,,Invented for the demo,JTJ,SA
-S320,SAMPLE,Passenger and MEMU,Salem,Jolarpettai,Daily,included,,Invented for the demo,SA,JTJ
-S321,SAMPLE,Passenger and MEMU,Salem,Jolarpettai,Daily,included,,Invented for the demo,SA,JTJ
-S322,SAMPLE,Passenger and MEMU,Salem,Jolarpettai,Daily,included,,Invented for the demo,SA,JTJ
-S323,SAMPLE,Passenger and MEMU,Karur,Dindigul,Daily,included,,Invented for the demo,KRR,DG
-S324,SAMPLE,Passenger and MEMU,Karur,Dindigul,Daily,included,,Invented for the demo,KRR,DG
-S325,SAMPLE,Passenger and MEMU,Karur,Dindigul,Daily,included,,Invented for the demo,KRR,DG
-S326,SAMPLE,Passenger and MEMU,Dindigul,Karur,Daily,included,,Invented for the demo,DG,KRR
-S327,SAMPLE,Passenger and MEMU,Dindigul,Karur,Daily,included,,Invented for the demo,DG,KRR
-S328,SAMPLE,Passenger and MEMU,Dindigul,Karur,Daily,included,,Invented for the demo,DG,KRR
-S329,SAMPLE,Passenger and MEMU,Mayiladuthurai,Nagapattinam,Daily,included,,Invented for the demo,MV,NGT
-S330,SAMPLE,Passenger and MEMU,Mayiladuthurai,Nagapattinam,Daily,included,,Invented for the demo,MV,NGT
-S331,SAMPLE,Passenger and MEMU,Mayiladuthurai,Nagapattinam,Daily,included,,Invented for the demo,MV,NGT
-S332,SAMPLE,Passenger and MEMU,Nagapattinam,Mayiladuthurai,Daily,included,,Invented for the demo,NGT,MV
-S333,SAMPLE,Passenger and MEMU,Nagapattinam,Mayiladuthurai,Daily,included,,Invented for the demo,NGT,MV
-S334,SAMPLE,Passenger and MEMU,Nagapattinam,Mayiladuthurai,Daily,included,,Invented for the demo,NGT,MV
-S335,SAMPLE,Passenger and MEMU,Chengalpattu,Arakkonam,Daily,included,,Invented for the demo,CGL,AJJ
-S336,SAMPLE,Passenger and MEMU,Chengalpattu,Arakkonam,Daily,included,,Invented for the demo,CGL,AJJ
-S337,SAMPLE,Passenger and MEMU,Chengalpattu,Arakkonam,Daily,included,,Invented for the demo,CGL,AJJ
-S338,SAMPLE,Passenger and MEMU,Arakkonam,Chengalpattu,Daily,included,,Invented for the demo,AJJ,CGL
-S339,SAMPLE,Passenger and MEMU,Arakkonam,Chengalpattu,Daily,included,,Invented for the demo,AJJ,CGL
-S340,SAMPLE,Passenger and MEMU,Arakkonam,Chengalpattu,Daily,included,,Invented for the demo,AJJ,CGL
-S341,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Dindigul,Daily,included,,Invented for the demo,TPJ,DG
-S342,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Dindigul,Daily,included,,Invented for the demo,TPJ,DG
-S343,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Dindigul,Daily,included,,Invented for the demo,TPJ,DG
-S344,SAMPLE,Passenger and MEMU,Dindigul,Tiruchchirappalli,Daily,included,,Invented for the demo,DG,TPJ
-S345,SAMPLE,Passenger and MEMU,Dindigul,Tiruchchirappalli,Daily,included,,Invented for the demo,DG,TPJ
-S346,SAMPLE,Passenger and MEMU,Dindigul,Tiruchchirappalli,Daily,included,,Invented for the demo,DG,TPJ
-S347,SAMPLE,Passenger and MEMU,Vriddhachalam,Tiruchchirappalli,Daily,included,,Invented for the demo,VRI,TPJ
-S348,SAMPLE,Passenger and MEMU,Vriddhachalam,Tiruchchirappalli,Daily,included,,Invented for the demo,VRI,TPJ
-S349,SAMPLE,Passenger and MEMU,Vriddhachalam,Tiruchchirappalli,Daily,included,,Invented for the demo,VRI,TPJ
-S350,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Vriddhachalam,Daily,included,,Invented for the demo,TPJ,VRI
-S351,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Vriddhachalam,Daily,included,,Invented for the demo,TPJ,VRI
-S352,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Vriddhachalam,Daily,included,,Invented for the demo,TPJ,VRI
-S353,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S354,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S355,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S356,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S357,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S358,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S359,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S360,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S361,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S362,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S363,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S364,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S365,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S366,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S367,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S368,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S369,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S370,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S371,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S372,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S373,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S374,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S375,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S376,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S377,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
-S378,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S379,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S380,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S381,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S382,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S383,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S384,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S385,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S386,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S387,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S388,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S389,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S390,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S391,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S392,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S393,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S394,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S395,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S396,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S397,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S398,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S399,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S400,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S401,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S402,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
-S403,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S404,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S405,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S406,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S407,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S408,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S409,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S410,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S411,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S412,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S413,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S414,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S415,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S416,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S417,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S418,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S419,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S420,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S421,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S422,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S423,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S424,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S425,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S426,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S427,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
-S428,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S429,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S430,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S431,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S432,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S433,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S434,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S435,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S436,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S437,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S438,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S439,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S440,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S441,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S442,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S443,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S444,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S445,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S446,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S447,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S448,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S449,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S450,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S451,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S452,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
-S453,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S454,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S455,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S456,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S457,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S458,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S459,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S460,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S461,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S462,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S463,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S464,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S465,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S466,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S467,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S468,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S469,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S470,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S471,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S472,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S473,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S474,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S475,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S476,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S477,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
-S478,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S479,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S480,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S481,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S482,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S483,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S484,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S485,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S486,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S487,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S488,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S489,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S490,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S491,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S492,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S493,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S494,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S495,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S496,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S497,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S498,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S499,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S500,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S501,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
-S502,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S101,SAMPLE,Mail and express,Chennai Central,Coimbatore,Daily,included,,Invented for the demo,MAS,CBE
+S102,SAMPLE,Superfast,Chennai Central,Coimbatore,Daily,included,,Invented for the demo,MAS,CBE
+S103,SAMPLE,Mail and express,Coimbatore,Chennai Central,Daily,included,,Invented for the demo,CBE,MAS
+S104,SAMPLE,Mail and express,Coimbatore,Chennai Central,Tue Wed Thu Fri,included,,Invented for the demo,CBE,MAS
+S105,SAMPLE,Superfast,Chennai Central,Tirunelveli,Daily,included,,Invented for the demo,MAS,TEN
+S106,SAMPLE,Superfast,Chennai Central,Tirunelveli,Wed Thu Fri Sun,included,,Invented for the demo,MAS,TEN
+S107,SAMPLE,Superfast,Tirunelveli,Chennai Central,Daily,included,,Invented for the demo,TEN,MAS
+S108,SAMPLE,Superfast,Tirunelveli,Chennai Central,Daily,included,,Invented for the demo,TEN,MAS
+S109,SAMPLE,Mail and express,Chennai Egmore,Madurai,Daily,included,,Invented for the demo,MS,MDU
+S110,SAMPLE,Mail and express,Chennai Egmore,Madurai,Mon Wed Fri Sat,included,,Invented for the demo,MS,MDU
+S111,SAMPLE,Superfast,Madurai,Chennai Egmore,Daily,included,,Invented for the demo,MDU,MS
+S112,SAMPLE,Mail and express,Madurai,Chennai Egmore,Daily,included,,Invented for the demo,MDU,MS
+S113,SAMPLE,Superfast,Chennai Egmore,Tiruchchirappalli,Daily,included,,Invented for the demo,MS,TPJ
+S114,SAMPLE,Mail and express,Chennai Egmore,Tiruchchirappalli,Daily,included,,Invented for the demo,MS,TPJ
+S115,SAMPLE,Superfast,Tiruchchirappalli,Chennai Egmore,Daily,included,,Invented for the demo,TPJ,MS
+S116,SAMPLE,Mail and express,Tiruchchirappalli,Chennai Egmore,Mon Thu Sat Sun,included,,Invented for the demo,TPJ,MS
+S117,SAMPLE,Superfast,Chennai Egmore,Nagercoil,Daily,included,,Invented for the demo,MS,NCJ
+S118,SAMPLE,Mail and express,Chennai Egmore,Nagercoil,Mon Tue Thu Sun,included,,Invented for the demo,MS,NCJ
+S119,SAMPLE,Superfast,Nagercoil,Chennai Egmore,Daily,included,,Invented for the demo,NCJ,MS
+S120,SAMPLE,Mail and express,Nagercoil,Chennai Egmore,Tue Fri Sat Sun,included,,Invented for the demo,NCJ,MS
+S121,SAMPLE,Mail and express,Chennai Egmore,Thoothukudi,Daily,included,,Invented for the demo,MS,TN
+S122,SAMPLE,Superfast,Chennai Egmore,Thoothukudi,Mon Wed Thu Sun,included,,Invented for the demo,MS,TN
+S123,SAMPLE,Superfast,Thoothukudi,Chennai Egmore,Daily,included,,Invented for the demo,TN,MS
+S124,SAMPLE,Superfast,Thoothukudi,Chennai Egmore,Wed Thu Sat Sun,included,,Invented for the demo,TN,MS
+S125,SAMPLE,Superfast,Chennai Egmore,Ramanathapuram,Daily,included,,Invented for the demo,MS,RMD
+S126,SAMPLE,Superfast,Chennai Egmore,Ramanathapuram,Mon Tue Wed Fri,included,,Invented for the demo,MS,RMD
+S127,SAMPLE,Superfast,Ramanathapuram,Chennai Egmore,Daily,included,,Invented for the demo,RMD,MS
+S128,SAMPLE,Mail and express,Ramanathapuram,Chennai Egmore,Daily,included,,Invented for the demo,RMD,MS
+S129,SAMPLE,Superfast,Chennai Egmore,Thanjavur,Daily,included,,Invented for the demo,MS,TJ
+S130,SAMPLE,Superfast,Chennai Egmore,Thanjavur,Daily,included,,Invented for the demo,MS,TJ
+S131,SAMPLE,Superfast,Thanjavur,Chennai Egmore,Daily,included,,Invented for the demo,TJ,MS
+S132,SAMPLE,Mail and express,Thanjavur,Chennai Egmore,Daily,included,,Invented for the demo,TJ,MS
+S133,SAMPLE,Mail and express,Coimbatore,Nagercoil,Daily,included,,Invented for the demo,CBE,NCJ
+S134,SAMPLE,Mail and express,Coimbatore,Nagercoil,Wed Fri Sat Sun,included,,Invented for the demo,CBE,NCJ
+S135,SAMPLE,Mail and express,Nagercoil,Coimbatore,Daily,included,,Invented for the demo,NCJ,CBE
+S136,SAMPLE,Superfast,Nagercoil,Coimbatore,Daily,included,,Invented for the demo,NCJ,CBE
+S137,SAMPLE,Superfast,Coimbatore,Nagapattinam,Daily,included,,Invented for the demo,CBE,NGT
+S138,SAMPLE,Mail and express,Coimbatore,Nagapattinam,Mon Tue Wed Sat,included,,Invented for the demo,CBE,NGT
+S139,SAMPLE,Superfast,Nagapattinam,Coimbatore,Daily,included,,Invented for the demo,NGT,CBE
+S140,SAMPLE,Superfast,Nagapattinam,Coimbatore,Daily,included,,Invented for the demo,NGT,CBE
+S141,SAMPLE,Superfast,Coimbatore,Madurai,Daily,included,,Invented for the demo,CBE,MDU
+S142,SAMPLE,Superfast,Coimbatore,Madurai,Daily,included,,Invented for the demo,CBE,MDU
+S143,SAMPLE,Superfast,Madurai,Coimbatore,Daily,included,,Invented for the demo,MDU,CBE
+S144,SAMPLE,Superfast,Madurai,Coimbatore,Daily,included,,Invented for the demo,MDU,CBE
+S145,SAMPLE,Mail and express,Chennai Central,Bengaluru,Daily,included,,Invented for the demo,MAS,SBC
+S146,SAMPLE,Mail and express,Chennai Central,Bengaluru,Daily,included,,Invented for the demo,MAS,SBC
+S147,SAMPLE,Superfast,Bengaluru,Chennai Central,Daily,included,,Invented for the demo,SBC,MAS
+S148,SAMPLE,Mail and express,Bengaluru,Chennai Central,Daily,included,,Invented for the demo,SBC,MAS
+S149,SAMPLE,Superfast,Chennai Central,Thiruvananthapuram,Daily,included,,Invented for the demo,MAS,TVC
+S150,SAMPLE,Superfast,Chennai Central,Thiruvananthapuram,Daily,included,,Invented for the demo,MAS,TVC
+S151,SAMPLE,Mail and express,Thiruvananthapuram,Chennai Central,Daily,included,,Invented for the demo,TVC,MAS
+S152,SAMPLE,Mail and express,Thiruvananthapuram,Chennai Central,Wed Thu Fri Sun,included,,Invented for the demo,TVC,MAS
+S153,SAMPLE,Superfast,Chennai Central,Mangaluru,Daily,included,,Invented for the demo,MAS,MAQ
+S154,SAMPLE,Mail and express,Chennai Central,Mangaluru,Mon Wed Sat Sun,included,,Invented for the demo,MAS,MAQ
+S155,SAMPLE,Mail and express,Mangaluru,Chennai Central,Daily,included,,Invented for the demo,MAQ,MAS
+S156,SAMPLE,Mail and express,Mangaluru,Chennai Central,Mon Tue Wed Fri,included,,Invented for the demo,MAQ,MAS
+S157,SAMPLE,Mail and express,Chennai Central,Secunderabad,Daily,included,,Invented for the demo,MAS,SC
+S158,SAMPLE,Superfast,Chennai Central,Secunderabad,Daily,included,,Invented for the demo,MAS,SC
+S159,SAMPLE,Superfast,Secunderabad,Chennai Central,Daily,included,,Invented for the demo,SC,MAS
+S160,SAMPLE,Mail and express,Secunderabad,Chennai Central,Daily,included,,Invented for the demo,SC,MAS
+S161,SAMPLE,Superfast,Chennai Central,Vijayawada,Daily,included,,Invented for the demo,MAS,BZA
+S162,SAMPLE,Superfast,Chennai Central,Vijayawada,Daily,included,,Invented for the demo,MAS,BZA
+S163,SAMPLE,Mail and express,Vijayawada,Chennai Central,Daily,included,,Invented for the demo,BZA,MAS
+S164,SAMPLE,Superfast,Vijayawada,Chennai Central,Daily,included,,Invented for the demo,BZA,MAS
+S165,SAMPLE,Superfast,Chennai Central,Visakhapatnam,Daily,included,,Invented for the demo,MAS,VSKP
+S166,SAMPLE,Mail and express,Chennai Central,Visakhapatnam,Mon Tue Sat Sun,included,,Invented for the demo,MAS,VSKP
+S167,SAMPLE,Superfast,Visakhapatnam,Chennai Central,Daily,included,,Invented for the demo,VSKP,MAS
+S168,SAMPLE,Superfast,Visakhapatnam,Chennai Central,Mon Tue Fri Sat,included,,Invented for the demo,VSKP,MAS
+S169,SAMPLE,Mail and express,Chennai Central,Tirupati,Daily,included,,Invented for the demo,MAS,TPTY
+S170,SAMPLE,Superfast,Chennai Central,Tirupati,Wed Fri Sat Sun,included,,Invented for the demo,MAS,TPTY
+S171,SAMPLE,Superfast,Tirupati,Chennai Central,Daily,included,,Invented for the demo,TPTY,MAS
+S172,SAMPLE,Mail and express,Tirupati,Chennai Central,Daily,included,,Invented for the demo,TPTY,MAS
+S173,SAMPLE,Mail and express,Chennai Central,Hubballi,Daily,included,,Invented for the demo,MAS,UBL
+S174,SAMPLE,Superfast,Chennai Central,Hubballi,Tue Wed Thu Sun,included,,Invented for the demo,MAS,UBL
+S175,SAMPLE,Mail and express,Hubballi,Chennai Central,Daily,included,,Invented for the demo,UBL,MAS
+S176,SAMPLE,Superfast,Hubballi,Chennai Central,Daily,included,,Invented for the demo,UBL,MAS
+S177,SAMPLE,Superfast,Bengaluru,Secunderabad,Daily,included,,Invented for the demo,SBC,SC
+S178,SAMPLE,Superfast,Bengaluru,Secunderabad,Tue Wed Fri Sat,included,,Invented for the demo,SBC,SC
+S179,SAMPLE,Superfast,Secunderabad,Bengaluru,Daily,included,,Invented for the demo,SC,SBC
+S180,SAMPLE,Superfast,Secunderabad,Bengaluru,Mon Thu Fri Sun,included,,Invented for the demo,SC,SBC
+S181,SAMPLE,Mail and express,Bengaluru,Thiruvananthapuram,Daily,included,,Invented for the demo,SBC,TVC
+S182,SAMPLE,Superfast,Bengaluru,Thiruvananthapuram,Mon Tue Fri Sat,included,,Invented for the demo,SBC,TVC
+S183,SAMPLE,Superfast,Thiruvananthapuram,Bengaluru,Daily,included,,Invented for the demo,TVC,SBC
+S184,SAMPLE,Mail and express,Thiruvananthapuram,Bengaluru,Daily,included,,Invented for the demo,TVC,SBC
+S185,SAMPLE,Superfast,Bengaluru,Mangaluru,Daily,included,,Invented for the demo,SBC,MAQ
+S186,SAMPLE,Mail and express,Bengaluru,Mangaluru,Mon Tue Fri Sat,included,,Invented for the demo,SBC,MAQ
+S187,SAMPLE,Superfast,Mangaluru,Bengaluru,Daily,included,,Invented for the demo,MAQ,SBC
+S188,SAMPLE,Superfast,Mangaluru,Bengaluru,Daily,included,,Invented for the demo,MAQ,SBC
+S189,SAMPLE,Mail and express,Bengaluru,Hubballi,Daily,included,,Invented for the demo,SBC,UBL
+S190,SAMPLE,Mail and express,Bengaluru,Hubballi,Wed Fri Sat Sun,included,,Invented for the demo,SBC,UBL
+S191,SAMPLE,Superfast,Hubballi,Bengaluru,Daily,included,,Invented for the demo,UBL,SBC
+S192,SAMPLE,Superfast,Hubballi,Bengaluru,Daily,included,,Invented for the demo,UBL,SBC
+S193,SAMPLE,Mail and express,Bengaluru,Belagavi,Daily,included,,Invented for the demo,SBC,BGM
+S194,SAMPLE,Mail and express,Bengaluru,Belagavi,Mon Tue Fri Sun,included,,Invented for the demo,SBC,BGM
+S195,SAMPLE,Superfast,Belagavi,Bengaluru,Daily,included,,Invented for the demo,BGM,SBC
+S196,SAMPLE,Superfast,Belagavi,Bengaluru,Mon Wed Fri Sat,included,,Invented for the demo,BGM,SBC
+S197,SAMPLE,Superfast,Bengaluru,Vijayawada,Daily,included,,Invented for the demo,SBC,BZA
+S198,SAMPLE,Superfast,Bengaluru,Vijayawada,Mon Tue Wed Sun,included,,Invented for the demo,SBC,BZA
+S199,SAMPLE,Superfast,Vijayawada,Bengaluru,Daily,included,,Invented for the demo,BZA,SBC
+S200,SAMPLE,Superfast,Vijayawada,Bengaluru,Daily,included,,Invented for the demo,BZA,SBC
+S201,SAMPLE,Superfast,Bengaluru,Tirupati,Daily,included,,Invented for the demo,SBC,TPTY
+S202,SAMPLE,Mail and express,Bengaluru,Tirupati,Tue Wed Thu Sat,included,,Invented for the demo,SBC,TPTY
+S203,SAMPLE,Superfast,Tirupati,Bengaluru,Daily,included,,Invented for the demo,TPTY,SBC
+S204,SAMPLE,Mail and express,Tirupati,Bengaluru,Daily,included,,Invented for the demo,TPTY,SBC
+S205,SAMPLE,Mail and express,Bengaluru,Madurai,Daily,included,,Invented for the demo,SBC,MDU
+S206,SAMPLE,Superfast,Bengaluru,Madurai,Wed Thu Fri Sat,included,,Invented for the demo,SBC,MDU
+S207,SAMPLE,Superfast,Madurai,Bengaluru,Daily,included,,Invented for the demo,MDU,SBC
+S208,SAMPLE,Mail and express,Madurai,Bengaluru,Wed Thu Fri Sun,included,,Invented for the demo,MDU,SBC
+S209,SAMPLE,Superfast,Bengaluru,Coimbatore,Daily,included,,Invented for the demo,SBC,CBE
+S210,SAMPLE,Mail and express,Bengaluru,Coimbatore,Mon Wed Thu Sat,included,,Invented for the demo,SBC,CBE
+S211,SAMPLE,Superfast,Coimbatore,Bengaluru,Daily,included,,Invented for the demo,CBE,SBC
+S212,SAMPLE,Superfast,Coimbatore,Bengaluru,Mon Tue Wed Sun,included,,Invented for the demo,CBE,SBC
+S213,SAMPLE,Superfast,Mysuru,Chennai Central,Daily,included,,Invented for the demo,MYS,MAS
+S214,SAMPLE,Superfast,Mysuru,Chennai Central,Daily,included,,Invented for the demo,MYS,MAS
+S215,SAMPLE,Superfast,Chennai Central,Mysuru,Daily,included,,Invented for the demo,MAS,MYS
+S216,SAMPLE,Mail and express,Chennai Central,Mysuru,Daily,included,,Invented for the demo,MAS,MYS
+S217,SAMPLE,Mail and express,Mysuru,Secunderabad,Daily,included,,Invented for the demo,MYS,SC
+S218,SAMPLE,Mail and express,Mysuru,Secunderabad,Tue Fri Sat Sun,included,,Invented for the demo,MYS,SC
+S219,SAMPLE,Superfast,Secunderabad,Mysuru,Daily,included,,Invented for the demo,SC,MYS
+S220,SAMPLE,Superfast,Secunderabad,Mysuru,Mon Wed Fri Sat,included,,Invented for the demo,SC,MYS
+S221,SAMPLE,Superfast,Mysuru,Tiruchchirappalli,Daily,included,,Invented for the demo,MYS,TPJ
+S222,SAMPLE,Mail and express,Mysuru,Tiruchchirappalli,Wed Thu Sat Sun,included,,Invented for the demo,MYS,TPJ
+S223,SAMPLE,Superfast,Tiruchchirappalli,Mysuru,Daily,included,,Invented for the demo,TPJ,MYS
+S224,SAMPLE,Mail and express,Tiruchchirappalli,Mysuru,Mon Tue Wed Sun,included,,Invented for the demo,TPJ,MYS
+S225,SAMPLE,Mail and express,Bengaluru,Vijayapura,Daily,included,,Invented for the demo,SBC,BJP
+S226,SAMPLE,Superfast,Bengaluru,Vijayapura,Daily,included,,Invented for the demo,SBC,BJP
+S227,SAMPLE,Mail and express,Vijayapura,Bengaluru,Daily,included,,Invented for the demo,BJP,SBC
+S228,SAMPLE,Superfast,Vijayapura,Bengaluru,Tue Wed Thu Sun,included,,Invented for the demo,BJP,SBC
+S229,SAMPLE,Superfast,Bengaluru,Kalaburagi,Daily,included,,Invented for the demo,SBC,KLBG
+S230,SAMPLE,Superfast,Bengaluru,Kalaburagi,Daily,included,,Invented for the demo,SBC,KLBG
+S231,SAMPLE,Superfast,Kalaburagi,Bengaluru,Daily,included,,Invented for the demo,KLBG,SBC
+S232,SAMPLE,Mail and express,Kalaburagi,Bengaluru,Daily,included,,Invented for the demo,KLBG,SBC
+S233,SAMPLE,Superfast,Bengaluru,Karwar,Daily,included,,Invented for the demo,SBC,KAWR
+S234,SAMPLE,Superfast,Bengaluru,Karwar,Tue Wed Thu Fri,included,,Invented for the demo,SBC,KAWR
+S235,SAMPLE,Superfast,Karwar,Bengaluru,Daily,included,,Invented for the demo,KAWR,SBC
+S236,SAMPLE,Superfast,Karwar,Bengaluru,Mon Wed Thu Sun,included,,Invented for the demo,KAWR,SBC
+S237,SAMPLE,Superfast,Thiruvananthapuram,Mangaluru,Daily,included,,Invented for the demo,TVC,MAQ
+S238,SAMPLE,Mail and express,Thiruvananthapuram,Mangaluru,Tue Wed Thu Fri,included,,Invented for the demo,TVC,MAQ
+S239,SAMPLE,Superfast,Mangaluru,Thiruvananthapuram,Daily,included,,Invented for the demo,MAQ,TVC
+S240,SAMPLE,Superfast,Mangaluru,Thiruvananthapuram,Daily,included,,Invented for the demo,MAQ,TVC
+S241,SAMPLE,Superfast,Thiruvananthapuram,Secunderabad,Daily,included,,Invented for the demo,TVC,SC
+S242,SAMPLE,Mail and express,Thiruvananthapuram,Secunderabad,Wed Thu Fri Sat,included,,Invented for the demo,TVC,SC
+S243,SAMPLE,Mail and express,Secunderabad,Thiruvananthapuram,Daily,included,,Invented for the demo,SC,TVC
+S244,SAMPLE,Mail and express,Secunderabad,Thiruvananthapuram,Daily,included,,Invented for the demo,SC,TVC
+S245,SAMPLE,Superfast,Ernakulam,Bengaluru,Daily,included,,Invented for the demo,ERS,SBC
+S246,SAMPLE,Superfast,Ernakulam,Bengaluru,Tue Wed Thu Sun,included,,Invented for the demo,ERS,SBC
+S247,SAMPLE,Mail and express,Bengaluru,Ernakulam,Daily,included,,Invented for the demo,SBC,ERS
+S248,SAMPLE,Mail and express,Bengaluru,Ernakulam,Daily,included,,Invented for the demo,SBC,ERS
+S249,SAMPLE,Superfast,Ernakulam,Palasa,Daily,included,,Invented for the demo,ERS,PSA
+S250,SAMPLE,Mail and express,Ernakulam,Palasa,Tue Wed Thu Sun,included,,Invented for the demo,ERS,PSA
+S251,SAMPLE,Mail and express,Palasa,Ernakulam,Daily,included,,Invented for the demo,PSA,ERS
+S252,SAMPLE,Superfast,Palasa,Ernakulam,Daily,included,,Invented for the demo,PSA,ERS
+S253,SAMPLE,Mail and express,Thiruvananthapuram,Madurai,Daily,included,,Invented for the demo,TVC,MDU
+S254,SAMPLE,Superfast,Thiruvananthapuram,Madurai,Tue Fri Sat Sun,included,,Invented for the demo,TVC,MDU
+S255,SAMPLE,Mail and express,Madurai,Thiruvananthapuram,Daily,included,,Invented for the demo,MDU,TVC
+S256,SAMPLE,Mail and express,Madurai,Thiruvananthapuram,Tue Wed Fri Sun,included,,Invented for the demo,MDU,TVC
+S257,SAMPLE,Superfast,Kozhikode,Coimbatore,Daily,included,,Invented for the demo,CLT,CBE
+S258,SAMPLE,Mail and express,Kozhikode,Coimbatore,Daily,included,,Invented for the demo,CLT,CBE
+S259,SAMPLE,Superfast,Coimbatore,Kozhikode,Daily,included,,Invented for the demo,CBE,CLT
+S260,SAMPLE,Mail and express,Coimbatore,Kozhikode,Daily,included,,Invented for the demo,CBE,CLT
+S261,SAMPLE,Mail and express,Secunderabad,Visakhapatnam,Daily,included,,Invented for the demo,SC,VSKP
+S262,SAMPLE,Mail and express,Secunderabad,Visakhapatnam,Daily,included,,Invented for the demo,SC,VSKP
+S263,SAMPLE,Superfast,Visakhapatnam,Secunderabad,Daily,included,,Invented for the demo,VSKP,SC
+S264,SAMPLE,Superfast,Visakhapatnam,Secunderabad,Mon Tue Wed Sun,included,,Invented for the demo,VSKP,SC
+S265,SAMPLE,Superfast,Secunderabad,Vijayawada,Daily,included,,Invented for the demo,SC,BZA
+S266,SAMPLE,Superfast,Secunderabad,Vijayawada,Mon Wed Sat Sun,included,,Invented for the demo,SC,BZA
+S267,SAMPLE,Superfast,Vijayawada,Secunderabad,Daily,included,,Invented for the demo,BZA,SC
+S268,SAMPLE,Mail and express,Vijayawada,Secunderabad,Daily,included,,Invented for the demo,BZA,SC
+S269,SAMPLE,Superfast,Secunderabad,Tirupati,Daily,included,,Invented for the demo,SC,TPTY
+S270,SAMPLE,Superfast,Secunderabad,Tirupati,Tue Wed Thu Sun,included,,Invented for the demo,SC,TPTY
+S271,SAMPLE,Mail and express,Tirupati,Secunderabad,Daily,included,,Invented for the demo,TPTY,SC
+S272,SAMPLE,Mail and express,Tirupati,Secunderabad,Thu Fri Sat Sun,included,,Invented for the demo,TPTY,SC
+S273,SAMPLE,Superfast,Secunderabad,Guntur,Daily,included,,Invented for the demo,SC,GNT
+S274,SAMPLE,Mail and express,Secunderabad,Guntur,Tue Wed Fri Sat,included,,Invented for the demo,SC,GNT
+S275,SAMPLE,Superfast,Guntur,Secunderabad,Daily,included,,Invented for the demo,GNT,SC
+S276,SAMPLE,Mail and express,Guntur,Secunderabad,Mon Tue Thu Fri,included,,Invented for the demo,GNT,SC
+S277,SAMPLE,Mail and express,Hyderabad,Kakinada,Daily,included,,Invented for the demo,HYB,CCT
+S278,SAMPLE,Mail and express,Hyderabad,Kakinada,Mon Thu Fri Sun,included,,Invented for the demo,HYB,CCT
+S279,SAMPLE,Mail and express,Kakinada,Hyderabad,Daily,included,,Invented for the demo,CCT,HYB
+S280,SAMPLE,Superfast,Kakinada,Hyderabad,Daily,included,,Invented for the demo,CCT,HYB
+S281,SAMPLE,Superfast,Secunderabad,Machilipatnam,Daily,included,,Invented for the demo,SC,MTM
+S282,SAMPLE,Mail and express,Secunderabad,Machilipatnam,Daily,included,,Invented for the demo,SC,MTM
+S283,SAMPLE,Mail and express,Machilipatnam,Secunderabad,Daily,included,,Invented for the demo,MTM,SC
+S284,SAMPLE,Mail and express,Machilipatnam,Secunderabad,Mon Wed Thu Sun,included,,Invented for the demo,MTM,SC
+S285,SAMPLE,Superfast,Secunderabad,Nizamabad,Daily,included,,Invented for the demo,SC,NZB
+S286,SAMPLE,Mail and express,Secunderabad,Nizamabad,Mon Wed Sat Sun,included,,Invented for the demo,SC,NZB
+S287,SAMPLE,Superfast,Nizamabad,Secunderabad,Daily,included,,Invented for the demo,NZB,SC
+S288,SAMPLE,Superfast,Nizamabad,Secunderabad,Thu Fri Sat Sun,included,,Invented for the demo,NZB,SC
+S289,SAMPLE,Mail and express,Secunderabad,Hubballi,Daily,included,,Invented for the demo,SC,UBL
+S290,SAMPLE,Superfast,Secunderabad,Hubballi,Daily,included,,Invented for the demo,SC,UBL
+S291,SAMPLE,Superfast,Hubballi,Secunderabad,Daily,included,,Invented for the demo,UBL,SC
+S292,SAMPLE,Superfast,Hubballi,Secunderabad,Daily,included,,Invented for the demo,UBL,SC
+S293,SAMPLE,Superfast,Secunderabad,Kalaburagi,Daily,included,,Invented for the demo,SC,KLBG
+S294,SAMPLE,Mail and express,Secunderabad,Kalaburagi,Daily,included,,Invented for the demo,SC,KLBG
+S295,SAMPLE,Mail and express,Kalaburagi,Secunderabad,Daily,included,,Invented for the demo,KLBG,SC
+S296,SAMPLE,Mail and express,Kalaburagi,Secunderabad,Tue Wed Thu Sun,included,,Invented for the demo,KLBG,SC
+S297,SAMPLE,Superfast,Peddapalli,Vijayawada,Daily,included,,Invented for the demo,PDPL,BZA
+S298,SAMPLE,Mail and express,Peddapalli,Vijayawada,Daily,included,,Invented for the demo,PDPL,BZA
+S299,SAMPLE,Superfast,Vijayawada,Peddapalli,Daily,included,,Invented for the demo,BZA,PDPL
+S300,SAMPLE,Superfast,Vijayawada,Peddapalli,Thu Fri Sat Sun,included,,Invented for the demo,BZA,PDPL
+S301,SAMPLE,Superfast,Palasa,Vijayawada,Daily,included,,Invented for the demo,PSA,BZA
+S302,SAMPLE,Superfast,Palasa,Vijayawada,Daily,included,,Invented for the demo,PSA,BZA
+S303,SAMPLE,Superfast,Vijayawada,Palasa,Daily,included,,Invented for the demo,BZA,PSA
+S304,SAMPLE,Mail and express,Vijayawada,Palasa,Daily,included,,Invented for the demo,BZA,PSA
+S305,SAMPLE,Superfast,Visakhapatnam,Tirupati,Daily,included,,Invented for the demo,VSKP,TPTY
+S306,SAMPLE,Mail and express,Visakhapatnam,Tirupati,Daily,included,,Invented for the demo,VSKP,TPTY
+S307,SAMPLE,Mail and express,Tirupati,Visakhapatnam,Daily,included,,Invented for the demo,TPTY,VSKP
+S308,SAMPLE,Superfast,Tirupati,Visakhapatnam,Daily,included,,Invented for the demo,TPTY,VSKP
+S309,SAMPLE,Superfast,Guntakal,Vijayawada,Daily,included,,Invented for the demo,GTL,BZA
+S310,SAMPLE,Mail and express,Guntakal,Vijayawada,Daily,included,,Invented for the demo,GTL,BZA
+S311,SAMPLE,Superfast,Vijayawada,Guntakal,Daily,included,,Invented for the demo,BZA,GTL
+S312,SAMPLE,Mail and express,Vijayawada,Guntakal,Daily,included,,Invented for the demo,BZA,GTL
+S313,SAMPLE,Superfast,Hyderabad,Chennai Central,Daily,included,,Invented for the demo,HYB,MAS
+S314,SAMPLE,Superfast,Hyderabad,Chennai Central,Mon Tue Wed Sun,included,,Invented for the demo,HYB,MAS
+S315,SAMPLE,Mail and express,Chennai Central,Hyderabad,Daily,included,,Invented for the demo,MAS,HYB
+S316,SAMPLE,Superfast,Chennai Central,Hyderabad,Mon Thu Fri Sat,included,,Invented for the demo,MAS,HYB
+S317,SAMPLE,Superfast,Tirupati,Ramanathapuram,Daily,included,,Invented for the demo,TPTY,RMD
+S318,SAMPLE,Superfast,Tirupati,Ramanathapuram,Mon Tue Thu Sun,included,,Invented for the demo,TPTY,RMD
+S319,SAMPLE,Superfast,Ramanathapuram,Tirupati,Daily,included,,Invented for the demo,RMD,TPTY
+S320,SAMPLE,Mail and express,Ramanathapuram,Tirupati,Daily,included,,Invented for the demo,RMD,TPTY
+S321,SAMPLE,Superfast,Belagavi,Secunderabad,Daily,included,,Invented for the demo,BGM,SC
+S322,SAMPLE,Superfast,Belagavi,Secunderabad,Daily,included,,Invented for the demo,BGM,SC
+S323,SAMPLE,Mail and express,Secunderabad,Belagavi,Daily,included,,Invented for the demo,SC,BGM
+S324,SAMPLE,Superfast,Secunderabad,Belagavi,Mon Tue Thu Fri,included,,Invented for the demo,SC,BGM
+S325,SAMPLE,Superfast,Hubballi,Mangaluru,Daily,included,,Invented for the demo,UBL,MAQ
+S326,SAMPLE,Superfast,Hubballi,Mangaluru,Daily,included,,Invented for the demo,UBL,MAQ
+S327,SAMPLE,Superfast,Mangaluru,Hubballi,Daily,included,,Invented for the demo,MAQ,UBL
+S328,SAMPLE,Superfast,Mangaluru,Hubballi,Daily,included,,Invented for the demo,MAQ,UBL
+S329,SAMPLE,Mail and express,Visakhapatnam,Bengaluru,Daily,included,,Invented for the demo,VSKP,SBC
+S330,SAMPLE,Superfast,Visakhapatnam,Bengaluru,Daily,included,,Invented for the demo,VSKP,SBC
+S331,SAMPLE,Mail and express,Bengaluru,Visakhapatnam,Daily,included,,Invented for the demo,SBC,VSKP
+S332,SAMPLE,Superfast,Bengaluru,Visakhapatnam,Mon Wed Thu Sat,included,,Invented for the demo,SBC,VSKP
+S333,SAMPLE,Premium day train,Chennai Central,Coimbatore,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MAS,CBE
+S334,SAMPLE,Premium day train,Coimbatore,Chennai Central,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,CBE,MAS
+S335,SAMPLE,Premium day train,Chennai Egmore,Tirunelveli,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MS,TEN
+S336,SAMPLE,Premium day train,Tirunelveli,Chennai Egmore,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,TEN,MS
+S337,SAMPLE,Premium day train,Chennai Central,Mysuru,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MAS,MYS
+S338,SAMPLE,Premium day train,Mysuru,Chennai Central,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MYS,MAS
+S339,SAMPLE,Premium day train,Bengaluru,Hubballi,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,SBC,UBL
+S340,SAMPLE,Premium day train,Hubballi,Bengaluru,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,UBL,SBC
+S341,SAMPLE,Premium day train,Thiruvananthapuram,Kasaragod,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,TVC,KGQ
+S342,SAMPLE,Premium day train,Kasaragod,Thiruvananthapuram,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,KGQ,TVC
+S343,SAMPLE,Premium day train,Secunderabad,Visakhapatnam,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,SC,VSKP
+S344,SAMPLE,Premium day train,Visakhapatnam,Secunderabad,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,VSKP,SC
+S345,SAMPLE,Premium day train,Secunderabad,Tirupati,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,SC,TPTY
+S346,SAMPLE,Premium day train,Tirupati,Secunderabad,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,TPTY,SC
+S347,SAMPLE,Premium day train,Bengaluru,Secunderabad,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,SBC,SC
+S348,SAMPLE,Premium day train,Secunderabad,Bengaluru,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,SC,SBC
+S349,SAMPLE,Premium day train,Chennai Central,Vijayawada,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,MAS,BZA
+S350,SAMPLE,Premium day train,Vijayawada,Chennai Central,Mon Tue Wed Thu Fri Sat,included,,Invented for the demo,BZA,MAS
+S351,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Thanjavur,Daily,included,,Invented for the demo,TPJ,TJ
+S352,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Thanjavur,Daily,included,,Invented for the demo,TPJ,TJ
+S353,SAMPLE,Passenger and MEMU,Thanjavur,Tiruchchirappalli,Daily,included,,Invented for the demo,TJ,TPJ
+S354,SAMPLE,Passenger and MEMU,Thanjavur,Tiruchchirappalli,Daily,included,,Invented for the demo,TJ,TPJ
+S355,SAMPLE,Passenger and MEMU,Thanjavur,Nagapattinam,Daily,included,,Invented for the demo,TJ,NGT
+S356,SAMPLE,Passenger and MEMU,Thanjavur,Nagapattinam,Daily,included,,Invented for the demo,TJ,NGT
+S357,SAMPLE,Passenger and MEMU,Nagapattinam,Thanjavur,Daily,included,,Invented for the demo,NGT,TJ
+S358,SAMPLE,Passenger and MEMU,Nagapattinam,Thanjavur,Daily,included,,Invented for the demo,NGT,TJ
+S359,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Karaikkudi,Daily,included,,Invented for the demo,TPJ,KKDI
+S360,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Karaikkudi,Daily,included,,Invented for the demo,TPJ,KKDI
+S361,SAMPLE,Passenger and MEMU,Karaikkudi,Tiruchchirappalli,Daily,included,,Invented for the demo,KKDI,TPJ
+S362,SAMPLE,Passenger and MEMU,Karaikkudi,Tiruchchirappalli,Daily,included,,Invented for the demo,KKDI,TPJ
+S363,SAMPLE,Passenger and MEMU,Madurai,Ramanathapuram,Daily,included,,Invented for the demo,MDU,RMD
+S364,SAMPLE,Passenger and MEMU,Madurai,Ramanathapuram,Daily,included,,Invented for the demo,MDU,RMD
+S365,SAMPLE,Passenger and MEMU,Ramanathapuram,Madurai,Daily,included,,Invented for the demo,RMD,MDU
+S366,SAMPLE,Passenger and MEMU,Ramanathapuram,Madurai,Daily,included,,Invented for the demo,RMD,MDU
+S367,SAMPLE,Passenger and MEMU,Tirunelveli,Nagercoil,Daily,included,,Invented for the demo,TEN,NCJ
+S368,SAMPLE,Passenger and MEMU,Tirunelveli,Nagercoil,Daily,included,,Invented for the demo,TEN,NCJ
+S369,SAMPLE,Passenger and MEMU,Nagercoil,Tirunelveli,Daily,included,,Invented for the demo,NCJ,TEN
+S370,SAMPLE,Passenger and MEMU,Nagercoil,Tirunelveli,Daily,included,,Invented for the demo,NCJ,TEN
+S371,SAMPLE,Passenger and MEMU,Tirunelveli,Thoothukudi,Daily,included,,Invented for the demo,TEN,TN
+S372,SAMPLE,Passenger and MEMU,Tirunelveli,Thoothukudi,Daily,included,,Invented for the demo,TEN,TN
+S373,SAMPLE,Passenger and MEMU,Thoothukudi,Tirunelveli,Daily,included,,Invented for the demo,TN,TEN
+S374,SAMPLE,Passenger and MEMU,Thoothukudi,Tirunelveli,Daily,included,,Invented for the demo,TN,TEN
+S375,SAMPLE,Passenger and MEMU,Villupuram,Puducherry,Daily,included,,Invented for the demo,VM,PDY
+S376,SAMPLE,Passenger and MEMU,Villupuram,Puducherry,Daily,included,,Invented for the demo,VM,PDY
+S377,SAMPLE,Passenger and MEMU,Puducherry,Villupuram,Daily,included,,Invented for the demo,PDY,VM
+S378,SAMPLE,Passenger and MEMU,Puducherry,Villupuram,Daily,included,,Invented for the demo,PDY,VM
+S379,SAMPLE,Passenger and MEMU,Villupuram,Katpadi,Daily,included,,Invented for the demo,VM,KPD
+S380,SAMPLE,Passenger and MEMU,Villupuram,Katpadi,Daily,included,,Invented for the demo,VM,KPD
+S381,SAMPLE,Passenger and MEMU,Katpadi,Villupuram,Daily,included,,Invented for the demo,KPD,VM
+S382,SAMPLE,Passenger and MEMU,Katpadi,Villupuram,Daily,included,,Invented for the demo,KPD,VM
+S383,SAMPLE,Passenger and MEMU,Salem,Vriddhachalam,Daily,included,,Invented for the demo,SA,VRI
+S384,SAMPLE,Passenger and MEMU,Salem,Vriddhachalam,Daily,included,,Invented for the demo,SA,VRI
+S385,SAMPLE,Passenger and MEMU,Vriddhachalam,Salem,Daily,included,,Invented for the demo,VRI,SA
+S386,SAMPLE,Passenger and MEMU,Vriddhachalam,Salem,Daily,included,,Invented for the demo,VRI,SA
+S387,SAMPLE,Passenger and MEMU,Erode,Tiruchchirappalli,Daily,included,,Invented for the demo,ED,TPJ
+S388,SAMPLE,Passenger and MEMU,Erode,Tiruchchirappalli,Daily,included,,Invented for the demo,ED,TPJ
+S389,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Erode,Daily,included,,Invented for the demo,TPJ,ED
+S390,SAMPLE,Passenger and MEMU,Tiruchchirappalli,Erode,Daily,included,,Invented for the demo,TPJ,ED
+S391,SAMPLE,Passenger and MEMU,Madurai,Dindigul,Daily,included,,Invented for the demo,MDU,DG
+S392,SAMPLE,Passenger and MEMU,Madurai,Dindigul,Daily,included,,Invented for the demo,MDU,DG
+S393,SAMPLE,Passenger and MEMU,Dindigul,Madurai,Daily,included,,Invented for the demo,DG,MDU
+S394,SAMPLE,Passenger and MEMU,Dindigul,Madurai,Daily,included,,Invented for the demo,DG,MDU
+S395,SAMPLE,Passenger and MEMU,Villupuram,Mayiladuthurai,Daily,included,,Invented for the demo,VM,MV
+S396,SAMPLE,Passenger and MEMU,Villupuram,Mayiladuthurai,Daily,included,,Invented for the demo,VM,MV
+S397,SAMPLE,Passenger and MEMU,Mayiladuthurai,Villupuram,Daily,included,,Invented for the demo,MV,VM
+S398,SAMPLE,Passenger and MEMU,Mayiladuthurai,Villupuram,Daily,included,,Invented for the demo,MV,VM
+S399,SAMPLE,Passenger and MEMU,Erode,Coimbatore,Daily,included,,Invented for the demo,ED,CBE
+S400,SAMPLE,Passenger and MEMU,Erode,Coimbatore,Daily,included,,Invented for the demo,ED,CBE
+S401,SAMPLE,Passenger and MEMU,Coimbatore,Erode,Daily,included,,Invented for the demo,CBE,ED
+S402,SAMPLE,Passenger and MEMU,Coimbatore,Erode,Daily,included,,Invented for the demo,CBE,ED
+S403,SAMPLE,Passenger and MEMU,Arakkonam,Katpadi,Daily,included,,Invented for the demo,AJJ,KPD
+S404,SAMPLE,Passenger and MEMU,Arakkonam,Katpadi,Daily,included,,Invented for the demo,AJJ,KPD
+S405,SAMPLE,Passenger and MEMU,Katpadi,Arakkonam,Daily,included,,Invented for the demo,KPD,AJJ
+S406,SAMPLE,Passenger and MEMU,Katpadi,Arakkonam,Daily,included,,Invented for the demo,KPD,AJJ
+S407,SAMPLE,Passenger and MEMU,Chengalpattu,Villupuram,Daily,included,,Invented for the demo,CGL,VM
+S408,SAMPLE,Passenger and MEMU,Chengalpattu,Villupuram,Daily,included,,Invented for the demo,CGL,VM
+S409,SAMPLE,Passenger and MEMU,Villupuram,Chengalpattu,Daily,included,,Invented for the demo,VM,CGL
+S410,SAMPLE,Passenger and MEMU,Villupuram,Chengalpattu,Daily,included,,Invented for the demo,VM,CGL
+S411,SAMPLE,Passenger and MEMU,Virudhunagar,Karaikkudi,Daily,included,,Invented for the demo,VPT,KKDI
+S412,SAMPLE,Passenger and MEMU,Virudhunagar,Karaikkudi,Daily,included,,Invented for the demo,VPT,KKDI
+S413,SAMPLE,Passenger and MEMU,Karaikkudi,Virudhunagar,Daily,included,,Invented for the demo,KKDI,VPT
+S414,SAMPLE,Passenger and MEMU,Karaikkudi,Virudhunagar,Daily,included,,Invented for the demo,KKDI,VPT
+S415,SAMPLE,Passenger and MEMU,Jolarpettai,Salem,Daily,included,,Invented for the demo,JTJ,SA
+S416,SAMPLE,Passenger and MEMU,Jolarpettai,Salem,Daily,included,,Invented for the demo,JTJ,SA
+S417,SAMPLE,Passenger and MEMU,Salem,Jolarpettai,Daily,included,,Invented for the demo,SA,JTJ
+S418,SAMPLE,Passenger and MEMU,Salem,Jolarpettai,Daily,included,,Invented for the demo,SA,JTJ
+S419,SAMPLE,Passenger and MEMU,Thiruvananthapuram,Kollam,Daily,included,,Invented for the demo,TVC,QLN
+S420,SAMPLE,Passenger and MEMU,Thiruvananthapuram,Kollam,Daily,included,,Invented for the demo,TVC,QLN
+S421,SAMPLE,Passenger and MEMU,Kollam,Thiruvananthapuram,Daily,included,,Invented for the demo,QLN,TVC
+S422,SAMPLE,Passenger and MEMU,Kollam,Thiruvananthapuram,Daily,included,,Invented for the demo,QLN,TVC
+S423,SAMPLE,Passenger and MEMU,Kollam,Kottayam,Daily,included,,Invented for the demo,QLN,KTYM
+S424,SAMPLE,Passenger and MEMU,Kollam,Kottayam,Daily,included,,Invented for the demo,QLN,KTYM
+S425,SAMPLE,Passenger and MEMU,Kottayam,Kollam,Daily,included,,Invented for the demo,KTYM,QLN
+S426,SAMPLE,Passenger and MEMU,Kottayam,Kollam,Daily,included,,Invented for the demo,KTYM,QLN
+S427,SAMPLE,Passenger and MEMU,Kayamkulam,Alappuzha,Daily,included,,Invented for the demo,KYJ,ALLP
+S428,SAMPLE,Passenger and MEMU,Kayamkulam,Alappuzha,Daily,included,,Invented for the demo,KYJ,ALLP
+S429,SAMPLE,Passenger and MEMU,Alappuzha,Kayamkulam,Daily,included,,Invented for the demo,ALLP,KYJ
+S430,SAMPLE,Passenger and MEMU,Alappuzha,Kayamkulam,Daily,included,,Invented for the demo,ALLP,KYJ
+S431,SAMPLE,Passenger and MEMU,Alappuzha,Ernakulam,Daily,included,,Invented for the demo,ALLP,ERS
+S432,SAMPLE,Passenger and MEMU,Alappuzha,Ernakulam,Daily,included,,Invented for the demo,ALLP,ERS
+S433,SAMPLE,Passenger and MEMU,Ernakulam,Alappuzha,Daily,included,,Invented for the demo,ERS,ALLP
+S434,SAMPLE,Passenger and MEMU,Ernakulam,Alappuzha,Daily,included,,Invented for the demo,ERS,ALLP
+S435,SAMPLE,Passenger and MEMU,Ernakulam,Thrissur,Daily,included,,Invented for the demo,ERS,TCR
+S436,SAMPLE,Passenger and MEMU,Ernakulam,Thrissur,Daily,included,,Invented for the demo,ERS,TCR
+S437,SAMPLE,Passenger and MEMU,Thrissur,Ernakulam,Daily,included,,Invented for the demo,TCR,ERS
+S438,SAMPLE,Passenger and MEMU,Thrissur,Ernakulam,Daily,included,,Invented for the demo,TCR,ERS
+S439,SAMPLE,Passenger and MEMU,Shoranur,Palakkad,Daily,included,,Invented for the demo,SRR,PGT
+S440,SAMPLE,Passenger and MEMU,Shoranur,Palakkad,Daily,included,,Invented for the demo,SRR,PGT
+S441,SAMPLE,Passenger and MEMU,Palakkad,Shoranur,Daily,included,,Invented for the demo,PGT,SRR
+S442,SAMPLE,Passenger and MEMU,Palakkad,Shoranur,Daily,included,,Invented for the demo,PGT,SRR
+S443,SAMPLE,Passenger and MEMU,Shoranur,Kozhikode,Daily,included,,Invented for the demo,SRR,CLT
+S444,SAMPLE,Passenger and MEMU,Shoranur,Kozhikode,Daily,included,,Invented for the demo,SRR,CLT
+S445,SAMPLE,Passenger and MEMU,Kozhikode,Shoranur,Daily,included,,Invented for the demo,CLT,SRR
+S446,SAMPLE,Passenger and MEMU,Kozhikode,Shoranur,Daily,included,,Invented for the demo,CLT,SRR
+S447,SAMPLE,Passenger and MEMU,Kozhikode,Kannur,Daily,included,,Invented for the demo,CLT,CAN
+S448,SAMPLE,Passenger and MEMU,Kozhikode,Kannur,Daily,included,,Invented for the demo,CLT,CAN
+S449,SAMPLE,Passenger and MEMU,Kannur,Kozhikode,Daily,included,,Invented for the demo,CAN,CLT
+S450,SAMPLE,Passenger and MEMU,Kannur,Kozhikode,Daily,included,,Invented for the demo,CAN,CLT
+S451,SAMPLE,Passenger and MEMU,Kannur,Mangaluru,Daily,included,,Invented for the demo,CAN,MAQ
+S452,SAMPLE,Passenger and MEMU,Kannur,Mangaluru,Daily,included,,Invented for the demo,CAN,MAQ
+S453,SAMPLE,Passenger and MEMU,Mangaluru,Kannur,Daily,included,,Invented for the demo,MAQ,CAN
+S454,SAMPLE,Passenger and MEMU,Mangaluru,Kannur,Daily,included,,Invented for the demo,MAQ,CAN
+S455,SAMPLE,Passenger and MEMU,Thiruvananthapuram,Nagercoil,Daily,included,,Invented for the demo,TVC,NCJ
+S456,SAMPLE,Passenger and MEMU,Thiruvananthapuram,Nagercoil,Daily,included,,Invented for the demo,TVC,NCJ
+S457,SAMPLE,Passenger and MEMU,Nagercoil,Thiruvananthapuram,Daily,included,,Invented for the demo,NCJ,TVC
+S458,SAMPLE,Passenger and MEMU,Nagercoil,Thiruvananthapuram,Daily,included,,Invented for the demo,NCJ,TVC
+S459,SAMPLE,Passenger and MEMU,Kollam,Tirunelveli,Daily,included,,Invented for the demo,QLN,TEN
+S460,SAMPLE,Passenger and MEMU,Kollam,Tirunelveli,Daily,included,,Invented for the demo,QLN,TEN
+S461,SAMPLE,Passenger and MEMU,Tirunelveli,Kollam,Daily,included,,Invented for the demo,TEN,QLN
+S462,SAMPLE,Passenger and MEMU,Tirunelveli,Kollam,Daily,included,,Invented for the demo,TEN,QLN
+S463,SAMPLE,Passenger and MEMU,Palakkad,Coimbatore,Daily,included,,Invented for the demo,PGT,CBE
+S464,SAMPLE,Passenger and MEMU,Palakkad,Coimbatore,Daily,included,,Invented for the demo,PGT,CBE
+S465,SAMPLE,Passenger and MEMU,Coimbatore,Palakkad,Daily,included,,Invented for the demo,CBE,PGT
+S466,SAMPLE,Passenger and MEMU,Coimbatore,Palakkad,Daily,included,,Invented for the demo,CBE,PGT
+S467,SAMPLE,Passenger and MEMU,Bengaluru,Mysuru,Daily,included,,Invented for the demo,SBC,MYS
+S468,SAMPLE,Passenger and MEMU,Bengaluru,Mysuru,Daily,included,,Invented for the demo,SBC,MYS
+S469,SAMPLE,Passenger and MEMU,Mysuru,Bengaluru,Daily,included,,Invented for the demo,MYS,SBC
+S470,SAMPLE,Passenger and MEMU,Mysuru,Bengaluru,Daily,included,,Invented for the demo,MYS,SBC
+S471,SAMPLE,Passenger and MEMU,Bengaluru,Tumakuru,Daily,included,,Invented for the demo,SBC,TK
+S472,SAMPLE,Passenger and MEMU,Bengaluru,Tumakuru,Daily,included,,Invented for the demo,SBC,TK
+S473,SAMPLE,Passenger and MEMU,Tumakuru,Bengaluru,Daily,included,,Invented for the demo,TK,SBC
+S474,SAMPLE,Passenger and MEMU,Tumakuru,Bengaluru,Daily,included,,Invented for the demo,TK,SBC
+S475,SAMPLE,Passenger and MEMU,Tumakuru,Arsikere,Daily,included,,Invented for the demo,TK,ASK
+S476,SAMPLE,Passenger and MEMU,Tumakuru,Arsikere,Daily,included,,Invented for the demo,TK,ASK
+S477,SAMPLE,Passenger and MEMU,Arsikere,Tumakuru,Daily,included,,Invented for the demo,ASK,TK
+S478,SAMPLE,Passenger and MEMU,Arsikere,Tumakuru,Daily,included,,Invented for the demo,ASK,TK
+S479,SAMPLE,Passenger and MEMU,Arsikere,Davanagere,Daily,included,,Invented for the demo,ASK,DVG
+S480,SAMPLE,Passenger and MEMU,Arsikere,Davanagere,Daily,included,,Invented for the demo,ASK,DVG
+S481,SAMPLE,Passenger and MEMU,Davanagere,Arsikere,Daily,included,,Invented for the demo,DVG,ASK
+S482,SAMPLE,Passenger and MEMU,Davanagere,Arsikere,Daily,included,,Invented for the demo,DVG,ASK
+S483,SAMPLE,Passenger and MEMU,Davanagere,Hubballi,Daily,included,,Invented for the demo,DVG,UBL
+S484,SAMPLE,Passenger and MEMU,Davanagere,Hubballi,Daily,included,,Invented for the demo,DVG,UBL
+S485,SAMPLE,Passenger and MEMU,Hubballi,Davanagere,Daily,included,,Invented for the demo,UBL,DVG
+S486,SAMPLE,Passenger and MEMU,Hubballi,Davanagere,Daily,included,,Invented for the demo,UBL,DVG
+S487,SAMPLE,Passenger and MEMU,Hubballi,Belagavi,Daily,included,,Invented for the demo,UBL,BGM
+S488,SAMPLE,Passenger and MEMU,Hubballi,Belagavi,Daily,included,,Invented for the demo,UBL,BGM
+S489,SAMPLE,Passenger and MEMU,Belagavi,Hubballi,Daily,included,,Invented for the demo,BGM,UBL
+S490,SAMPLE,Passenger and MEMU,Belagavi,Hubballi,Daily,included,,Invented for the demo,BGM,UBL
+S491,SAMPLE,Passenger and MEMU,Mysuru,Hassan,Daily,included,,Invented for the demo,MYS,HAS
+S492,SAMPLE,Passenger and MEMU,Mysuru,Hassan,Daily,included,,Invented for the demo,MYS,HAS
+S493,SAMPLE,Passenger and MEMU,Hassan,Mysuru,Daily,included,,Invented for the demo,HAS,MYS
+S494,SAMPLE,Passenger and MEMU,Hassan,Mysuru,Daily,included,,Invented for the demo,HAS,MYS
+S495,SAMPLE,Passenger and MEMU,Shivamogga,Arsikere,Daily,included,,Invented for the demo,SMET,ASK
+S496,SAMPLE,Passenger and MEMU,Shivamogga,Arsikere,Daily,included,,Invented for the demo,SMET,ASK
+S497,SAMPLE,Passenger and MEMU,Arsikere,Shivamogga,Daily,included,,Invented for the demo,ASK,SMET
+S498,SAMPLE,Passenger and MEMU,Arsikere,Shivamogga,Daily,included,,Invented for the demo,ASK,SMET
+S499,SAMPLE,Passenger and MEMU,Hubballi,Gadag,Daily,included,,Invented for the demo,UBL,GDG
+S500,SAMPLE,Passenger and MEMU,Hubballi,Gadag,Daily,included,,Invented for the demo,UBL,GDG
+S501,SAMPLE,Passenger and MEMU,Gadag,Hubballi,Daily,included,,Invented for the demo,GDG,UBL
+S502,SAMPLE,Passenger and MEMU,Gadag,Hubballi,Daily,included,,Invented for the demo,GDG,UBL
+S503,SAMPLE,Passenger and MEMU,Hosapete,Guntakal,Daily,included,,Invented for the demo,HPT,GTL
+S504,SAMPLE,Passenger and MEMU,Hosapete,Guntakal,Daily,included,,Invented for the demo,HPT,GTL
+S505,SAMPLE,Passenger and MEMU,Guntakal,Hosapete,Daily,included,,Invented for the demo,GTL,HPT
+S506,SAMPLE,Passenger and MEMU,Guntakal,Hosapete,Daily,included,,Invented for the demo,GTL,HPT
+S507,SAMPLE,Passenger and MEMU,Gadag,Vijayapura,Daily,included,,Invented for the demo,GDG,BJP
+S508,SAMPLE,Passenger and MEMU,Gadag,Vijayapura,Daily,included,,Invented for the demo,GDG,BJP
+S509,SAMPLE,Passenger and MEMU,Vijayapura,Gadag,Daily,included,,Invented for the demo,BJP,GDG
+S510,SAMPLE,Passenger and MEMU,Vijayapura,Gadag,Daily,included,,Invented for the demo,BJP,GDG
+S511,SAMPLE,Passenger and MEMU,Mangaluru,Udupi,Daily,included,,Invented for the demo,MAQ,UD
+S512,SAMPLE,Passenger and MEMU,Mangaluru,Udupi,Daily,included,,Invented for the demo,MAQ,UD
+S513,SAMPLE,Passenger and MEMU,Udupi,Mangaluru,Daily,included,,Invented for the demo,UD,MAQ
+S514,SAMPLE,Passenger and MEMU,Udupi,Mangaluru,Daily,included,,Invented for the demo,UD,MAQ
+S515,SAMPLE,Passenger and MEMU,Bengaluru,Jolarpettai,Daily,included,,Invented for the demo,SBC,JTJ
+S516,SAMPLE,Passenger and MEMU,Bengaluru,Jolarpettai,Daily,included,,Invented for the demo,SBC,JTJ
+S517,SAMPLE,Passenger and MEMU,Jolarpettai,Bengaluru,Daily,included,,Invented for the demo,JTJ,SBC
+S518,SAMPLE,Passenger and MEMU,Jolarpettai,Bengaluru,Daily,included,,Invented for the demo,JTJ,SBC
+S519,SAMPLE,Passenger and MEMU,Dharmavaram,Bengaluru,Daily,included,,Invented for the demo,DMM,SBC
+S520,SAMPLE,Passenger and MEMU,Dharmavaram,Bengaluru,Daily,included,,Invented for the demo,DMM,SBC
+S521,SAMPLE,Passenger and MEMU,Bengaluru,Dharmavaram,Daily,included,,Invented for the demo,SBC,DMM
+S522,SAMPLE,Passenger and MEMU,Bengaluru,Dharmavaram,Daily,included,,Invented for the demo,SBC,DMM
+S523,SAMPLE,Passenger and MEMU,Gudur,Chennai Central,Daily,included,,Invented for the demo,GDR,MAS
+S524,SAMPLE,Passenger and MEMU,Gudur,Chennai Central,Daily,included,,Invented for the demo,GDR,MAS
+S525,SAMPLE,Passenger and MEMU,Chennai Central,Gudur,Daily,included,,Invented for the demo,MAS,GDR
+S526,SAMPLE,Passenger and MEMU,Chennai Central,Gudur,Daily,included,,Invented for the demo,MAS,GDR
+S527,SAMPLE,Passenger and MEMU,Nellore,Ongole,Daily,included,,Invented for the demo,NLR,OGL
+S528,SAMPLE,Passenger and MEMU,Nellore,Ongole,Daily,included,,Invented for the demo,NLR,OGL
+S529,SAMPLE,Passenger and MEMU,Ongole,Nellore,Daily,included,,Invented for the demo,OGL,NLR
+S530,SAMPLE,Passenger and MEMU,Ongole,Nellore,Daily,included,,Invented for the demo,OGL,NLR
+S531,SAMPLE,Passenger and MEMU,Ongole,Vijayawada,Daily,included,,Invented for the demo,OGL,BZA
+S532,SAMPLE,Passenger and MEMU,Ongole,Vijayawada,Daily,included,,Invented for the demo,OGL,BZA
+S533,SAMPLE,Passenger and MEMU,Vijayawada,Ongole,Daily,included,,Invented for the demo,BZA,OGL
+S534,SAMPLE,Passenger and MEMU,Vijayawada,Ongole,Daily,included,,Invented for the demo,BZA,OGL
+S535,SAMPLE,Passenger and MEMU,Vijayawada,Guntur,Daily,included,,Invented for the demo,BZA,GNT
+S536,SAMPLE,Passenger and MEMU,Vijayawada,Guntur,Daily,included,,Invented for the demo,BZA,GNT
+S537,SAMPLE,Passenger and MEMU,Guntur,Vijayawada,Daily,included,,Invented for the demo,GNT,BZA
+S538,SAMPLE,Passenger and MEMU,Guntur,Vijayawada,Daily,included,,Invented for the demo,GNT,BZA
+S539,SAMPLE,Passenger and MEMU,Vijayawada,Rajahmundry,Daily,included,,Invented for the demo,BZA,RJY
+S540,SAMPLE,Passenger and MEMU,Vijayawada,Rajahmundry,Daily,included,,Invented for the demo,BZA,RJY
+S541,SAMPLE,Passenger and MEMU,Rajahmundry,Vijayawada,Daily,included,,Invented for the demo,RJY,BZA
+S542,SAMPLE,Passenger and MEMU,Rajahmundry,Vijayawada,Daily,included,,Invented for the demo,RJY,BZA
+S543,SAMPLE,Passenger and MEMU,Rajahmundry,Visakhapatnam,Daily,included,,Invented for the demo,RJY,VSKP
+S544,SAMPLE,Passenger and MEMU,Rajahmundry,Visakhapatnam,Daily,included,,Invented for the demo,RJY,VSKP
+S545,SAMPLE,Passenger and MEMU,Visakhapatnam,Rajahmundry,Daily,included,,Invented for the demo,VSKP,RJY
+S546,SAMPLE,Passenger and MEMU,Visakhapatnam,Rajahmundry,Daily,included,,Invented for the demo,VSKP,RJY
+S547,SAMPLE,Passenger and MEMU,Visakhapatnam,Palasa,Daily,included,,Invented for the demo,VSKP,PSA
+S548,SAMPLE,Passenger and MEMU,Visakhapatnam,Palasa,Daily,included,,Invented for the demo,VSKP,PSA
+S549,SAMPLE,Passenger and MEMU,Palasa,Visakhapatnam,Daily,included,,Invented for the demo,PSA,VSKP
+S550,SAMPLE,Passenger and MEMU,Palasa,Visakhapatnam,Daily,included,,Invented for the demo,PSA,VSKP
+S551,SAMPLE,Passenger and MEMU,Rajahmundry,Kakinada,Daily,included,,Invented for the demo,RJY,CCT
+S552,SAMPLE,Passenger and MEMU,Rajahmundry,Kakinada,Daily,included,,Invented for the demo,RJY,CCT
+S553,SAMPLE,Passenger and MEMU,Kakinada,Rajahmundry,Daily,included,,Invented for the demo,CCT,RJY
+S554,SAMPLE,Passenger and MEMU,Kakinada,Rajahmundry,Daily,included,,Invented for the demo,CCT,RJY
+S555,SAMPLE,Passenger and MEMU,Vijayawada,Machilipatnam,Daily,included,,Invented for the demo,BZA,MTM
+S556,SAMPLE,Passenger and MEMU,Vijayawada,Machilipatnam,Daily,included,,Invented for the demo,BZA,MTM
+S557,SAMPLE,Passenger and MEMU,Machilipatnam,Vijayawada,Daily,included,,Invented for the demo,MTM,BZA
+S558,SAMPLE,Passenger and MEMU,Machilipatnam,Vijayawada,Daily,included,,Invented for the demo,MTM,BZA
+S559,SAMPLE,Passenger and MEMU,Renigunta,Kadapa,Daily,included,,Invented for the demo,RU,HX
+S560,SAMPLE,Passenger and MEMU,Renigunta,Kadapa,Daily,included,,Invented for the demo,RU,HX
+S561,SAMPLE,Passenger and MEMU,Kadapa,Renigunta,Daily,included,,Invented for the demo,HX,RU
+S562,SAMPLE,Passenger and MEMU,Kadapa,Renigunta,Daily,included,,Invented for the demo,HX,RU
+S563,SAMPLE,Passenger and MEMU,Kadapa,Guntakal,Daily,included,,Invented for the demo,HX,GTL
+S564,SAMPLE,Passenger and MEMU,Kadapa,Guntakal,Daily,included,,Invented for the demo,HX,GTL
+S565,SAMPLE,Passenger and MEMU,Guntakal,Kadapa,Daily,included,,Invented for the demo,GTL,HX
+S566,SAMPLE,Passenger and MEMU,Guntakal,Kadapa,Daily,included,,Invented for the demo,GTL,HX
+S567,SAMPLE,Passenger and MEMU,Guntakal,Anantapur,Daily,included,,Invented for the demo,GTL,ATP
+S568,SAMPLE,Passenger and MEMU,Guntakal,Anantapur,Daily,included,,Invented for the demo,GTL,ATP
+S569,SAMPLE,Passenger and MEMU,Anantapur,Guntakal,Daily,included,,Invented for the demo,ATP,GTL
+S570,SAMPLE,Passenger and MEMU,Anantapur,Guntakal,Daily,included,,Invented for the demo,ATP,GTL
+S571,SAMPLE,Passenger and MEMU,Guntur,Nandyal,Daily,included,,Invented for the demo,GNT,NDL
+S572,SAMPLE,Passenger and MEMU,Guntur,Nandyal,Daily,included,,Invented for the demo,GNT,NDL
+S573,SAMPLE,Passenger and MEMU,Nandyal,Guntur,Daily,included,,Invented for the demo,NDL,GNT
+S574,SAMPLE,Passenger and MEMU,Nandyal,Guntur,Daily,included,,Invented for the demo,NDL,GNT
+S575,SAMPLE,Passenger and MEMU,Tirupati,Katpadi,Daily,included,,Invented for the demo,TPTY,KPD
+S576,SAMPLE,Passenger and MEMU,Tirupati,Katpadi,Daily,included,,Invented for the demo,TPTY,KPD
+S577,SAMPLE,Passenger and MEMU,Katpadi,Tirupati,Daily,included,,Invented for the demo,KPD,TPTY
+S578,SAMPLE,Passenger and MEMU,Katpadi,Tirupati,Daily,included,,Invented for the demo,KPD,TPTY
+S579,SAMPLE,Passenger and MEMU,Gudur,Tirupati,Daily,included,,Invented for the demo,GDR,TPTY
+S580,SAMPLE,Passenger and MEMU,Gudur,Tirupati,Daily,included,,Invented for the demo,GDR,TPTY
+S581,SAMPLE,Passenger and MEMU,Tirupati,Gudur,Daily,included,,Invented for the demo,TPTY,GDR
+S582,SAMPLE,Passenger and MEMU,Tirupati,Gudur,Daily,included,,Invented for the demo,TPTY,GDR
+S583,SAMPLE,Passenger and MEMU,Secunderabad,Kazipet,Daily,included,,Invented for the demo,SC,KZJ
+S584,SAMPLE,Passenger and MEMU,Secunderabad,Kazipet,Daily,included,,Invented for the demo,SC,KZJ
+S585,SAMPLE,Passenger and MEMU,Kazipet,Secunderabad,Daily,included,,Invented for the demo,KZJ,SC
+S586,SAMPLE,Passenger and MEMU,Kazipet,Secunderabad,Daily,included,,Invented for the demo,KZJ,SC
+S587,SAMPLE,Passenger and MEMU,Kazipet,Khammam,Daily,included,,Invented for the demo,KZJ,KMT
+S588,SAMPLE,Passenger and MEMU,Kazipet,Khammam,Daily,included,,Invented for the demo,KZJ,KMT
+S589,SAMPLE,Passenger and MEMU,Khammam,Kazipet,Daily,included,,Invented for the demo,KMT,KZJ
+S590,SAMPLE,Passenger and MEMU,Khammam,Kazipet,Daily,included,,Invented for the demo,KMT,KZJ
+S591,SAMPLE,Passenger and MEMU,Khammam,Vijayawada,Daily,included,,Invented for the demo,KMT,BZA
+S592,SAMPLE,Passenger and MEMU,Khammam,Vijayawada,Daily,included,,Invented for the demo,KMT,BZA
+S593,SAMPLE,Passenger and MEMU,Vijayawada,Khammam,Daily,included,,Invented for the demo,BZA,KMT
+S594,SAMPLE,Passenger and MEMU,Vijayawada,Khammam,Daily,included,,Invented for the demo,BZA,KMT
+S595,SAMPLE,Passenger and MEMU,Kazipet,Peddapalli,Daily,included,,Invented for the demo,KZJ,PDPL
+S596,SAMPLE,Passenger and MEMU,Kazipet,Peddapalli,Daily,included,,Invented for the demo,KZJ,PDPL
+S597,SAMPLE,Passenger and MEMU,Peddapalli,Kazipet,Daily,included,,Invented for the demo,PDPL,KZJ
+S598,SAMPLE,Passenger and MEMU,Peddapalli,Kazipet,Daily,included,,Invented for the demo,PDPL,KZJ
+S599,SAMPLE,Passenger and MEMU,Peddapalli,Nizamabad,Daily,included,,Invented for the demo,PDPL,NZB
+S600,SAMPLE,Passenger and MEMU,Peddapalli,Nizamabad,Daily,included,,Invented for the demo,PDPL,NZB
+S601,SAMPLE,Passenger and MEMU,Nizamabad,Peddapalli,Daily,included,,Invented for the demo,NZB,PDPL
+S602,SAMPLE,Passenger and MEMU,Nizamabad,Peddapalli,Daily,included,,Invented for the demo,NZB,PDPL
+S603,SAMPLE,Passenger and MEMU,Nizamabad,Secunderabad,Daily,included,,Invented for the demo,NZB,SC
+S604,SAMPLE,Passenger and MEMU,Nizamabad,Secunderabad,Daily,included,,Invented for the demo,NZB,SC
+S605,SAMPLE,Passenger and MEMU,Secunderabad,Nizamabad,Daily,included,,Invented for the demo,SC,NZB
+S606,SAMPLE,Passenger and MEMU,Secunderabad,Nizamabad,Daily,included,,Invented for the demo,SC,NZB
+S607,SAMPLE,Passenger and MEMU,Secunderabad,Mahbubnagar,Daily,included,,Invented for the demo,SC,MBNR
+S608,SAMPLE,Passenger and MEMU,Secunderabad,Mahbubnagar,Daily,included,,Invented for the demo,SC,MBNR
+S609,SAMPLE,Passenger and MEMU,Mahbubnagar,Secunderabad,Daily,included,,Invented for the demo,MBNR,SC
+S610,SAMPLE,Passenger and MEMU,Mahbubnagar,Secunderabad,Daily,included,,Invented for the demo,MBNR,SC
+S611,SAMPLE,Passenger and MEMU,Mahbubnagar,Guntakal,Daily,included,,Invented for the demo,MBNR,GTL
+S612,SAMPLE,Passenger and MEMU,Mahbubnagar,Guntakal,Daily,included,,Invented for the demo,MBNR,GTL
+S613,SAMPLE,Passenger and MEMU,Guntakal,Mahbubnagar,Daily,included,,Invented for the demo,GTL,MBNR
+S614,SAMPLE,Passenger and MEMU,Guntakal,Mahbubnagar,Daily,included,,Invented for the demo,GTL,MBNR
+S615,SAMPLE,Passenger and MEMU,Nalgonda,Secunderabad,Daily,included,,Invented for the demo,NLDA,SC
+S616,SAMPLE,Passenger and MEMU,Nalgonda,Secunderabad,Daily,included,,Invented for the demo,NLDA,SC
+S617,SAMPLE,Passenger and MEMU,Secunderabad,Nalgonda,Daily,included,,Invented for the demo,SC,NLDA
+S618,SAMPLE,Passenger and MEMU,Secunderabad,Nalgonda,Daily,included,,Invented for the demo,SC,NLDA
+S619,SAMPLE,Passenger and MEMU,Guntakal,Wadi,Daily,included,,Invented for the demo,GTL,WADI
+S620,SAMPLE,Passenger and MEMU,Guntakal,Wadi,Daily,included,,Invented for the demo,GTL,WADI
+S621,SAMPLE,Passenger and MEMU,Wadi,Guntakal,Daily,included,,Invented for the demo,WADI,GTL
+S622,SAMPLE,Passenger and MEMU,Wadi,Guntakal,Daily,included,,Invented for the demo,WADI,GTL
+S623,SAMPLE,Passenger and MEMU,Wadi,Secunderabad,Daily,included,,Invented for the demo,WADI,SC
+S624,SAMPLE,Passenger and MEMU,Wadi,Secunderabad,Daily,included,,Invented for the demo,WADI,SC
+S625,SAMPLE,Passenger and MEMU,Secunderabad,Wadi,Daily,included,,Invented for the demo,SC,WADI
+S626,SAMPLE,Passenger and MEMU,Secunderabad,Wadi,Daily,included,,Invented for the demo,SC,WADI
+S627,SAMPLE,Passenger and MEMU,Secunderabad,Bidar,Daily,included,,Invented for the demo,SC,BIDR
+S628,SAMPLE,Passenger and MEMU,Secunderabad,Bidar,Daily,included,,Invented for the demo,SC,BIDR
+S629,SAMPLE,Passenger and MEMU,Bidar,Secunderabad,Daily,included,,Invented for the demo,BIDR,SC
+S630,SAMPLE,Passenger and MEMU,Bidar,Secunderabad,Daily,included,,Invented for the demo,BIDR,SC
+S631,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S632,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S633,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S634,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S635,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S636,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S637,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S638,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S639,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S640,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S641,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S642,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S643,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S644,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S645,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S646,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S647,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S648,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S649,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S650,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S651,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S652,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S653,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S654,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S655,SAMPLE,Suburban,Chennai Central,Arakkonam,Daily,included,,Invented for the demo,MAS,AJJ
+S656,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S657,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S658,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S659,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S660,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S661,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S662,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S663,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S664,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S665,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S666,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S667,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S668,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S669,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S670,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S671,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S672,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S673,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S674,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S675,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S676,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S677,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S678,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S679,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S680,SAMPLE,Suburban,Arakkonam,Chennai Central,Daily,included,,Invented for the demo,AJJ,MAS
+S681,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S682,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S683,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S684,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S685,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S686,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S687,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S688,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S689,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S690,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S691,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S692,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S693,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S694,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S695,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S696,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S697,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S698,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S699,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S700,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S701,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S702,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S703,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S704,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S705,SAMPLE,Suburban,Chennai Egmore,Chengalpattu,Daily,included,,Invented for the demo,MS,CGL
+S706,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S707,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S708,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S709,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S710,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S711,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S712,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S713,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S714,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S715,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S716,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S717,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S718,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S719,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S720,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S721,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S722,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S723,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S724,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S725,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S726,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S727,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S728,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S729,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S730,SAMPLE,Suburban,Chengalpattu,Chennai Egmore,Daily,included,,Invented for the demo,CGL,MS
+S731,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S732,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S733,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S734,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S735,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S736,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S737,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S738,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S739,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S740,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S741,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S742,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S743,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S744,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S745,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S746,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S747,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S748,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S749,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S750,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S751,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S752,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S753,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S754,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S755,SAMPLE,Suburban,Chennai Egmore,Tambaram,Daily,included,,Invented for the demo,MS,TBM
+S756,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S757,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S758,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S759,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S760,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S761,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S762,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S763,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S764,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S765,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S766,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S767,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S768,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S769,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S770,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S771,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S772,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S773,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S774,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S775,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S776,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S777,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S778,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S779,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS
+S780,SAMPLE,Suburban,Tambaram,Chennai Egmore,Daily,included,,Invented for the demo,TBM,MS

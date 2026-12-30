@@ -23,7 +23,7 @@ choices, and shows the advice, its reasons and its cost to a human who stays in 
 
 ### [Open the live demo](https://saiadithya-k.github.io/rail-copilot/)
 
-It runs entirely in your browser, with invented trains on lines between real towns. The first visit downloads about 10 MB. The full version, with the public timetable of five states, runs on your own computer.
+It runs entirely in your browser, with 680 invented trains on lines between real towns in all five states. The first visit downloads about 10 MB. The full version, with the public timetable of five states, runs on your own computer.
 
 ![A tour of the simulator, the monitor and the live page](docs/images/tour.gif)
 

@@ -381,7 +381,7 @@ setInterval(() => { if (day && tab === "control" && !frame?.decision && !body.co
 (async () => {
   try {
     resize(); [W] = await Promise.all([api("world"), document.fonts.load("600 15px Anek").catch(() => 0), document.fonts.load("600 15px Anek", "ம").catch(() => 0)]);
-    W.index = new Map(W.stations.map((s, i) => [s[0], i])); W.cityset = new Set(W.cities); S = W.stations.map(s => P(s[3], s[4])); shapes(); document.title = `${W.region.title} control room`; $("#z-state").textContent = W.region.key === "south" ? "All states" : "Whole state";
+    W.index = new Map(W.stations.map((s, i) => [s[0], i])); W.cityset = new Set(W.cities); S = W.stations.map(s => P(s[3], s[4])); shapes(); document.title = `${W.region.title} control room`; $("#z-state").textContent = W.region.key !== "tamilnadu" ? "All states" : "Whole state";
     const d = await api("day"); lookState.ready = true; day = d; begin(d, true); lookState(true); setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches && !d.decision && !d.over); requestAnimationFrame(loop);
     const want = new URLSearchParams(location.search).get("train"), found = want ? day.roster.findIndex((r, k) => r[0] === want && trains.has(k)) : -1; if (found >= 0) pickTrain(found);
   } catch (e) { body.innerHTML = `<h1>The control room did not open</h1><p class="lead">${esc(e.message)}. Check the terminal window, then reload this page.</p>`; }

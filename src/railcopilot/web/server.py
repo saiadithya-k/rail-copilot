@@ -266,7 +266,7 @@ def api_world():
         english, tamil = BOARD.get(s["code"], (place(s["code"], s["name"]), ""))
         stations.append([s["code"], english, tamil, round(s["lon"], 5), round(s["lat"], 5), len(w.next[i]) >= 3, s["inside"]])
     return {"stations": stations, "links": [[w.code[l["a"]], w.code[l["b"]], l["tracks"], l["km"]] for l in w.links],
-            "land": json.loads((DATA / "land.json").read_text()), "cities": [w.code[c] for c in (CITIES if REGION.key != "south" else SOUTH_CITIES) if c in w.code],
+            "land": json.loads((DATA / "land.json").read_text()), "cities": [w.code[c] for c in (CITIES if REGION.key == "tamilnadu" else SOUTH_CITIES) if c in w.code],
             "region": {"key": REGION.key, "title": REGION.title, "place": REGION.place, "labels": REGION.labels, "freight": REGION.freight, "sample": REGION.sample},
             "km": round(sum(l["km"] for l in w.links)), "area_km": AREA_KM}
 

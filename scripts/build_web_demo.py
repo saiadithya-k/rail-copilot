@@ -32,7 +32,7 @@ def build(out: Path, pyodide: str = PYODIDE):
     (out / ".nojekyll").write_text("")
     # Only what the demo needs, listed by name, so the real timetable can never slip in.
     files = [p for p in (ROOT / "src/railcopilot").rglob("*.py")] + sorted((ROOT / "data/sample").iterdir())
-    files += [ROOT / "data/rules.json", ROOT / "models/tamilnadu_agent.npz", ROOT / "results/south_summary.csv", ROOT / "results/south_coverage.json"]
+    files += [ROOT / "data/rules.json", ROOT / "models/south_agent.npz", ROOT / "results/south_summary.csv", ROOT / "results/south_coverage.json"]
     with zipfile.ZipFile(out / "app.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for p in files:
             z.write(p, p.relative_to(ROOT))

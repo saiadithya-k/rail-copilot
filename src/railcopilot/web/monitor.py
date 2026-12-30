@@ -25,7 +25,7 @@ LATE, VERY_LATE = 5, 30
 def places():
     """For each station: its state and the nearest well-known city."""
     w = world()
-    cities = [w.code[c] for c in (CITIES if S.REGION.key != "south" else SOUTH_CITIES) if c in w.code]
+    cities = [w.code[c] for c in (CITIES if S.REGION.key == "tamilnadu" else SOUTH_CITIES) if c in w.code]
     return [(s.get("state") or "Across the border", min(cities, key=lambda c: dist(w.xy[c], w.xy[i]))) for i, s in enumerate(w.stations)]
 
 
