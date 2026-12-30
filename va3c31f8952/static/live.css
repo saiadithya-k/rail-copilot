@@ -34,3 +34,4 @@ body.live #legend { bottom: 16px; padding: 6px 10px 5px; font-size: 14.5px; }
   body.live #panel { width: auto; bottom: 0; height: 58vh; } #head #time { font-size: 32px; }
   body.live #legend { display: none; } body.live #zoom { right: 6px; bottom: calc(58vh + 8px); }
 }
+.trouble { margin-top: 10px; padding: 9px 12px 7px; border-left: 4px solid var(--bad); background: var(--wash); font-size: 15px; }

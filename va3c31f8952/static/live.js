@@ -100,16 +100,17 @@ function source() {
   if (W.region.web) $("#source").innerHTML = head + `<p class="soft sm">${W.region.sample ? "This page follows the real clock, but the trains are invented." : "This page follows the real clock. Real delays need a private key, so they show only when you run the project on your own computer."}</p>`;
   else if (!N.has_key) $("#source").innerHTML = head + `<p class="soft sm">To see real delays, add your RailRadar key to the <code>RAIL_API_KEY</code> line of the <code>.env</code> file, then reload this page.</p>`;
   else {
-    $("#source").innerHTML = head + `<div class="row"><button class="primary" id="ask"></button><span class="soft sm">Uses up to 3 of your ${N.left} requests</span></div>`;
+    $("#source").innerHTML = head + `<div class="row"><button class="primary" id="ask"></button><span class="soft sm">Uses up to 3 of your ${N.left} requests</span></div>${trouble ? `<p class="trouble" role="alert"><b>No real delays.</b> ${esc(trouble)} To find the cause, close this program and double-click <code>check_live.bat</code>.</p>` : ""}`;
     $("#ask").textContent = asking ? "Asking" : `Get real delays near ${areaName()}`; $("#ask").disabled = asking || N.left < 1; $("#ask").onclick = refresh;
   }
 }
+let trouble = "";
 async function refresh() {
-  asking = true; source();
+  asking = true; trouble = ""; source();
   try {
     const r = await api(`now/refresh/${area}`, true); await pull();
-    toast(r.problem || (r.matched ? `Real delays for ${r.matched} trains, from ${r.stations.join(", ")}` : "No live reports for these stations right now")); show();
-  } catch (e) { toast(e.message); }
+    trouble = r.problem || ""; toast(r.problem || (r.matched ? `Real delays for ${r.matched} trains, from ${r.stations.join(", ")}` : "No live reports for these stations right now")); show();
+  } catch (e) { trouble = e.message; }
   asking = false; source();
 }
 
