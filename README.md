@@ -5,7 +5,7 @@
 ![less delay: 21.8%](https://img.shields.io/badge/less_delay-21.8%25-ffb52e?style=for-the-badge&labelColor=0d1216)
 ![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
 ![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
-![tests: 109 passing](https://img.shields.io/badge/tests-109_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
+![tests: 117 passing](https://img.shields.io/badge/tests-117_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
 
 **[See it](#see-it)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Technology](#technology)** &nbsp;|&nbsp; **[Run it](#run-it)** &nbsp;|&nbsp; **[Limits](#limits)**
 
@@ -185,7 +185,7 @@ src/railcopilot/         version 1: one line, exact solver, delay prediction, ex
 scripts/                 build the data, train, test and draw
 models/                  trained agents
 results/                 every table and chart in this README
-tests/                   109 automated tests
+tests/                   117 automated tests
 docs/                    assumptions, research, interview notes, version 1
 ```
 
