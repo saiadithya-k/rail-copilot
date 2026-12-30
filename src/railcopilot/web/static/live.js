@@ -97,7 +97,8 @@ const areaName = () => W.stations[W.index.get(area)][1];
 function source() {
   const n = N.trains.length, ago = N.updated === null ? "" : N.updated < 60 ? "just now" : `${Math.round(N.updated / 60)} min ago`;
   const head = `<p><b>${n}</b> trains should be on the line now. ${N.real ? `<b>${N.real}</b> show their real delay, updated ${ago}.` : "All are shown where the timetable puts them."}</p>`;
-  if (!N.has_key) $("#source").innerHTML = head + `<p class="soft sm">To see real delays, add your RailRadar key to the <code>RAIL_API_KEY</code> line of the <code>.env</code> file, then reload this page.</p>`;
+  if (W.region.sample) $("#source").innerHTML = head + `<p class="soft sm">This page follows the real clock, but the trains are invented. The full version can show real delays.</p>`;
+  else if (!N.has_key) $("#source").innerHTML = head + `<p class="soft sm">To see real delays, add your RailRadar key to the <code>RAIL_API_KEY</code> line of the <code>.env</code> file, then reload this page.</p>`;
   else {
     $("#source").innerHTML = head + `<div class="row"><button class="primary" id="ask"></button><span class="soft sm">Uses up to 3 of your ${N.left} requests</span></div>`;
     $("#ask").textContent = asking ? "Asking" : `Get real delays near ${areaName()}`; $("#ask").disabled = asking || N.left < 1; $("#ask").onclick = refresh;
@@ -132,7 +133,7 @@ async function show() {
         const t = c.options.find(o => o.k === c.options[c.choice].k);
         return `<article class="choice"><time>${hm(c.at)}</time><div><h2>${t.goes_now ? "Send" : "Wait for"} ${esc(t.train)}${t.goes_now ? " first" : ""}</h2><p class="soft">${esc(t.name)}</p><p>${esc(why(c))}</p>
           <p class="soft">${c.real === c.options.length ? "Uses real delays for these trains" : c.real ? `Uses real delays for ${c.real} of these ${c.options.length} trains` : "Assumes these trains run to the timetable"}</p><button class="show" data-i="${i}">Show on the map</button></div></article>`;
-      }).join("") || `<h1>No hard choices</h1><p class="lead">Nothing near ${esc(areaName())} needs a difficult decision before ${hm(r.minute + 60)}. Choose a busier place on the map, such as Chennai or Vijayawada.</p>`)
+      }).join("") || `<h1>No hard choices</h1><p class="lead">Nothing near ${esc(areaName())} needs a difficult decision before ${hm(r.minute + 60)}. Choose a busier place on the map, such as ${W.region.sample ? "Chennai or Villupuram" : "Chennai or Vijayawada"}.</p>`)
         + `<p class="soft sm" style="margin-top:16px">For study only. Freight trains, signals and track repairs are not known here, and nothing is sent to Indian Railways.</p>`;
       $$(".show", body).forEach(b => b.onclick = () => { link = r.choices[+b.dataset.i].link; const [a, z] = link.map(i => S[i]), x = (a[0] + z[0]) / 2, y = (a[1] + z[1]) / 2; look(x - 22, y - 22, x + 22, y + 22); });
     } catch (e) { body.innerHTML = `<p>${esc(e.message)}</p>`; }

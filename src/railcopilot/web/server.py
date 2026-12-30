@@ -7,14 +7,17 @@ from __future__ import annotations
 
 import csv
 import json
+import re
+import secrets
 import threading
-from collections import Counter
+from collections import Counter, OrderedDict
+from contextvars import ContextVar
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -31,7 +34,8 @@ RESULTS = Path(__file__).resolve().parents[3] / "results"
 AREA_KM = 70
 MATTERS = 15         # weighted late minutes between best and worst option before we ask you
 app = FastAPI(title="Rail co-pilot")
-threading.Thread(target=warm_up, daemon=True).start()
+if not REGION.sample:
+    threading.Thread(target=warm_up, daemon=True).start()
 
 
 def ends(t):
@@ -78,6 +82,12 @@ def advise(sim, d, table, policy):
                          "extra": r["added_cost"] - least} for r in table]}
 
 
+@lru_cache(maxsize=4)
+def same_day(*settings):
+    """A day never changes once made, so visitors with the same settings can share it."""
+    return make_day(*settings)
+
+
 class Room:
     """One running day."""
     def __init__(self):
@@ -85,7 +95,7 @@ class Room:
 
     def new(self, area, seed, weather, traffic, weekday, start):
         self.settings = dict(area=area, day=seed, weather=weather, traffic=traffic, weekday=weekday)
-        self.sim = NetSim(make_day(seed, weather, traffic, weekday))
+        self.sim = NetSim(same_day(seed, weather, traffic, weekday))
         self.policy = agent() or RULE
         self.ask = "important"
         self.d = self.advice = None
@@ -171,14 +181,53 @@ class Room:
                 "roster": [[t.id, called(t), t.service["kind"], t.cls, t.path[-1], *ends(t), t.counted] for t in sim.day.trains]}
 
 
-room: Room | None = None
+VISITORS = 8                                 # days kept in memory on the public website; the longest unused goes first
+rooms: OrderedDict[str, Room] = OrderedDict()
+visitor: ContextVar[str] = ContextVar("visitor", default="")
 
 
 def get() -> Room:
-    global room
-    if room is None:
-        room = Room()
-    return room
+    """The visitor's own day. On your own computer there is one day, shared by all windows."""
+    me = visitor.get()
+    if me not in rooms:
+        fresh = Room()
+        while len(rooms) >= VISITORS:
+            rooms.popitem(last=False)
+        rooms[me] = fresh
+    rooms.move_to_end(me)
+    return rooms[me]
+
+
+class OwnDay:
+    """Public website only: a random cookie, so visitors do not move each other's trains. It holds nothing personal."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        found = re.search(r"(?:^|;\s*)day=([0-9a-f]{32})(?:;|$)", dict(scope["headers"]).get(b"cookie", b"").decode("latin-1"))
+        me = found[1] if found else secrets.token_hex(16)
+        visitor.set(me)
+
+        async def reply(message):
+            if message["type"] == "http.response.start" and not found:
+                message["headers"] = [*message["headers"], (b"set-cookie", f"day={me}; Path=/; HttpOnly; SameSite=Lax".encode())]
+            await send(message)
+        await self.app(scope, receive, reply)
+
+
+if REGION.sample:
+    app.add_middleware(OwnDay)
+
+
+def html(name: str) -> HTMLResponse:
+    """A page. The public demo says clearly that its trains are invented."""
+    text = (HERE / "static" / f"{name}.html").read_text(encoding="utf-8")
+    if REGION.sample:
+        text = re.sub(r"<body(?: class=\"(\w+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample">\n<p id="sample">Demo with invented trains. '
+                      '<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>', text, count=1)
+    return HTMLResponse(text)
 
 
 class Start(BaseModel):
@@ -217,8 +266,8 @@ def api_world():
         english, tamil = BOARD.get(s["code"], (place(s["code"], s["name"]), ""))
         stations.append([s["code"], english, tamil, round(s["lon"], 5), round(s["lat"], 5), len(w.next[i]) >= 3, s["inside"]])
     return {"stations": stations, "links": [[w.code[l["a"]], w.code[l["b"]], l["tracks"], l["km"]] for l in w.links],
-            "land": json.loads((DATA / "land.json").read_text()), "cities": [w.code[c] for c in (CITIES if REGION.key == "tamilnadu" else SOUTH_CITIES) if c in w.code],
-            "region": {"key": REGION.key, "title": REGION.title, "place": REGION.place, "labels": REGION.labels, "freight": REGION.freight},
+            "land": json.loads((DATA / "land.json").read_text()), "cities": [w.code[c] for c in (CITIES if REGION.key != "south" else SOUTH_CITIES) if c in w.code],
+            "region": {"key": REGION.key, "title": REGION.title, "place": REGION.place, "labels": REGION.labels, "freight": REGION.freight, "sample": REGION.sample},
             "km": round(sum(l["km"] for l in w.links)), "area_km": AREA_KM}
 
 
@@ -234,7 +283,7 @@ def api_start(s: Start):
         raise HTTPException(422, "Unknown weather or traffic")
     with lock:
         get().new(s.area, s.day, s.weather, s.traffic, s.weekday, max(0, min(1380, s.start)))
-        return {**room.day_info(), **room.frame()}
+        return {**get().day_info(), **get().frame()}
 
 
 @app.post("/api/advance")
@@ -249,7 +298,7 @@ def api_advance(a: Advance):
 def api_decide(c: Choice):
     with lock:
         get().decide(c.choice)
-        return room.frame()
+        return get().frame()
 
 
 @app.post("/api/settings")
@@ -414,13 +463,13 @@ def api_chart(a: str, b: str):
 
 @app.get("/api/results")
 def api_results():
-    out = {}
+    out, full = {}, "south" if REGION.sample else REGION.key          # the demo shows the results of the full project
     for name in ("summary", "tamilnadu_summary"):
-        path = RESULTS / (f"{REGION.key}_summary.csv" if name == "summary" else f"{name}.csv")
+        path = RESULTS / (f"{full}_summary.csv" if name == "summary" else f"{name}.csv")
         if path.exists():
             with open(path, encoding="utf-8", newline="") as f:
                 out[name] = list(csv.DictReader(f))
-    path = RESULTS / f"{REGION.key}_coverage.json"
+    path = RESULTS / f"{full}_coverage.json"
     if path.exists():
         out["coverage"] = json.loads(path.read_text(encoding="utf-8"))
     return out
@@ -428,7 +477,7 @@ def api_results():
 
 @app.get("/")
 def home():
-    return FileResponse(HERE / "static" / "index.html")
+    return html("index")
 
 
 from . import monitor, now  # noqa: E402,F401  (these pages add themselves to the app; they need the functions above)

@@ -9,7 +9,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Open the control room")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--no-browser", action="store_true")
-    ap.add_argument("--region", choices=("south", "tamilnadu"), help="five southern states (default) or Tamil Nadu only")
+    ap.add_argument("--region", choices=("south", "tamilnadu", "sample"), help="five southern states (default) Tamil Nadu only, or the sample railway")
     ap.add_argument("--live", action="store_true", help="open the live page instead of the simulator")
     ap.add_argument("--monitor", action="store_true", help="open the monitor page")
     args = ap.parse_args()

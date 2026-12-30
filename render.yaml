@@ -1,0 +1,15 @@
+# Puts the public demo online with Render: invented trains, free plan, no keys.
+services:
+  - type: web
+    name: rail-copilot
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -e .
+    startCommand: python -m uvicorn railcopilot.web.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /static/style.css
+    envVars:
+      - key: RAIL_REGION
+        value: sample
+      - key: PYTHON_VERSION
+        value: 3.12.8

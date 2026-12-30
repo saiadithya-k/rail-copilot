@@ -10,7 +10,6 @@ from collections import defaultdict
 from functools import lru_cache
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
 
 from ..net.sim import DONE, RUN, WAIT
 from ..net.world import dist, world
@@ -26,7 +25,7 @@ LATE, VERY_LATE = 5, 30
 def places():
     """For each station: its state and the nearest well-known city."""
     w = world()
-    cities = [w.code[c] for c in (CITIES if S.REGION.key == "tamilnadu" else SOUTH_CITIES) if c in w.code]
+    cities = [w.code[c] for c in (CITIES if S.REGION.key != "south" else SOUTH_CITIES) if c in w.code]
     return [(s.get("state") or "Across the border", min(cities, key=lambda c: dist(w.xy[c], w.xy[i]))) for i, s in enumerate(w.stations)]
 
 
@@ -83,7 +82,7 @@ def train_alert(r, before, link):
 
 @router.get("/monitor")
 def page():
-    return FileResponse(S.HERE / "static" / "monitor.html")
+    return S.html("monitor")
 
 
 @router.get("/api/monitor/{source}")

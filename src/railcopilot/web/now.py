@@ -7,7 +7,6 @@ from collections import Counter
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
 
 from ..net.facts import compare
 from ..net.live import key, runs, snapshot
@@ -68,7 +67,7 @@ def area_of(code: str):
 
 @router.get("/live")
 def page():
-    return FileResponse(S.HERE / "static" / "live.html")
+    return S.html("live")
 
 
 @router.get("/api/now")

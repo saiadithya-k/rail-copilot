@@ -205,7 +205,7 @@ function control() {
   const best = d.options[d.choice], f = d.facts;
   body.innerHTML = `<h1>${best.goes_now ? `Send ${esc(best.train)} first` : `Wait for ${esc(best.train)}`}</h1>
     <p class="lead">${esc(best.name)}</p><p class="soft">Track from ${esc(f.track.replace(/ Jn/g, ""))}, ${f.single_line ? "single line" : "double line"}</p>
-    <div class="row"><button class="primary" id="accept">Accept</button><button class="plain" id="why">Ask the LLM to explain</button></div>
+    <div class="row"><button class="primary" id="accept">Accept</button>${W.region.sample ? "" : `<button class="plain" id="why">Ask the LLM to explain</button>`}</div>
     <div class="advice"><p id="reason">${esc(d.text)}</p></div>
     <h2>Your options</h2>${d.options.map((o, i) => `<button class="option ${i === d.choice ? "best" : ""}" data-i="${i}">
       <b>${o.goes_now ? "Send" : "Wait for"} ${esc(o.train)}</b><span class="cost">${o.extra ? "+" + o.extra : "Best"}</span>
@@ -214,7 +214,7 @@ function control() {
     <details><summary>Rules that apply</summary>${d.rules.map(r => `<div class="rule"><b>${esc(r.id)}: ${esc(r.title)}.</b> ${esc(r.text)} ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Source</a>` : ""}</div>`).join("")}</details>`;
   const go = async i => { $$("button", body).forEach(b => b.disabled = true); try { epoch++; const r = await api("decide", { choice: i }); now = server; take(r); setPlaying(true); panel(); } catch (e) { toast(e.message); panel(); } };
   $("#accept").onclick = () => go(d.choice); $$(".option").forEach(b => b.onclick = () => go(+b.dataset.i));
-  $("#why").onclick = async e => { e.target.disabled = true; e.target.textContent = "Writing"; try { const r = await api("explain", {}); $("#reason").textContent = r.text; toast(r.text_source === "template" ? (r.problems.length ? "LLM text not used: " + r.problems[0] : "No LLM is set up. See the README.") : "Written by the LLM and fact-checked"); } catch (x) { toast(x.message); } if (e.target.isConnected) { e.target.textContent = "Ask the LLM to explain"; e.target.disabled = false; } };
+  if (!W.region.sample) $("#why").onclick = async e => { e.target.disabled = true; e.target.textContent = "Writing"; try { const r = await api("explain", {}); $("#reason").textContent = r.text; toast(r.text_source === "template" ? (r.problems.length ? "LLM text not used: " + r.problems[0] : "No LLM is set up. See the README.") : "Written by the LLM and fact-checked"); } catch (x) { toast(x.message); } if (e.target.isConnected) { e.target.textContent = "Ask the LLM to explain"; e.target.disabled = false; } };
 }
 const row = t => `<button data-k="${t.k}"><b>${esc(t.id)}</b><span>${esc(t.name)}</span>${lateTag(t.late)}<small>${esc(t.kind)}, near ${esc(W.stations[t.a][1])}, to ${esc(day.roster[t.k][6])}</small></button>`;
 
@@ -241,7 +241,7 @@ async function find() {
   if (!register) { body.innerHTML = "<p>Loading the list of trains</p>"; try { register = await api("register"); } catch (e) { return toast(e.message); } if (tab !== "find") return; }
   const used = register.filter(r => r[6] !== "not used"), kinds = [...new Set(used.map(r => r[2]))].map(k => [k, used.filter(r => r[2] === k).length]).sort((a, b) => b[1] - a[1]);
   const scopes = [["within " + W.region.place, "Within"], ["from " + W.region.place, "Leaving"], ["to " + W.region.place, "Arriving"], ["passes through", "Passing through"]];
-  body.innerHTML = `<h1>${used.length.toLocaleString("en-IN")} trains</h1><p class="lead">Every listed train that runs in, to, from or through ${esc(W.region.place)}, in one week.</p>
+  body.innerHTML = `<h1>${used.length.toLocaleString("en-IN")} trains</h1><p class="lead">${W.region.sample ? "All invented for this demo, on lines between real towns." : `Every listed train that runs in, to, from or through ${esc(W.region.place)}, in one week.`}</p>
     <label for="q">Train number, name or station</label><input type="search" id="q" value="${esc(F.q)}" placeholder="12637, Pandian, Madurai" autocomplete="off">
     <div class="chips" id="scopes">${scopes.map(([v, n]) => `<button data-v="${v}" aria-pressed="${F.scope === v}">${n} ${used.filter(r => r[8] === v).length.toLocaleString("en-IN")}</button>`).join("")}</div>
     <div class="chips" id="kinds">${kinds.map(([v, n]) => `<button data-v="${esc(v)}" aria-pressed="${F.kind === v}">${esc(v)} ${n.toLocaleString("en-IN")}</button>`).join("")}</div><div id="hits"></div>`;
@@ -300,12 +300,12 @@ async function results() {
   const all = (r.summary || []).filter(x => x.weather === "all"), c = r.coverage, base = "Patient priority", score = x => 100 + +x.vs_patient_pct, top = Math.max(...all.map(score), 1);
   const label = { FCFS: "First come, first served", Priority: "Fixed priority", [base]: "Priority that can wait", "Look-ahead": "Look-ahead simulation", RL: "Learning agent", "Co-pilot": "Co-pilot (agent + check)", "Tamil Nadu agent": "Agent trained only on Tamil Nadu" };
   const cells = (r.summary || []).filter(x => x.weather !== "all" && x.method === "RL"), wx = { clear: "Clear", rain: "Heavy rain", cyclone: "Cyclone, never trained on" };
-  body.innerHTML = `<h1>Which method wins?</h1><p class="lead">All of ${esc(W.region.place)}, unseen days. 100 is the best simple rule, and lower is better.</p>
+  body.innerHTML = `<h1>Which method wins?</h1><p class="lead">${W.region.sample ? "Measured in the full project on five southern states with the public timetable, not on this demo railway." : `All of ${esc(W.region.place)}, unseen days.`} 100 is the best simple rule, and lower is better.</p>
     ${all.length ? `<table><tr><th>Method</th><th></th><th class="n">Delay</th></tr>${all.map(x => `<tr><td>${label[x.method] || x.method}${+x.days < +all[0].days ? `<br><span class="soft sm">${x.days} of ${all[0].days} days tested</span>` : ""}</td><td style="width:32%"><div class="bar ${x.method === "RL" ? "me" : ""}"><i style="width:${score(x) / top * 100}%"></i></div></td><td class="n">${score(x).toFixed(1)}</td></tr>`).join("")}</table>
     <h2>Learning agent compared with the best simple rule</h2><table><tr><th>Weather and freight</th><th class="n">Change</th><th class="n">95% range</th></tr>${cells.map(x => `<tr><td>${wx[x.weather]}, ${x.traffic}</td><td class="n">${x.vs_patient_pct}%</td><td class="n soft">${x.ci_low_pct} to ${x.ci_high_pct}</td></tr>`).join("")}</table>
     <p class="soft sm" style="margin-top:10px">Safety violations in all runs: ${all.reduce((s, x) => s + +x.violations, 0)}.</p>` : "<p>Run scripts/evaluate_network.py to fill this in.</p>"}
     ${c ? `<h2>Is the railway realistic?</h2><p>With no simulated bad luck, ${c.on_time_pct}% of trains arrive within 15 minutes of the real timetable, with every train on the line together.</p>` : ""}
-    <h2>What is real here</h2><p>Trains, stations, times and running days come from public 2026 copies of the railway timetable. Freight trains, delays and weather are simulated. The number of loop lines at each station is assumed.</p><p class="soft sm">This is a study tool. It is not connected to Indian Railways and must not be used to run trains.</p>`;
+    <h2>What is real here</h2><p>${W.region.sample ? "In this demo the towns are real. The trains, times, running days and small stops are invented. " : "Trains, stations, times and running days come from public 2026 copies of the railway timetable. "} Freight trains, delays and weather are simulated. The number of loop lines at each station is assumed.</p><p class="soft sm">This is a study tool. It is not connected to Indian Railways and must not be used to run trains.</p>`;
 }
 
 /* ---------- pop-ups ---------- */

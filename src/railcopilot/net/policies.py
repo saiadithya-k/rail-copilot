@@ -10,7 +10,7 @@ from ..sim import LOOKAHEAD, MAX_HOLD
 from .region import REGION
 from .sim import RUN, NetSim, play
 
-MODEL = Path(__file__).resolve().parents[3] / "models" / f"{REGION.key}_agent.pt"     # for more training
+MODEL = Path(__file__).resolve().parents[3] / "models" / f"{REGION.agent or REGION.key}_agent.pt"     # for more training
 WEIGHTS = MODEL.with_suffix(".npz")                                              # what the app loads
 LAYERS = ["body.0.weight", "body.0.bias", "body.2.weight", "body.2.bias", "score.weight", "score.bias"]
 HORIZON = 75

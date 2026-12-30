@@ -57,3 +57,9 @@ This is a study tool. It is not a signalling or safety system.
 - A real delay comes from RailRadar, an independent service. It is kept for 90 minutes and assumed to stay the same until a newer report.
 - The page knows nothing about freight trains, signals, speed limits or track repairs, so its advice for the next hour is for study only.
 - Two trains can appear on one single track, because timetable positions are estimates. Then the later one is shown waiting at the station behind.
+
+## The public demo (`RAIL_REGION=sample`)
+
+The website uses 402 invented trains on lines between real towns, made by `scripts/make_sample.py`. Town positions are approximate.
+Stops between towns, track counts, train numbers, times and running days are made up. The agent is the one trained on Tamil Nadu, and was not tested formally on this small railway.
+Results shown on the website are those of the full project. The demo never uses RailRadar or a language model.

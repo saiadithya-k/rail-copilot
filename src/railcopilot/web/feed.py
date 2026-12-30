@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from ..explain import load_env
+from ..net.region import REGION
 
 IST = timezone(timedelta(hours=5, minutes=30))
 USAGE = Path(__file__).resolve().parents[3] / "data" / "live_usage.json"
@@ -45,6 +46,8 @@ class Feed:
     @property
     def key(self) -> str:
         load_env()
+        if REGION.sample:                  # invented trains have no real delays
+            return ""
         value = os.environ.get("RAIL_API_KEY", "").strip()
         return "" if "paste" in value.lower() else value
 
