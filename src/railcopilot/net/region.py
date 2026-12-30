@@ -14,7 +14,7 @@ class Region:
     view: tuple             # map background: west, south, east, north
     labels: tuple           # names written on the map: text, longitude, latitude
     agent: str = ""         # whose trained agent to use, when not its own
-    sample: bool = False    # invented trains for the public website: one private day per visitor, no outside services
+    sample: bool = False    # invented trains for the public demo: one private day per visitor, no outside services
 
 
 REGIONS = {

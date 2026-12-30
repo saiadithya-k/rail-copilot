@@ -18,3 +18,4 @@ data/south/trains.json.gz
 data/south/every_train.csv
 data/south/network.json
 _to_delete/
+site/

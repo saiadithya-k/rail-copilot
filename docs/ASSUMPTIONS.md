@@ -60,6 +60,6 @@ This is a study tool. It is not a signalling or safety system.
 
 ## The public demo (`RAIL_REGION=sample`)
 
-The website uses 402 invented trains on lines between real towns, made by `scripts/make_sample.py`. Town positions are approximate.
+The public demo runs in the visitor's own browser (`scripts/build_web_demo.py`), so there is no server to fall asleep. It uses 402 invented trains on lines between real towns, made by `scripts/make_sample.py`. Town positions are approximate.
 Stops between towns, track counts, train numbers, times and running days are made up. The agent is the one trained on Tamil Nadu, and was not tested formally on this small railway.
-Results shown on the website are those of the full project. The demo never uses RailRadar or a language model.
+Results shown in the demo are those of the full project. The demo never uses RailRadar or a language model.
