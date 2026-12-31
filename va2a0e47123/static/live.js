@@ -22,8 +22,12 @@ const minuteNow = () => IST().sec / 60;
 
 /* Map */
 const wide = () => innerWidth > 820;
+function room() {                                       // the part of the window not covered by the bar and the panels
+  const top = $("#topbar").offsetHeight, side = $("#panel");
+  return innerWidth > 820 ? { l: 20, r: side.offsetWidth + 34, t: top + 16, b: 20 } : { l: 0, r: 0, t: top + 12, b: innerHeight - side.offsetTop + 8 };
+}
 function look(x0, y0, x1, y1, quick) {
-  const p = wide() ? { l: 20, r: 470, t: 20, b: 20 } : { l: 0, r: 0, t: 30, b: innerHeight * .58 }, w = vw - p.l - p.r, h = vh - p.t - p.b, k = Math.min(w / (x1 - x0), h / (y1 - y0)) * .96;
+  const p = room(), w = vw - p.l - p.r, h = vh - p.t - p.b, k = Math.min(w / (x1 - x0), h / (y1 - y0)) * .96;
   const to = { k, x: (x0 + x1) / 2 + (p.r - p.l) / 2 / k, y: (y0 + y1) / 2 + (p.b - p.t) / 2 / k };
   if (quick || matchMedia("(prefers-reduced-motion: reduce)").matches) { view = to; anim = null; } else anim = { from: { ...view }, to, t: performance.now() };
 }
@@ -76,7 +80,7 @@ function draw() {
   ctx.lineJoin = "round"; const p = trains.find(t => t.k === picked); if (p?.x) put(p.x + 3, p.y - 12, p.id, "700 15px Anek", true);
   for (const i of W.cities) put(sx(S[i][0]), sy(S[i][1]), W.stations[i][1], `600 ${k > 2.6 ? 16 : 14.5}px Anek`);
   if (k > 4.2) for (let i = 0; i < S.length; i++) if (!W.cityset.has(i)) put(sx(S[i][0]), sy(S[i][1]), W.stations[i][1], "450 14px Anek");
-  if (k < 2.2) { ctx.font = "500 15px Anek"; ctx.fillStyle = c.text; ctx.globalAlpha = .5; ctx.textAlign = "center"; for (const [n, lo, la] of W.region.labels) { const [x, y] = P(lo, la); ctx.fillText(n, sx(x), sy(y)); } ctx.textAlign = "left"; ctx.globalAlpha = 1; }
+  if (k < 2.2 && vw > 820) { ctx.font = "500 15px Anek"; ctx.fillStyle = c.text; ctx.globalAlpha = .5; ctx.textAlign = "center"; for (const [n, lo, la] of W.region.labels) { const [x, y] = P(lo, la); ctx.fillText(n, sx(x), sy(y)); } ctx.textAlign = "left"; ctx.globalAlpha = 1; }
 }
 let lastDraw = 0;
 function loop(t) {
@@ -211,6 +215,7 @@ addEventListener("resize", size);
 (async () => {
   size(); W = await api("world"); W.index = new Map(W.stations.map((s, i) => [s[0], i])); W.cityset = new Set(W.cities); S = W.stations.map(s => P(s[3], s[4])); shapes();
   const saved = remember("live-area"); area = W.index.has(saved) ? saved : W.index.has("SA") ? "SA" : W.stations[0][0];
+  $("#grab").onclick = e => { const small = document.body.classList.toggle("bigmap"); e.currentTarget.setAttribute("aria-expanded", !small); $("#grab span").textContent = small ? "More details" : "More map"; lookAll(); };
   lookAll(true); setArea(area, true); requestAnimationFrame(loop); await pull(); show(); const want = new URLSearchParams(location.search).get("train"); if (want) pick(want);
   setInterval(pull, 30000); setInterval(() => { if (!document.hidden && (tab === "ahead" || tab === "station")) show(); }, 120000);
 })().catch(e => toast("The page could not load: " + e.message));

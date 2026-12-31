@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="static/monitor.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121619'/%3E%3Cpath d='M6 22V14M13 22V8M20 22v-5M27 22V11' stroke='%23ffb52e' stroke-width='4'/%3E%3C/svg%3E">
 </head>
-<body class="monitor on-web">
-<p id="sample">Study tool. Real timetable, simulated delays. <a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">Code and results</a></p>
+<body class="monitor">
+<div id="topbar"><a class="brand" href="/">Rail co-pilot</a><nav aria-label="Pages"><a href="/story">Demo</a><a href="/">Simulator</a><a href="/live">Live map</a><a href="/monitor" aria-current=page>Monitor</a><a href="/agents">Agents</a></nav><p id="sample">Study tool: real timetable, simulated delays<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">Code</a></p></div>
 <script src="page.js"></script>
 <header>
   <div id="when"><b id="time">00:00</b><span id="date"></span></div>
@@ -17,7 +17,6 @@
     <button data-s="day" aria-pressed="true">Simulated day</button><button data-s="now" aria-pressed="false">Right now</button>
   </div>
   <button id="run" class="plain"></button>
-  <nav aria-label="Pages"><a href="/story">2-minute demo</a><a href="/">Simulator</a><a href="/agents">Agents</a><a href="/live">Live map</a></nav>
 </header>
 <main>
   <section id="summary" aria-live="polite"><h1 id="head">Loading the network</h1><p id="sub"></p><div id="share"></div><ul id="key"></ul></section>

@@ -28,7 +28,7 @@ function draw() {
   const steps = (c.SR || 0) + (c.SWR || 0) + (c.SCR || 0) + (c.SCOR || 0);
   $("#facts").innerHTML = [[num(steps), "choices made for this hour"], [num(c.master || 0), "looked at by the master"], [num(c.changed || 0), "changed by the master"]].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join("");
   $("#bar i").style.width = D.patrol + "%"; $("#bar").setAttribute("aria-valuenow", D.patrol);
-  if (!D.practice && !D.has_key && window.keyForm) { if (!$("#keybox")) { $("#ask").innerHTML = `<div id="keybox"></div>`; window.keyForm($("#keybox"), () => { $("#keybox").remove(); pull("team/mode", { ask: true }); }); } }
+  if (!D.practice && !D.has_key && window.keyForm) { if (!$("#keybox")) { $("#ask").innerHTML = `<div id="keybox"></div>`; window.keyForm($("#keybox"), () => { $("#keybox").remove(); pull("team/mode", { ask: true }); }, true); } }
   else if (D.practice || !D.has_key) $("#ask").innerHTML = "";
   else {
     $("#ask").innerHTML = `<button id="watch" class="${D.watch ? "off" : ""}">${D.watch ? "Stop asking" : "Let the master ask"}</button><button id="once" class="off">Ask now${D.next ? ": " + esc(D.next) : ""}</button><small>${D.today} asked today, ${Math.max(0, D.allowance)} left for today, ${num(D.left)} this month</small>`;

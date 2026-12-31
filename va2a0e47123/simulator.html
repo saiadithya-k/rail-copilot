@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="static/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffcf0d'/%3E%3Cpath d='M9 6h14v13a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4zM12 9v5h8V9zM11 27l3-4h4l3 4' fill='%2316242b'/%3E%3C/svg%3E">
 </head>
-<body class=" on-web">
-<p id="sample">Study tool. Real timetable, simulated delays. <a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">Code and results</a></p>
+<body class="">
+<div id="topbar"><a class="brand" href="/">Rail co-pilot</a><nav aria-label="Pages"><a href="/story">Demo</a><a href="/" aria-current=page>Simulator</a><a href="/live">Live map</a><a href="/monitor">Monitor</a><a href="/agents">Agents</a></nav><p id="sample">Study tool: real timetable, simulated delays<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">Code</a></p></div>
 <script src="page.js"></script>
 <canvas id="map" aria-label="Map of trains in the simulation"></canvas>
 
@@ -25,10 +25,11 @@
 
 <div id="zoom" role="group" aria-label="Map view">
   <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button>
-  <button id="z-state">Whole state</button><button id="z-area">My area</button><a class="golive" href="/story">2-minute demo</a><a class="golive" href="/agents">Agents</a><a class="golive" href="/monitor">Monitor</a><a class="golive" href="/live">Trains right now</a>
+  <button id="z-state">Whole state</button><button id="z-area">My area</button>
 </div>
 
 <aside id="panel">
+  <button id="grab" aria-expanded="true"><span>More map</span></button>
   <nav role="tablist" aria-label="Panels">
     <button role="tab" data-tab="control" aria-selected="true">Control</button>
     <button role="tab" data-tab="find" aria-selected="false">Find a train</button>

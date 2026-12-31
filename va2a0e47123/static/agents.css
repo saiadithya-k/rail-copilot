@@ -20,4 +20,5 @@
 #mapbox { background: var(--sea); border-radius: 6px; overflow: hidden; } #map2 { position: static; display: block; width: 100%; height: 430px; cursor: default; }
 #side h2 { margin-top: 26px; } .line { display: grid; grid-template-columns: 52px 1fr; gap: 0 10px; padding: 7px 2px 6px; border-bottom: 1px solid var(--line); font-size: 15px; } .line time { font-weight: 700; } .line small { display: block; color: var(--soft); font-size: 14px; line-height: 1.25; }
 @media (max-width: 1100px) { #master { grid-template-columns: 1fr; } .team main { display: flex; flex-direction: column; align-items: stretch; } #plan { order: 1; } #zones { order: 2; } #side { order: 3; } #zones { grid-template-columns: 1fr 1fr; } #side { margin-top: 28px; } .zone::before { display: none; } .zone { margin-top: 16px; } #facts { flex-wrap: wrap; } }
-@media (max-width: 560px) { #zones { grid-template-columns: 1fr; } #master { padding: 16px 16px 20px; } #master h1 { font-size: 27px; } #facts { gap: 16px 22px; } .pick .h { display: block; } }
+@media (max-width: 560px) { #zones { grid-template-columns: 1fr; } #master { padding: 16px 16px 20px; } #master h1 { font-size: 27px; } #facts { gap: 16px 22px; } .pick .h { display: block; } .pick .h span { display: block; } }
+#master a { color: #ffb52e; }

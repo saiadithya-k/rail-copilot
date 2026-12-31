@@ -1,12 +1,11 @@
-html, body.monitor { height: auto; overflow: auto; }
-body.monitor { background: var(--wash); min-height: 100vh; transition: none; }
-header { background: #121619; color: #f3ead6; display: flex; align-items: center; gap: 12px 26px; padding: 12px 28px 10px; position: sticky; top: 0; z-index: 3; flex-wrap: wrap; }
+html { height: auto; overflow: auto; } body.monitor { height: auto; overflow: visible; }
+body.monitor { background: var(--wash); min-height: 100vh; padding-top: var(--bar); transition: none; }
+header { background: #1b2226; color: #f3ead6; display: flex; align-items: center; gap: 12px 26px; padding: 12px 28px 10px; position: sticky; top: var(--bar); z-index: 3; flex-wrap: wrap; }
 #when { display: flex; align-items: baseline; gap: 14px; margin-right: auto; }
-#when b { color: #ffb52e; font-size: 42px; line-height: 1; font-weight: 600; font-stretch: 80%; } #when span { color: #d9c9a6; font-size: 16px; }
+#when b { color: #ffb52e; font-size: 34px; line-height: 1; font-weight: 600; font-stretch: 80%; } #when span { color: #d9c9a6; font-size: 16px; }
 #source { display: flex; border: 1.5px solid #3b444a; border-radius: 4px; }
 #source button { padding: 7px 15px 6px; font-weight: 500; } #source button[aria-pressed=true] { background: #ffb52e; color: #121619; font-weight: 650; }
 header .plain { border-color: #3b444a; } header .plain:hover { border-color: #a89a7c; }
-header nav { border: 0; padding: 0; gap: 20px; } header a { color: #f3ead6; }
 header :focus-visible { outline-color: #ffb52e; }
 
 main { display: grid; grid-template-columns: minmax(400px, 5fr) minmax(0, 6fr) minmax(0, 5fr); gap: 0 36px; padding: 22px 28px 8px; max-width: 1760px; margin: auto; align-items: start; }
