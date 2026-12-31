@@ -60,12 +60,14 @@ def draw():
     boards, x = "", 62
     for script, local, label in BOARDS:
         wide = 128
-        boards += f'<g transform="translate({x} 474)"><rect x="-4" y="-4" width="{wide + 8}" height="66" rx="6" fill="#ffcf0d"/><rect width="{wide}" height="58" rx="3" fill="#ffcf0d" stroke="#14171a" stroke-width="3"/><text x="{wide / 2}" y="28" class="b" style="font-family:{script};font-size:18px">{local}</text><text x="{wide / 2}" y="47" class="b">{label}</text></g>'
+        boards += f'<g transform="translate({x} 474)"><rect x="-4" y="-4" width="{wide + 8}" height="66" rx="6" fill="#ffcf0d"/><rect width="{wide}" height="58" rx="3" fill="#ffcf0d" stroke="#14171a" stroke-width="3"/>'
+        boards += f'<text x="{wide / 2}" y="28" class="b" style="font-family:{script};font-size:18px">{local}</text><text x="{wide / 2}" y="47" class="b">{label}</text></g>'
         x += wide + 20
     keys = "".join(f'<circle cx="{66 + i * 142}" cy="414" r="6" fill="{c}"/><text x="{79 + i * 142}" y="420" class="k">{n}</text>' for i, (c, n) in enumerate(zip(COLOUR, ("Southern", "South Western", "South Central", "South Coast"))))
     text = "".join(say) + "".join(v[0] for v in CITIES.values()) + "".join(b[2] for b in BOARDS) + "Southern Western Central Coast"
     css = font("anek-tamil-latin-standard-normal.woff2", text, "anek") + "".join(font(f"anek-{s}-{s}-standard-normal.woff2", t, s) for s, t, _ in BOARDS)
-    css += "text{font-family:anek,system-ui,sans-serif;fill:#fff}.h{font-size:134px;font-weight:750;font-stretch:78%;fill:#ffb52e}.p{font-size:29px;font-weight:450;fill:#e8ecf8}.c{font-size:16.5px;font-weight:650;paint-order:stroke;stroke:#0b1020;stroke-width:5px}.b{font-size:15px;font-weight:700;font-stretch:88%;fill:#14171a;text-anchor:middle}.k{font-size:17px;font-weight:500;fill:#c9d2ea}"
+    css += "text{font-family:anek,system-ui,sans-serif;fill:#fff}.h{font-size:134px;font-weight:750;font-stretch:78%;fill:#ffb52e}"
+    css += ".p{font-size:29px;font-weight:450;fill:#e8ecf8}.c{font-size:16.5px;font-weight:650;paint-order:stroke;stroke:#0b1020;stroke-width:5px}.b{font-size:15px;font-weight:700;font-stretch:88%;fill:#14171a;text-anchor:middle}.k{font-size:17px;font-weight:500;fill:#c9d2ea}"
     body = f'<text x="56" y="172" class="h">{say[0]}</text>' + "".join(f'<text x="60" y="{246 + i * 41}" class="p">{t}</text>' for i, t in enumerate(say[1:]))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" role="img" aria-label="Rail co-pilot. When two trains want the same track, who goes first? An AI agent learned to choose, on 4,337 real train services.">'
             f'<style>{css}</style><rect width="1280" height="700" rx="14" fill="#0b1020"/><g fill="none" stroke-linecap="round">{tracks}</g>{trains}{names}{body}{keys}{boards}</svg>')
