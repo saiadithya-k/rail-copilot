@@ -1,0 +1,9 @@
+case,method,change_pct,low,high,better_days,days,on_time_pct,violations,stuck_days
+Delays like real trains,Index rule,7.8,6.4,9.2,0.0,14.0,44.8,0,0
+Delays like real trains,Neural agent,-3.5,-4.0,-2.8,14.0,14.0,44.2,0,0
+Delays like real trains,Patient priority,0.0,0.0,0.0,0.0,14.0,44.7,0,0
+Delays like real trains,Points card,4.6,3.7,5.6,0.0,14.0,43.3,0,0
+"The same, outside trains twice as late",Index rule,6.9,5.6,8.0,0.0,14.0,43.6,0,0
+"The same, outside trains twice as late",Neural agent,-2.2,-3.0,-1.3,13.0,14.0,42.5,0,0
+"The same, outside trains twice as late",Patient priority,0.0,0.0,0.0,0.0,14.0,43.6,0,0
+"The same, outside trains twice as late",Points card,4.0,3.1,4.9,0.0,14.0,42.0,0,0

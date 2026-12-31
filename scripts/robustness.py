@@ -1,6 +1,7 @@
 """Do the conclusions survive when the assumptions, the data or the railway change? One change at a time, same days for every method.
 
     python scripts/robustness.py assumptions     what we do not know about the real railway
+    python scripts/robustness.py measured        delays fitted to real trains
     python scripts/robustness.py stress          heavy demand, failures, wrong and missing delay data
     python scripts/robustness.py ablation        take one kind of information away
 """
@@ -57,7 +58,11 @@ class Without:
             P.features = normal
 
 
+# Fitted to the average delays of 100 real trains and checked on 97 others (scripts/compare_real_delays.py, RailRadar, 1 January 2027).
+MEASURED = dict(long_late=(.15, 10), outside_late=(45, 90), slips=10, breakdown=.02)
+
 SETS = {
+    "measured": {"Delays like real trains": MEASURED, "The same, outside trains twice as late": {**MEASURED, "outside_late": (90, 180)}},
     "assumptions": {
         "As assumed": {}, "Half as many late trains": dict(local_late=(.06, 8), long_late=(.2, 25)), "Delays twice as long": dict(local_late=(.12, 16), long_late=(.4, 50)),
         "All-India delays of 2024": dict(heavy_tail=(19, 39)), "No small losses on the way": dict(slips=0, breakdown=0), "Three times the small losses": dict(slips=3, breakdown=.003),

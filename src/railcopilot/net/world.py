@@ -29,6 +29,7 @@ class Assumptions:
     """What we do not know about the real railway. The tests in scripts/robustness.py change these one at a time."""
     local_late: tuple = (0.12, 8)        # share of local trains that join late, and by how many minutes on average
     long_late: tuple = (0.40, 25)        # the same for long-distance trains
+    outside_late: tuple | None = None    # (median, mean): the same long-tailed curve, only for trains that come from outside
     heavy_tail: tuple | None = None      # (median, mean): long-distance delays from a long-tailed curve instead
     slips: float = 1.0                   # how often small losses on the way happen, 1 = normal
     breakdown: float = 0.001             # chance of a 10 to 30 minute stop on each leg
@@ -238,8 +239,9 @@ def make_day(seed: int, weather: str = "clear", traffic: str = "normal", weekday
     def late(t, rng):
         """How late a train joins the network. Trains from far away are late more often."""
         local = t["cls"] == 4 and t["scope"].startswith("within")
-        if ASSUME.heavy_tail and not local:
-            median, average = ASSUME.heavy_tail
+        tail = ASSUME.outside_late if ASSUME.outside_late and t["scope"].split()[0] in ("to", "passes") else None if local else ASSUME.heavy_tail
+        if tail:
+            median, average = tail
             return min(600, int(median * exp(rng.gauss(0, sqrt(2 * log(average / median))))))
         often, mean = ASSUME.local_late if local else ASSUME.long_late
         if weather != "clear":
