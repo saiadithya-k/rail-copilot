@@ -26,6 +26,10 @@ This project rebuilds the railways of five South Indian states in a simulator an
 > This is a study tool. It is not connected to Indian Railways. Trains, stations and times come from public 2026 timetable copies.
 > **Delays, freight and weather in the tests are simulated**, so every result below is a result in simulation.
 
+[![The 2-minute demo: two trains, both futures, the points, and the measured result](docs/images/demo.gif)](https://saiadithya-k.github.io/rail-copilot/#/story)
+
+> **New in version 4:** a stronger tuned baseline and a corrected headline, the points card, tests of our own assumptions, stress tests that show where it breaks, a guided demo, real delays on the website with your own key, and a [technical report](docs/REPORT.md).
+
 ## Results
 
 ![The agent cuts delay by 10.2 percent against the best tuned simple rule, and the three-line points card by 6.3 percent](docs/images/results.png)
@@ -65,11 +69,11 @@ We asked what the network had learned. Most of it fits here. The train with the 
 
 Delays, freight and weights are our assumptions, so we changed them one at a time.
 
-![Ten changed assumptions](docs/images/assumptions.png)
+![Our assumptions and nine changes to them](docs/images/assumptions.png)
 
-**The order never changes:** agent, then card, then the tuned rule, in all ten cases. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
+**The order never changes:** agent, then card, then the tuned rule, with our own assumptions and with nine changed ones. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
 
-![Ten kinds of stress](docs/images/stress.png)
+![A normal day and nine kinds of stress](docs/images/stress.png)
 
 **Safety held in every run:** 0 violations and 0 deadlocks, also with 150 failed tracks. Three days each, so treat small differences with care.
 
@@ -87,7 +91,7 @@ for 2025-26. We did not tune to it. Long delays may still be too rare, which is 
 The [live demo](https://saiadithya-k.github.io/rail-copilot/) has all five pages and all 4,337 trains, and runs entirely in your browser. The first visit downloads about 12 MB.
 To see **real delays** on the live map, paste your own free [RailRadar](https://railradar.in/docs) key. It stays in your browser. Explanations written by a language model need the version on your own computer.
 
-![A tour of the simulator, the monitor and the live page](docs/images/tour.gif)
+![A tour of the simulator, the monitor and the live page, recorded before version 4](docs/images/tour.gif)
 
 | Page | Who it is for | What it does |
 |---|---|---|
@@ -194,6 +198,7 @@ py -m venv .venv
 
 | Page | Address | Or double-click, after the steps above |
 |---|---|---|
+| 2-minute demo | http://127.0.0.1:8000/story | `start.bat`, then **2-minute demo** |
 | Simulator | http://127.0.0.1:8000 | `start.bat` |
 | Monitor | http://127.0.0.1:8000/monitor | `monitor.bat` |
 | Agent team | http://127.0.0.1:8000/agents | `start.bat`, then **Agents** |
@@ -205,7 +210,7 @@ Add `--region tamilnadu` for Tamil Nadu only. On Linux or macOS, use `.venv/bin/
 
 | Setting | What it adds |
 |---|---|
-| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks when you press the button, or when you let the master ask while the agents page is open. It reuses answers for ten minutes and stops before the monthly limit. `check_live.bat` tells you whether the key works |
+| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks when you press the button, or when you let the master ask while the agents page is open. It reuses answers for ten minutes and stops before the monthly limit. `check_live.bat` tells you whether the key works. `collect_real_delays.bat` gathers average delays of about 60 real trains, one request each, to compare with our guesses |
 | `LLM_BASE_URL`, `LLM_MODEL` | AI-written explanations. [Ollama](https://ollama.com) works without a key |
 
 <details>
@@ -231,7 +236,7 @@ $env:RAIL_REGION = "south"        # or "tamilnadu"
 .\.venv\Scripts\python.exe scripts\build_web_demo.py
 ```
 
-Trained models are included, so you can use the app without training.
+Training and tuning logs are in `results/`. Trained models are included and listed in `models/MODELS.json`, so you can use the app without training.
 
 **Docker**, with an invented sample railway: `docker build -t rail-copilot . && docker run -p 8000:8000 rail-copilot`. Health check: `/api/health`. API documentation: `/docs`.
 

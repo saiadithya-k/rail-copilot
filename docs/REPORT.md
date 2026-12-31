@@ -8,7 +8,7 @@ When two trains want the same track, a controller must choose. We study this cho
 2026 timetable (4,337 services a week, 14,050 route-km). A small neural network, trained by policy iteration with rollouts, cuts weighted delay by 21.8% (95% interval 20.8 to 23.0)
 against a common priority rule on 84 unseen days. We show that much of this headline comes from a weak baseline: against a classic rule tuned with the same
 days, the gain is 10.2% (9.4 to 10.9). We then ask what the network learned. A points card with three lines, simple enough to work out by hand, cuts delay by 18.5% (17.6 to 19.4), which is
-85% of the network's gain. Lateness and track time explain most of it. We test both under ten changed assumptions and ten kinds of stress, and find a clear limit: when delay reports are wrong by about 30 minutes, both do worse than the old rule.
+85% of the network's gain. Lateness and track time explain most of it. We test both under nine changed assumptions and nine kinds of stress, and find a clear limit: when delay reports are wrong by about 30 minutes, both do worse than the old rule.
 
 ## 1. Problem
 
@@ -91,7 +91,7 @@ trains still carry importance.)
 
 ![Assumptions](images/assumptions.png)
 
-**The order never changes:** agent, then card, then the tuned rule, in all ten cases. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
+**The order never changes:** agent, then card, then the tuned rule, with our own assumptions and with nine changed ones. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
 
 ## 7. Stress
 
