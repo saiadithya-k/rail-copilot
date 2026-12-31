@@ -16,7 +16,7 @@ if __name__ == "__main__":
     ap.add_argument("--quick", action="store_true")
     q = ap.parse_args().quick
     steps = [["evaluate_network.py", "--days", "1" if q else "14", "--slow-days", "0", "--skip", "Look-ahead", "Co-pilot", "--add"], ["compare_policies.py", "--grid", "--grid-days", "1" if q else "14"],
-             ["robustness.py", "ablation", "--days", "2" if q else "7"], ["robustness.py", "assumptions", "--days", "1" if q else "7"], ["robustness.py", "stress", "--days", "1" if q else "3"],
+             ["robustness.py", "measured", "--days", "2" if q else "14"], ["robustness.py", "ablation", "--days", "2" if q else "7"], ["robustness.py", "assumptions", "--days", "1" if q else "7"], ["robustness.py", "stress", "--days", "1" if q else "3"],
              ["check_realism.py"], ["make_story.py"], ["measure_speed.py"], ["draw_proof.py"]]
     for s in steps:
         start = time.time()

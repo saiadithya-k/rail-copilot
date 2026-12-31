@@ -80,4 +80,7 @@ between towns, track counts, train numbers, times and running days are made up. 
 [report](REPORT.md). One published figure was compared with the simulator (`scripts/check_realism.py`): 91.2% of simulated Mail and Express trains are punctual, against 91.3% reported by Southern Railway for 2025-26.
 Published average delays are not defined well enough to compare.
 
+**Version 4.1:** the average delays of 196 real trains showed that our delays were far too light on the way. The fitted setting is `MEASURED` in `scripts/robustness.py`, and Section 7 of the report has the comparison. The website and the
+simulator pages still play the lighter delays, because the agent was trained on them.
+
 On the website, a visitor may use their own RailRadar key. It stays in the browser and is sent only to RailRadar.

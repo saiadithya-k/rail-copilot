@@ -6,6 +6,7 @@
     python scripts/robustness.py ablation        take one kind of information away
 """
 import argparse
+import json
 import random
 import time
 from multiprocessing import Pool
@@ -135,3 +136,9 @@ if __name__ == "__main__":
     out = pd.DataFrame(out)
     out.to_csv(OUT / f"{a.what}_summary.csv", index=False)
     print(out.to_string(index=False))
+    if a.what == "measured":            # the numbers the guided demo and the README lead with
+        case, names = table[table.case == next(iter(cases))], {"Index rule": "Tuned rule from 1987", "Points card": "Points card (3 lines)", "Patient priority": "Usual rule: importance, may wait", "Neural agent": "Learned agent"}
+        mean, first = case.groupby("method").weighted_delay.mean(), out[out.case == next(iter(cases))].set_index("method")
+        head = json.loads((OUT / "headline.json").read_text()) if (OUT / "headline.json").exists() else {}
+        head["real"] = {"days": int(first.days.max()), "rows": [{"name": n, "delay": round(mean[m]), "change": float(first.change_pct[m]), "us": m == "Neural agent"} for m, n in sorted(names.items(), key=lambda x: -mean[x[0]])]}
+        (OUT / "headline.json").write_text(json.dumps(head))

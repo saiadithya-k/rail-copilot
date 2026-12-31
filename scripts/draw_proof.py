@@ -11,7 +11,7 @@ from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS, IMAGES = ROOT / "results", ROOT / "docs" / "images"
-DARK, INK, SOFT, GREY, LAMP, BLUE = "#0d1216", "#f6efe0", "#a9b8bf", "#7d8a90", "#ffb52e", "#4fb0f5"
+DARK, INK, SOFT, GREY, LAMP, BLUE = "#0b1020", "#ffffff", "#b4bfdc", "#8390b3", "#ffb52e", "#2fd6c0"
 SHOW = {"Index rule": ("Best tuned simple rule", GREY, "o"), "Points card": ("Points card, 3 lines", BLUE, "s"), "Neural agent": ("Learned agent", LAMP, "D")}
 
 
@@ -49,16 +49,29 @@ def canvas(title, note, height, left, top=1.55):
 
 
 def headline():
-    j = json.loads((RESULTS / "headline.json").read_text())
-    rows = j["rows"]
-    gain = next(-r["change"] for r in rows if r["us"])
-    fig, ax = canvas(f"The agent cuts delay by {gain:.1f}% against the best tuned simple rule", f"Five states, {j['days']} unseen simulated days. Bars: weighted delay, shorter is better. Percentages: against the tuned rule.", 6.4, .31)
-    for i, r in enumerate(rows):
-        colour = LAMP if r["us"] else BLUE if "card" in r["name"] else INK if not r["change"] else GREY
-        ax.barh(i, r["delay"], color=colour, height=.6)
-        ax.text(r["delay"] * 1.012, i + .02, "compared with this" if not r["change"] else f"{r['change']:+.1f}%".replace("-", "−"), va="center", fontsize=17, color=colour, family=BOLD)
-    ax.set_yticks(range(len(rows)), [r["name"] for r in rows])
-    ax.invert_yaxis(); ax.set_xticks([]); ax.set_xlim(0, max(r["delay"] for r in rows) * 1.16)
+    """Side by side: delays fitted to real trains, and the lighter delays we first guessed."""
+    real = pd.read_csv(RESULTS / "measured_summary.csv")
+    days = json.loads((RESULTS / "headline.json").read_text())
+    base = next(r["delay"] for r in days["rows"] if r["name"].startswith("Importance"))
+    first = {"Index rule": "Best tuned simple rule", "Points card": "Points card (3 lines)", "Neural agent": "Learned agent"}
+    light = {m: 100 * (next(r["delay"] for r in days["rows"] if r["name"] == n) / base - 1) for m, n in first.items()}
+    real = real[real.case == real.case.iloc[0]].set_index("method").change_pct
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6), facecolor=DARK, sharey=True)
+    fig.subplots_adjust(left=.235, right=.97, top=.63, bottom=.05, wspace=.1)
+    fig.text(.045, .895, "The later the trains, the harder it gets", fontsize=29, color=INK, family=BOLD)
+    fig.text(.045, .83, "Change in weighted delay against the usual rule. Left of the line is better.", fontsize=15, color=SOFT)
+    for ax, title, note, v in ((axes[0], "Delays like real trains", f"{days['real']['days']} unseen days, matched to 196 trains", real), (axes[1], "Our first guess: light delays", f"{days['days']} unseen days", light)):
+        ax.set_facecolor(DARK)
+        ax.set_title(title, loc="left", fontsize=20, color=INK, family=BOLD, pad=31)
+        ax.text(0, 1.035, note, transform=ax.transAxes, fontsize=13.5, color=SOFT)
+        for i, (m, (label, colour, _)) in enumerate(reversed(SHOW.items())):
+            ax.barh(i, v[m], color=colour, height=.58)
+            ax.text(v[m] + (1 if v[m] > 0 else -1) * .7, i + .02, f"{v[m]:+.1f}%".replace("-", "−"), va="center", ha="left" if v[m] > 0 else "right", fontsize=21, color=colour, family=BOLD)
+        ax.axvline(0, color=INK, lw=1.4)
+        ax.set_xlim(-31, 17); ax.set_xticks([]); ax.set_ylim(2.5, -.5)
+        ax.set_yticks(range(3), [x[0] for x in reversed(SHOW.values())], fontsize=16, color=INK); ax.tick_params(length=0)
+        for x in ax.spines.values():
+            x.set_visible(False)
     fig.savefig(IMAGES / "results.png", dpi=150, facecolor=DARK); plt.close(fig)
 
 
@@ -76,7 +89,7 @@ def dots(name, title, note, picture):
             ax.plot([r.low, r.high], [y, y], color=colour, lw=2, alpha=.8)
             ax.plot(r.change_pct, y, mark, color=colour, ms=8.5, mec=DARK, mew=1.2, label=label if i == 0 else None)
         if i:
-            ax.axhline(i - .5, color="#1d262c", lw=1)
+            ax.axhline(i - .5, color="#1c2440", lw=1)
     ax.axvline(0, color=SOFT, lw=1.2)
     ax.set_yticks(range(len(cases)), cases); ax.invert_yaxis()
     ax.tick_params(axis="x", colors=SOFT, labelsize=13); ax.xaxis.set_major_formatter(lambda v, _: f"{v:+.0f}%".replace("-", "−") if v else "0")

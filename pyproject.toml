@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railcopilot"
-version = "4.0.0"
+version = "4.1.0"
 description = "Who goes first when two trains want the same track? A learned dispatcher for the railways of South India."
 requires-python = ">=3.10"
 # The control room needs only these. Training, experiments and version 1 are in "dev".

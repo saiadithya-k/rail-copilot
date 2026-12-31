@@ -1,14 +1,14 @@
 # Three lines instead of a network? Learning who goes first on the railways of South India
 
-*Technical report, version 4. Sai Adithya K, December 2026. All results are from simulation. No railway has used or reviewed this system.*
+*Technical report, version 4.1. Sai Adithya K, January 2027. All results are from simulation. No railway has used or reviewed this system.*
 
 ## Abstract
 
 When two trains want the same track, a controller must choose. We study this choice on a simulated railway of five southern Indian states, built from the public
 2026 timetable (4,337 services a week, 14,050 route-km). A small neural network, trained by policy iteration with rollouts, cuts weighted delay by 21.8% (95% interval 20.8 to 23.0)
-against a common priority rule on 84 unseen days. We show that much of this headline comes from a weak baseline: against a classic rule tuned with the same
-days, the gain is 10.2% (9.4 to 10.9). We then ask what the network learned. A points card with three lines, simple enough to work out by hand, cuts delay by 18.5% (17.6 to 19.4), which is
-85% of the network's gain. Lateness and track time explain most of it. We test both under nine changed assumptions and nine kinds of stress, and find a clear limit: when delay reports are wrong by about 30 minutes, both do worse than the old rule.
+against a common priority rule on 84 unseen days, when delays are as light as we first guessed. Against a classic rule tuned with the same days, the gain is 10.2% (9.4 to 10.9).
+**Average delays of 196 real trains then showed that our guess was far too light. With delays fitted to them, the agent gains only 3.5% (2.8 to 4.0) over the priority rule on 14 unseen days, and both the tuned rule (+7.8%) and the points card (+4.6%) do worse than the priority rule (Section 7).** We then ask what the network learned. A points card with three lines, simple enough to work out by hand, cuts delay by 18.5% (17.6 to 19.4) under light delays, which is
+85% of the network's gain there. Lateness and track time explain most of it. We test both under nine changed assumptions and nine kinds of stress, and find a clear limit: when delay reports are wrong by about 30 minutes, both do worse than the old rule.
 
 ## 1. Problem
 
@@ -34,7 +34,7 @@ full station can still release a train. An independent audit reads the finished 
 
 **Check against reality.** In India a train is punctual if it reaches its last station within 15 minutes. With the priority rule, 91.2% of simulated Mail and Express trains do.
 Southern Railway reported 91.3% for 2025-26 [9]. The simulator was not tuned to this. A parliamentary answer gives average delays of 20 to 29 minutes for the southern zones in 2018 [10] without defining the
-average. Ours is 5.8 minutes over all such trains and 61 over the late ones. Long delays may therefore be too rare here, which is why Section 6 lengthens them.
+average. Ours is 5.8 minutes over all such trains and 61 over the late ones. The match in punctuality misled us: Section 7 shows that delays on the way were far too small.
 
 ## 4. Methods
 
@@ -53,9 +53,9 @@ The next round plays with the better network. Cyclones never appear in training.
 
 **Protocol.** Validation days chose every setting. The 84 test days cover three weathers and two freight levels, 14 each, and every method plays the same days. Intervals are bootstrap over days of the paired difference.
 
-## 5. Results
+## 5. Results with light delays
 
-![Main result](images/results.png)
+Sections 5, 6 and 8 use our first delay setting, which Section 7 shows to be too light. They compare methods under that setting only.
 
 | Method | Change against old rule | 95% interval | Better days |
 |---|---:|---:|---:|
@@ -91,9 +91,36 @@ trains still carry importance.)
 
 ![Assumptions](images/assumptions.png)
 
-**The order never changes:** agent, then card, then the tuned rule, with our own assumptions and with nine changed ones. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
+**Within light delays the order never changes:** agent, then card, then the tuned rule, with our own assumptions and with nine changed ones. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With longer delays, like the all-India figures of 2024, the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
 
-## 7. Stress
+## 7. Delays fitted to real trains
+
+**Data.** On 1 January 2027 we asked RailRadar, an independent service, for the average delay at every stop of 200 trains chosen from our timetable. 196 could be compared. We set the simulator with one half (98 trains) and
+checked it on the other half. Only summaries are published here, in `results/real_delays.json`.
+
+| Middle delay on the way, checking half | Real | First guess | Fitted |
+|---|---:|---:|---:|
+| Trains that start inside the five states (71) | 21.5 | 1.8 | 18.0 |
+| Trains that come from outside (27) | 53.5 | -3.0 | 62.7 |
+
+**Result.** 14 unseen clear, normal days, no new training or tuning:
+
+![Fitted delays and light delays](images/results.png)
+
+| Method | Change against the priority rule | 95% interval | Better days |
+|---|---:|---:|---:|
+| **Learned agent** | -3.5% | -4.0 to -2.8% | 14 of 14 |
+| Points card | +4.6% | +3.7 to +5.6% | 0 of 14 |
+| Best tuned simple rule | +7.8% | +6.4 to +9.2% | 0 of 14 |
+
+If trains from outside are twice as late again, the agent gains 2.2% (1.3 to 3.0, 13 of 14 days); the card (+4.0%) and the tuned rule (+6.9%) stay worse. There were no safety violations.
+
+**What it costs.** Under the agent, freight is 37.0 minutes late on average against 31.1 under the priority rule, passenger trains 32.4 against 33.1, and 44.2% of passenger trains are on time against 44.7%.
+
+**Reading.** A rule tuned for light delays does not carry over to heavy ones. The network carries over a little. The obvious next step is to train and tune all three again on the fitted delays.
+**Caution.** The service does not say which period its averages cover, and north India had dense fog that week, so trains from outside may be set too late.
+
+## 8. Stress
 
 ![Stress](images/stress.png)
 
@@ -105,26 +132,27 @@ trains still carry importance.)
 
 **Too much traffic:** with 800 freight trains 89% of passenger trains are on time under the agent, against 95% normally, and the card's gain is no longer clear. At 1,200 the network jams so badly that the simulation did not finish in 40 minutes, so 800 is the most we could test.
 
-## 8. What did not work
+## 9. What did not work
 
 - **Master and zone agents:** no clear gain over one agent (-0.4%, interval -1.0 to +0.1).
 - **The first points card:** good per choice, weaker over full days.
 - **Look-ahead with a simple rule:** on Tamil Nadu -0.1% (interval -1.3 to +1.4) at a far higher computing cost.
 
-## 9. Limits
+## 10. Limits
 
 1. Wrong delay reports (about 30 minutes) turn the gain into a loss. Real use would need a check on report quality and a fallback.
-2. Delays, freight and weather are simulated. One published figure agrees with the simulator; that is not a validation.
-3. Intervals cover luck between simulated days, not errors in the model.
-4. Freight pays for part of the gain. The card and the agent hold freight back more than the old rule.
-5. Favouring late trains is a policy choice. French practice, as described in [8], does the opposite.
-6. The main agent for five states comes from one training run.
-7. Conflicts inside large stations, crew, rolling stock links and platform use are missing.
-8. No railway professional has reviewed it.
+2. Freight and weather are simulated. Delays are fitted to averages of 196 trains from one independent service, not to movement records. The averaging period is not published.
+3. The test with fitted delays covers 14 clear, normal days. Rain, cyclones, heavy freight and stress were not repeated with it, and no method was trained or tuned again.
+4. Intervals cover luck between simulated days, not errors in the model.
+5. Freight pays for part of the gain. The card and the agent hold freight back more than the old rule.
+6. Favouring late trains is a policy choice. French practice, as described in [8], does the opposite.
+7. The main agent for five states comes from one training run.
+8. Conflicts inside large stations, crew, rolling stock links and platform use are missing.
+9. No railway professional has reviewed it.
 
 **Before any real use** it would need real movement records for calibration, a review by controllers, a long silent trial beside a real control desk, limits on freight delay, and an independent safety assessment. Signalling must stay responsible for safety.
 
-## 10. Reproduce
+## 11. Reproduce
 
 `python scripts/setup_data.py`, then `python scripts/reproduce.py`. The same seeds give the same numbers.
 

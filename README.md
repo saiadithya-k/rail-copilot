@@ -1,90 +1,86 @@
-<p align="center"><img src="docs/images/banner.png" alt="Rail co-pilot, South India. When two trains want the same track, who goes first? An agent that learned to choose, on 4,337 real train services." width="100%"></p>
+<p align="center"><a href="https://saiadithya-k.github.io/rail-copilot/"><img src="docs/images/banner.svg" alt="Rail co-pilot. When two trains want the same track, who goes first? An AI agent learned to choose, on 4,337 real train services. The map shows the railways of South India with trains moving on them." width="100%"></a></p>
 
 <div align="center">
 
-![less delay than the best tuned rule: 10.2%](https://img.shields.io/badge/vs_best_tuned_rule-10.2%25_less_delay-ffb52e?style=for-the-badge&labelColor=0d1216)
-![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
-![agents: 1 master, 4 zones](https://img.shields.io/badge/agents-1_master_%2B_4_zones-b9a5f0?style=for-the-badge&labelColor=0d1216)
-![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
-![tests: 138 passing](https://img.shields.io/badge/tests-138_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
+[![Tests](https://github.com/saiadithya-k/rail-copilot/actions/workflows/tests.yml/badge.svg)](https://github.com/saiadithya-k/rail-copilot/actions/workflows/tests.yml)
+[![Latest version](https://img.shields.io/github/v/release/saiadithya-k/rail-copilot?color=ffb52e&labelColor=0b1020&label=version)](https://github.com/saiadithya-k/rail-copilot/releases)
+![Python 3.10+](https://img.shields.io/badge/python-3.10+-2fd6c0?labelColor=0b1020)
+![Runs in the browser](https://img.shields.io/badge/demo-runs_in_your_browser-b48cff?labelColor=0b1020)
 
-### [Watch the 2-minute demo](https://saiadithya-k.github.io/rail-copilot/#/story) &nbsp;|&nbsp; [Open the simulator](https://saiadithya-k.github.io/rail-copilot/) &nbsp;|&nbsp; [Read the report](docs/REPORT.md)
+[![Open the live demo](https://img.shields.io/badge/OPEN_THE_LIVE_DEMO-ffb52e?style=for-the-badge)](https://saiadithya-k.github.io/rail-copilot/)
+[![Watch the 2-minute tour](https://img.shields.io/badge/WATCH_THE_2--MINUTE_TOUR-ff7eb0?style=for-the-badge)](https://saiadithya-k.github.io/rail-copilot/#/story)
+[![Read the report](https://img.shields.io/badge/READ_THE_REPORT-2fd6c0?style=for-the-badge)](docs/REPORT.md)
 
-**[Results](#results)** &nbsp;|&nbsp; **[Points card](#the-points-card)** &nbsp;|&nbsp; **[Does it hold?](#does-it-hold-if-we-are-wrong)** &nbsp;|&nbsp; **[See it](#see-it)** &nbsp;|&nbsp; **[Agent team](#the-agent-team)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Technology](#technology)** &nbsp;|&nbsp; **[Run it](#run-it)** &nbsp;|&nbsp; **[Limits](#limits)**
+[Results](#results) &nbsp;|&nbsp; [Skills used](#skills-used) &nbsp;|&nbsp; [See it](#see-it) &nbsp;|&nbsp; [How it works](#how-it-works) &nbsp;|&nbsp; [Agent team](#the-agent-team) &nbsp;|&nbsp; [Does it hold?](#does-it-hold-if-we-are-wrong) &nbsp;|&nbsp; [Run it](#run-it) &nbsp;|&nbsp; [Limits](#limits)
 
 </div>
 
 **When two trains want the same track, who goes first?** Railway controllers decide this many times an hour, and one poor choice spreads delay down the line.
 
-This project rebuilds the railways of five South Indian states in a simulator and trains an agent to choose. Three findings:
+This project rebuilds the railways of five South Indian states in a simulator, trains an agent to choose, and then tries hard to prove itself wrong.
 
-1. **The agent cuts simulated delay by 10.2%** against the best simple rule we could tune, and by 21.8% against a common priority rule.
-2. **Three lines of points keep 85% of that gain.** A person can work them out by hand.
-3. **What matters is how late a train already is, and how long it blocks the track.** Importance matters much less than expected.
+| 4,337 | 14,050 km | 1 + 4 | 196 | 0 |
+|:---:|:---:|:---:|:---:|:---:|
+| real train services a week | of railway, 1,768 stations | master and zone agents | real trains used to set the delays | safety violations in any test run |
 
 > [!IMPORTANT]
-> This is a study tool. It is not connected to Indian Railways. Trains, stations and times come from public 2026 timetable copies.
+> This is a study tool. It is not connected to Indian Railways and controls nothing. Trains, stations and times come from public 2026 timetable copies.
 > **Delays, freight and weather in the tests are simulated**, so every result below is a result in simulation.
 
-[![The 2-minute demo: two trains, both futures, the points, and the measured result](docs/images/demo.gif)](https://saiadithya-k.github.io/rail-copilot/#/story)
-
-> **New in version 4:** a stronger tuned baseline and a corrected headline, the points card, tests of our own assumptions, stress tests that show where it breaks, a guided demo, real delays on the website with your own key, and a [technical report](docs/REPORT.md).
+[![The 2-minute tour: two trains, both futures, the points, and the measured result](docs/images/demo.gif)](https://saiadithya-k.github.io/rail-copilot/#/story)
 
 ## Results
 
-![The agent cuts delay by 10.2 percent against the best tuned simple rule, and the three-line points card by 6.3 percent](docs/images/results.png)
+![With delays like real trains the agent cuts delay by 3.5 percent, while the points card and the tuned rule make it worse. With light delays all three gain, the agent most](docs/images/results.png)
 
-**Weighted delay** is minutes late multiplied by the importance of the train, from 5 for premium trains to 1 for freight. Every method plays the same 84 simulated days, which nobody trained or tuned on.
+**1. With delays like those of real trains, the agent saves 3.5%** against the usual rule (95% interval 2.8 to 4.0). It was better on all 14 test days.
 
-| Method | Against the old rule | 95% interval | Better days |
+**2. Simple rules that looked good got worse.** The tuned rule and our own three-line points card both lose to the usual rule once trains run really late.
+
+**3. Our first result was too good.** We had guessed light delays, and there the agent saved 21.8%. Then we collected the average delays of 200 real trains, 196 of them usable, and found real trains run much later. So we tested again.
+
+| Middle delay on the way, 98 trains kept for checking | Real trains | Our first guess | Now |
+|---|---:|---:|---:|
+| Trains that start inside the five states | 21.5 min | 1.8 min | 18.0 min |
+| Trains that come from outside | 53.5 min | -3.0 min | 62.7 min |
+
+*Weighted delay* is minutes late multiplied by the importance of the train, from 5 for premium trains to 1 for freight. *The usual rule* sends the most important train and may hold it back a little for a better one.
+
+**What it costs:** with real-like delays, freight trains wait longer under the agent (37 minutes late on average against 31), and slightly fewer trains are on time (44.2% against 44.7%). The agent was trained on light delays. Training it again on the heavier ones is the next step.
+
+<details>
+<summary><b>All methods with light delays, 84 unseen days</b></summary>
+
+| Method | Against the usual rule | 95% interval | Better days |
 |---|---:|---:|---:|
 | First come, first served | +19.6% | +18.1 to +21.2% | 0 of 84 |
 | French rule: protect on-time trains | +17.5% | +16.4 to +18.6% | 0 of 84 |
 | Most important first | +6.9% | +6.3 to +7.5% | 0 of 84 |
-| Old rule: importance, may wait a little | baseline | | |
+| Usual rule: importance, may wait a little | baseline | | |
 | Best tuned simple rule | -13.0% | -14.1 to -12.0% | 84 of 84 |
 | **Points card, 3 lines** | -18.5% | -19.4 to -17.6% | 84 of 84 |
 | **Learned agent** | -21.8% | -23.0 to -20.8% | 84 of 84 |
 
-> **We corrected our own headline.** Earlier versions reported 21.8%. That is true against a priority rule that ignores lateness. We then tuned a classic scheduling rule from 1987 with equal care, and the
-> fair gain is 10.2%.
+Against the tuned rule, the agent gains 10.2% here. The gain is smallest in cyclones, which it never trained on: 17.3% against the usual rule.
 
-**It helps least in cyclones**, which it never trained on: 17.3% against the old rule there. **Freight pays** for part of the gain. There were no safety violations in any run.
+</details>
 
-## The points card
+## Skills used
 
-We asked what the network had learned. Most of it fits here. The train with the most points goes first:
+![Reinforcement learning](https://img.shields.io/badge/Reinforcement_learning-ffb52e?style=for-the-badge) ![Simulation](https://img.shields.io/badge/Simulation-ff7eb0?style=for-the-badge) ![Algorithms](https://img.shields.io/badge/Algorithms-b48cff?style=for-the-badge) ![Statistics](https://img.shields.io/badge/Statistics-2fd6c0?style=for-the-badge) ![Data engineering](https://img.shields.io/badge/Data_engineering-4fb0f5?style=for-the-badge) ![Full-stack web](https://img.shields.io/badge/Full--stack_web-ffb52e?style=for-the-badge) ![LLM safety checks](https://img.shields.io/badge/Checked_LLM_text-ff7eb0?style=for-the-badge) ![Testing and CI](https://img.shields.io/badge/Testing_and_CI-b48cff?style=for-the-badge)
 
-| Points | For |
-|---|---|
-| **+2** | each minute late, up to 15 (minus 2 for each minute early) |
-| **+1** | each 10 minutes late, up to 3 hours |
-| **120 x importance / minutes** | minutes on the track + 2 x minutes until ready + 4 |
-
-*Example:* an express (importance 3) that is 12 minutes late, ready in 1 minute, and needs the track for 9 minutes gets 24 + 1.2 + 24 = **49 points**.
-
-![Without lateness or track time, most of the gain is lost](docs/images/ablation.png)
-
-## Does it hold if we are wrong?
-
-Delays, freight and weights are our assumptions, so we changed them one at a time.
-
-![Our assumptions and nine changes to them](docs/images/assumptions.png)
-
-**The order never changes:** agent, then card, then the tuned rule, with our own assumptions and with nine changed ones. The agent's gain over the old rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With long delays like the all-India figures of 2024 the gains shrink but stay clear. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
-
-![A normal day and nine kinds of stress](docs/images/stress.png)
-
-**Safety held in every run:** 0 violations and 0 deadlocks, also with 150 failed tracks. Three days each, so treat small differences with care.
-
-**Where it breaks: wrong delay data.** With reports wrong by about 10 minutes the agent still gains 16.4%. At about 30 minutes it becomes **worse** than the old rule (+4.2%), and the card much worse (+11.3%). Missing data are safer than wrong data: with no reports at all the agent still gains 9.2%. So a doubtful report should be dropped, not used. The live pages drop a report after 90 minutes.
-
-**Several problems at once** (double heavy freight, 40 failed tracks, long delays, wrong and missing data): nothing beats the old rule clearly, and the agent did worse on two of three days.
-
-**Too much traffic:** with 800 freight trains 89% of passenger trains are on time under the agent, against 95% normally, and the card's gain is no longer clear. At 1,200 the network jams so badly that the simulation did not finish in 40 minutes, so 800 is the most we could test.
-
-**Is the simulator realistic?** One check: 91.2% of simulated Mail and Express trains arrive within 15 minutes, and [Southern Railway reported 91.3%](https://www.dtnext.in/news/tamilnadu/southern-railway-adds-28-train-pairs-246-stoppages-punctuality-at-9322-in-2025-26)
-for 2025-26. We did not tune to it. Long delays may still be too rare, which is why the test above makes them longer.
+| Skill | Where it shows in this project | Look at |
+|---|---|---|
+| **Machine learning** | Reinforcement learning by policy iteration with rollouts, a master agent with four zone agents, graph neural network for delay prediction | [`train_network.py`](scripts/train_network.py), [`team.py`](src/railcopilot/net/team.py) |
+| **Simulation and algorithms** | Event-driven simulator for 3,400 trains a day, shortest routes, a check that no move can lead to a deadlock, exact solver for small cases | [`sim.py`](src/railcopilot/net/sim.py) |
+| **Statistics and experiments** | Same days for every method, bootstrap intervals, tuned baselines, removing one input at a time, stress tests, correcting my own headline twice | [`robustness.py`](scripts/robustness.py), [report](docs/REPORT.md) |
+| **Data engineering** | Joined two timetables, traced every train so none is lost by mistake, collected real delays through an API within a monthly limit | [`build_network.py`](scripts/build_network.py), [`collect_real_delays.py`](scripts/collect_real_delays.py) |
+| **Backend** | FastAPI server, caching, request budget, health check, API documentation | [`web/`](src/railcopilot/web) |
+| **Frontend and design** | Five pages in plain JavaScript and Canvas, live maps, keyboard use, phone layout | [`static/`](src/railcopilot/web/static) |
+| **Python in the browser** | The same Python code runs on the website through WebAssembly, with no server to pay for | [`web_demo/`](web_demo) |
+| **Explainable and safe AI** | Every advice has a reason and a cost, code checks the words of the language model, a person decides the doubtful cases | [`card.py`](src/railcopilot/net/card.py) |
+| **Software quality** | 138 automated tests, linting, Docker, GitHub Actions, one command that repeats every result | [`tests/`](tests), [`reproduce.py`](scripts/reproduce.py) |
+| **Technical writing** | Report, tested assumptions, plain statement of limits | [`docs/`](docs) |
 
 ## See it
 
@@ -93,7 +89,7 @@ To see **real delays** on the live map, press **Add real delays** and paste your
 
 | Page | Who it is for | What it does |
 |---|---|---|
-| **2-minute demo** `/story` | Everyone | One real decision: the problem, both futures, the reason, and the measured result |
+| **2-minute tour** `/story` | Everyone | One real decision: the problem, both futures, the reason, and the measured result |
 | **Simulator** `/` | The controller | Runs a whole day. The clock stops when a choice in your area matters. You see each option's cost and the reason, then decide. Includes what-if tests, a train search and a control chart |
 | **Monitor** `/monitor` | The supervisor | Ranks what needs attention, compares states and train types, shows trouble spots and whether delays are growing |
 | **Agent team** `/agents` | The supervisor | A master agent and four zone agents plan the next hour on the real clock. They decide the clear cases, hand the doubtful ones to you, and follow your orders |
@@ -109,7 +105,19 @@ To see **real delays** on the live map, press **Add real delays** and paste your
 </tr>
 </table>
 
-Older video, before the new design: [results/control_room_demo.mp4](results/control_room_demo.mp4)
+## How it works
+
+![How it works. The timetable becomes a network and a simulator. The simulator, guarded by safety checks, asks the learning agent, whose proposal is tested in a copy, explained with the matching railway rule, and shown to the controller. The live and monitor pages can also use real delays.](docs/images/how_it_works.png)
+
+1. **Simulate.** Trains leave, stop, wait and cross on single, double and four-track lines, with station lines and two-minute gaps.
+2. **Learn.** At a choice, the simulator tries every option in a copy of the nearby railway and measures the delay. A small neural network learns to
+   prefer the better options, then plays the next round. This is policy iteration with rollouts, a form of reinforcement learning.
+3. **Stay safe.** Plain code checks every move. The track must be free, the next station needs a free line, and the move must not lead to a deadlock.
+   Neither the agent nor the language model can skip this.
+4. **Work as a team.** Each zone has its own network. The master adds its opinion only near a border, and a choice goes to a person when the what-if check
+   rates another option at least 60 weighted late minutes better.
+5. **Explain.** A language model may word the advice. Code adds the railway rule word for word, checks the numbers and trains, and uses its own text if
+   anything is wrong.
 
 ## The agent team
 
@@ -136,6 +144,42 @@ Their areas follow the official divisions, and three short pieces of other zones
 
 **In plain words:** the team is as good as the single agent, not clearly better. What it adds is structure: each zone needs only its own information, as in a real railway. There were no safety violations. A first version, trained on too few examples, was worse, so a retrained agent was kept only if whole validation days improved.
 
+## The points card
+
+We asked what the network had learned. With light delays, three lines keep 85% of its gain, and a person can work them out by hand. The train with the most points goes first:
+
+| Points | For |
+|---|---|
+| **+2** | each minute late, up to 15 (minus 2 for each minute early) |
+| **+1** | each 10 minutes late, up to 3 hours |
+| **120 x importance / minutes** | minutes on the track + 2 x minutes until ready + 4 |
+
+*Example:* an express (importance 3) that is 12 minutes late, ready in 1 minute, and needs the track for 9 minutes gets 24 + 1.2 + 24 = **49 points**.
+
+![Without lateness or track time, most of the gain is lost](docs/images/ablation.png)
+
+**Where the card fails:** with delays like real trains it does 4.6% *worse* than the usual rule. A likely reason, not yet tested: the card favours late trains, and that says little when most trains are late.
+
+## Does it hold if we are wrong?
+
+The assumption that mattered most was delay, shown [above](#results). The tests below all use our first, light delays and change one other thing at a time.
+
+![Our assumptions and nine changes to them](docs/images/assumptions.png)
+
+**Within light delays the order never changes:** agent, then card, then the tuned rule, in all nine changed cases. The agent's gain over the usual rule ranges from 19.5% to 33.5%, the card's from 14.1% to 32.0% (seven clear, normal days each). With longer delays the gains already shrink here, which was the warning sign. **One weak spot:** if importance counts much more steeply, the agent's lead over the tuned rule falls to 2.7% (interval 0 to 5.6), which is not clear.
+
+![A normal day and nine kinds of stress](docs/images/stress.png)
+
+**Safety held in every run:** 0 violations and 0 deadlocks, also with 150 failed tracks. Three days each, so treat small differences with care.
+
+**Where it breaks: wrong delay data.** With reports wrong by about 10 minutes the agent still gains 16.4%. At about 30 minutes it becomes **worse** than the usual rule (+4.2%), and the card much worse (+11.3%). Missing data are safer than wrong data: with no reports at all the agent still gains 9.2%. So a doubtful report should be dropped, not used. The live pages drop a report after 90 minutes.
+
+**Several problems at once** (double heavy freight, 40 failed tracks, long delays, wrong and missing data): nothing beats the usual rule clearly, and the agent did worse on two of three days.
+
+**Too much traffic:** with 800 freight trains 89% of passenger trains are on time under the agent, against 95% normally, and the card's gain is no longer clear. At 1,200 the network jams so badly that the simulation did not finish in 40 minutes, so 800 is the most we could test.
+
+**Is the simulator realistic?** More than before, and still not proven. We set the delays with half of the real trains and checked them on the other half. The averages come from [RailRadar](https://railradar.in), which does not say which period they cover, and north India had dense fog that week, so trains from outside may look too late. With those trains twice as late again, the agent still gains 2.2% (better on 13 of 14 days). Earlier we took comfort from one figure: 91.2% of simulated Mail and Express trains arrive within 15 minutes, and [Southern Railway reported 91.3%](https://www.dtnext.in/news/tamilnadu/southern-railway-adds-28-train-pairs-246-stoppages-punctuality-at-9322-in-2025-26). That match hid delays on the way that were far too small.
+
 ## What is inside
 
 | | Five states | Tamil Nadu only |
@@ -149,20 +193,6 @@ Their areas follow the official divisions, and three short pieces of other zones
 
 Every train found in the two timetable sources is listed in `data/<region>/every_train.csv` with what happened to it. 521 trains are left out of the five states
 because the 2026 data marks them as withdrawn or renumbered.
-
-## How it works
-
-![How it works. The timetable becomes a network and a simulator. The simulator, guarded by safety checks, asks the learning agent, whose proposal is tested in a copy, explained with the matching railway rule, and shown to the controller. The live and monitor pages can also use real delays.](docs/images/how_it_works.png)
-
-1. **Simulate.** Trains leave, stop, wait and cross on single, double and four-track lines, with station lines and two-minute gaps.
-2. **Learn.** At a choice, the simulator tries every option in a copy of the nearby railway and measures the delay. A small neural network learns to
-   prefer the better options, then plays the next round. This is policy iteration with rollouts, a form of reinforcement learning.
-3. **Stay safe.** Plain code checks every move. The track must be free, the next station needs a free line, and the move must not lead to a deadlock.
-   Neither the agent nor the language model can skip this.
-4. **Work as a team.** Each zone has its own network. The master adds its opinion only near a border, and a choice goes to a person when the what-if check
-   rates another option at least 60 weighted late minutes better.
-5. **Explain.** A language model may word the advice. Code adds the railway rule word for word, checks the numbers and trains, and uses its own text if
-   anything is wrong.
 
 ## Technology
 
@@ -199,7 +229,7 @@ py -m venv .venv
 
 | Page | Address | Or double-click, after the steps above |
 |---|---|---|
-| 2-minute demo | http://127.0.0.1:8000/story | `start.bat`, then **2-minute demo** |
+| 2-minute tour | http://127.0.0.1:8000/story | `start.bat`, then **2-minute demo** |
 | Simulator | http://127.0.0.1:8000 | `start.bat` |
 | Monitor | http://127.0.0.1:8000/monitor | `monitor.bat` |
 | Agent team | http://127.0.0.1:8000/agents | `start.bat`, then **Agents** |
@@ -211,7 +241,7 @@ Add `--region tamilnadu` for Tamil Nadu only. On Linux or macOS, use `.venv/bin/
 
 | Setting | What it adds |
 |---|---|
-| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks when you press the button, or when you let the master ask while the agents page is open. It reuses answers for ten minutes and stops before the monthly limit. `check_live.bat` tells you whether the key works. `collect_real_delays.bat` gathers average delays of about 60 real trains, one request each, to compare with our guesses |
+| `RAIL_API_KEY` | Real delays, with a free [RailRadar](https://railradar.in/docs) key. The app asks when you press the button, or when you let the master ask while the agents page is open. It reuses answers for ten minutes and stops before the monthly limit. `check_live.bat` tells you whether the key works. `collect_real_delays.bat` gathers average delays of real trains, one request each |
 | `LLM_BASE_URL`, `LLM_MODEL` | AI-written explanations. [Ollama](https://ollama.com) works without a key |
 
 <details>
@@ -262,19 +292,20 @@ docs/                    technical report, assumptions, research, version 1
 
 ## Limits
 
-- **Badly wrong delay data make it harmful:** with errors of about 30 minutes it does worse than the old rule.
-- Nothing here is validated for real use. One published punctuality figure agrees with the simulator, which is not a full validation.
+- **The gain is small when trains run really late:** 3.5%, over 14 clear, normal days. Rain, cyclones and heavy freight have not been tested again with these delays.
+- **Badly wrong delay data make it harmful:** with errors of about 30 minutes it does worse than the usual rule.
+- Nothing here is validated for real use. Delays are set to averages of 196 real trains from one source, with an unknown averaging period.
 - Favouring late trains is a policy choice. French practice is described as the opposite: protect the train that is on time.
-- Real delays have been checked with one real station answer so far. The free plan covers only a few stations at a time, so most trains are shown on time until a report arrives.
+- The live page shows real delays only where a report exists. The free plan covers only a few stations at a time, so most trains are shown on time until a report arrives.
 - The agents give advice. They control nothing.
-- Freight, delays and weather are simulated. Real delay records could change the ranking.
+- Freight and weather are simulated. Real delay data already changed the ranking once, and more could change it again.
 - Station layouts and most running-time margins are assumed. Conflicts inside large junctions are not modelled.
 - Track counts come from public pages, some out of date. Lines whose doubling we could not confirm are taken as single.
 - A late rake does not delay its next trip here, as it would in real life.
 - The live page does not know about freight, signals or track repairs, and assumes a delay stays the same until the next report.
 - No railway controller has tested it.
 
-More detail: [technical report](docs/REPORT.md), [assumptions](docs/ASSUMPTIONS.md), [research and sources](docs/RESEARCH.md), [version 1](docs/VERSION1.md).
+More detail: [technical report](docs/REPORT.md), [assumptions](docs/ASSUMPTIONS.md), [research and sources](docs/RESEARCH.md), [version 1](docs/VERSION1.md), [what changed in each version](CHANGELOG.md).
 
 ## Data and credits
 

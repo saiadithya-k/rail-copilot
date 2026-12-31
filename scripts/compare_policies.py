@@ -70,7 +70,8 @@ if __name__ == "__main__":
         names = [("FCFS", "First come, first served"), ("Priority", "Most important first"), ("Patient priority", "Importance, may wait a little"), ("Protect on-time trains", "French rule: protect on-time trains"), ("Index rule", "Best tuned simple rule"),
                  ("Points card", "Points card (3 lines)"), ("RL", "Learned agent")]
         change, mean = against(full, "Index rule"), full.groupby("method").weighted_delay.mean()
-        (file.parent / "headline.json").write_text(json.dumps({"days": int(change.days.iloc[0]), "rows": [{"name": n, "delay": round(mean[m]), "change": float(change.change_pct[m]), "us": m == "RL"} for m, n in sorted(names, key=lambda x: -mean[x[0]])]}))
+        old = json.loads((file.parent / "headline.json").read_text()) if (file.parent / "headline.json").exists() else {}
+        (file.parent / "headline.json").write_text(json.dumps({**old, "days": int(change.days.iloc[0]), "rows": [{"name": n, "delay": round(mean[m]), "change": float(change.change_pct[m]), "us": m == "RL"} for m, n in sorted(names, key=lambda x: -mean[x[0]])]}))
         print(full[full.weather == "cyclone"].pipe(against, "Patient priority").to_string(), "\nviolations", full.violations.sum())
         raise SystemExit
     table = compare([(a.first + i, ("clear", "rain")[i % 2], ("normal", "heavy")[(i // 2) % 2], a.methods) for i in range(a.days)])
