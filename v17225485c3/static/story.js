@@ -22,14 +22,14 @@ function decision() {
   $("#scene").innerHTML = `<h1>Send ${esc(S.trains[S.new].name)} first</h1><div class="pair"><div><table class="card"><tr><th>Points card</th>${S.trains.map(t => `<th class="n">${esc(t.id)}</th>`).join("")}</tr>
     ${why.map(([n, f]) => `<tr><td>${n}</td>${S.trains.map(t => `<td class="n">${Math.round(f(t))}</td>`).join("")}</tr>`).join("")}
     <tr class="sum"><td>Total</td>${S.trains.map((t, i) => `<td class="n ${i === S.new ? "w" : ""}">${Math.round(t.points.reduce((a, b) => a + b))}</td>`).join("")}</tr></table></div>
-    <div><p class="say">The learned agent picks this train. The points card has only three lines, so a person can check it by hand. In our tests it keeps most of the agent's gain, and here both agree.</p>
+    <div><p class="say">The learned agent picks this train. The points card has only three lines, so a person can check it by hand. With light delays it keeps most of the agent's gain. With heavy delays it does worse than the usual rule. Here both agree.</p>
     <p class="say" style="margin-top:14px">Plain code then checks the move: the track is free, the next station has room, and no trains can block each other for good. A person has the last word.</p></div></div>`;
 }
 function result() {
-  const top = Math.max(...R.rows.map(r => r.delay)), gain = R.rows.find(r => r.us);
-  $("#scene").innerHTML = `<h1>${Math.abs(gain.change)}% less delay than the best tuned rule</h1>
-    <div class="bars" role="img" aria-label="${esc(R.rows.map(r => `${r.name} ${r.change}%`).join(", "))}">${R.rows.map(r => `<div class="${r.us ? "us" : r.name.includes("card") ? "card3" : ""}"><b>${esc(r.name)}</b><span><i style="width:${72 * r.delay / top}%"></i>${r.change ? (r.change > 0 ? "+" : "−") + Math.abs(r.change) + "%" : "compared with this"}</span></div>`).join("")}</div>
-    <p class="say">${R.days} simulated days the agent never saw. Bars show minutes late, multiplied by importance, so shorter is better. It is not always right: on the day of this example, when it strongly disagreed with the old rule, the forecast took its side in ${S.agent_right} of ${S.disagreements} cases.</p>
+  const { rows, days } = R.real, top = Math.max(...rows.map(r => r.delay)), gain = rows.find(r => r.us), light = R.rows.find(r => r.us);
+  $("#scene").innerHTML = `<h1>${Math.abs(gain.change)}% less delay than the usual rule</h1>
+    <div class="bars" role="img" aria-label="${esc(rows.map(r => `${r.name} ${r.change}%`).join(", "))}">${rows.map(r => `<div class="${r.us ? "us" : r.name.includes("card") ? "card3" : ""}"><b>${esc(r.name)}</b><span><i style="width:${72 * r.delay / top}%"></i>${r.change ? (r.change > 0 ? "+" : "−") + Math.abs(r.change) + "%" : "compared with this"}</span></div>`).join("")}</div>
+    <p class="say">${days} simulated days the agent never saw, with delays set to match 196 real trains. Bars show minutes late, multiplied by importance, so shorter is better. The gain depends on how late trains are: with the lighter delays we first guessed, the agent beat the tuned rule by ${Math.abs(light.change)}%. The agent is not always right: on the day of this example, when it strongly disagreed with the usual rule, the forecast took its side in ${S.agent_right} of ${S.disagreements} cases.</p>
     <p class="say"><a href="/">Try it yourself in the simulator</a></p>`;
 }
 
