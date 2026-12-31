@@ -80,3 +80,11 @@ def test_model_files_match_the_register():
     assert "south_agent.npz" in listed
     for name, about in listed.items():
         assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == about["sha256"], name
+
+
+@pytest.mark.parametrize("path, name", [("/", "Simulator"), ("/live", "Live map"), ("/monitor", "Monitor"), ("/agents", "Agents"), ("/story", "Demo")])
+def test_every_page_has_the_same_bar_and_says_what_is_real(path, name):
+    page = TestClient(app).get(path).text
+    assert page.count('id="topbar"') == 1 and page.count("aria-current=page") == 1
+    assert f'aria-current=page>{name}</a>' in page
+    assert "Study tool" in page or "invented trains" in page

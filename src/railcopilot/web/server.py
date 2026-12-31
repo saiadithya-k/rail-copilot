@@ -30,6 +30,7 @@ from ..net.region import REGION
 from ..net.sim import AWAY, DONE, RUN, WAIT, NetSim, play
 from ..net.world import DATA, Storm, make_day, world
 from .. import __version__ as VERSION
+from .bar import with_bar
 from .names import BOARD, CITIES, SOUTH_CITIES, place, title
 
 HERE = Path(__file__).parent
@@ -234,12 +235,8 @@ if REGION.sample:
 
 
 def html(name: str) -> HTMLResponse:
-    """A page. The public demo says clearly that its trains are invented."""
-    text = (HERE / "static" / f"{name}.html").read_text(encoding="utf-8")
-    if REGION.sample:
-        text = re.sub(r"<body(?: class=\"([\w ]+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample on-web">\n<p id="sample">Demo with invented trains. '
-                      '<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>', text, count=1)
-    return HTMLResponse(text)
+    """A page with the shared bar on top. The bar says what is real and what is simulated."""
+    return HTMLResponse(with_bar((HERE / "static" / f"{name}.html").read_text(encoding="utf-8"), name, REGION.sample))
 
 
 @app.get("/story")

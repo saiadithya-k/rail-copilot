@@ -7,15 +7,14 @@ using the same simulator, agent and pages as the normal program.
 """
 import argparse
 import hashlib
-import re
 import shutil
 import zipfile
 from pathlib import Path
 
+from railcopilot.web.bar import with_bar
+
 ROOT = Path(__file__).resolve().parents[1]
 PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
-NOTE = {"sample": "Demo with invented trains.", "south": "Study tool. Real timetable, simulated delays."}
-LINK = ' <a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">Code and results</a></p>'
 
 
 def build(site: Path, pyodide: str = PYODIDE, region: str = "sample"):
@@ -28,7 +27,7 @@ def build(site: Path, pyodide: str = PYODIDE, region: str = "sample"):
     shutil.copytree(static, out / "static", ignore=shutil.ignore_patterns("*.html"))
     for page, name in (("index", "simulator"), ("monitor", "monitor"), ("live", "live"), ("agents", "agents"), ("story", "story")):
         text = (static / f"{page}.html").read_text(encoding="utf-8").replace('"/static/', '"static/')
-        text = re.sub(r'<body(?: class="([\w ]+)")?>', lambda m: f'<body class="{m[1] or ""}{" is-sample" if sample else ""} on-web">\n<p id="sample">{NOTE[region] if sample or name != "live" else "Study tool. Real 2026 timetable."}{LINK}\n<script src="page.js"></script>', text, count=1)
+        text = with_bar(text, page, sample, '\n<script src="page.js"></script>')
         (out / f"{name}.html").write_text(text, encoding="utf-8")
     shutil.copy(demo / "page.js", out / "page.js")
     worker = (demo / "worker.js").read_text(encoding="utf-8").replace("./PYODIDE/", pyodide).replace("PYODIDE_INDEX", pyodide).replace('"REGION"', f'"{region}"')

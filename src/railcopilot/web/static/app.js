@@ -24,8 +24,9 @@ const map = $("#map"), ctx = map.getContext("2d");
 let dpr = 1, vw = 0, vh = 0, anim = null;
 const sx = x => (x - view.x) * view.k + vw / 2, sy = y => (y - view.y) * view.k + vh / 2;
 
-function room() {                                       // the part of the window not covered by panels
-  return innerWidth > 820 ? { l: 20, r: 440, t: 20, b: 92 } : { l: 0, r: 0, t: 40, b: innerHeight * .46 + 66 };
+function room() {                                       // the part of the window not covered by the bar and the panels
+  const top = $("#topbar").offsetHeight, side = $("#panel");
+  return innerWidth > 820 ? { l: 20, r: side.offsetWidth + 34, t: top + 16, b: 96 } : { l: 0, r: 0, t: top + 12, b: innerHeight - side.offsetTop + 8 };
 }
 function look(x0, y0, x1, y1, quick) {
   const p = room(), w = vw - p.l - p.r, h = vh - p.t - p.b, k = Math.min(w / (x1 - x0), h / (y1 - y0)) * .96;
@@ -135,7 +136,7 @@ function draw() {
   const name = i => W.stations[i][1];
   for (const i of W.cities) put(sx(S[i][0]), sy(S[i][1]), name(i), `600 ${k > 2.6 ? 16 : 15}px Anek`);
   if (k > 4.2) for (let i = 0; i < S.length; i++) if (!W.cityset.has(i)) put(sx(S[i][0]), sy(S[i][1]), name(i), `450 14px Anek`);
-  if (k < 2.6) { ctx.font = "500 15px Anek"; ctx.fillStyle = rgb(c.text, .5); ctx.textAlign = "center"; for (const [n, lo, la] of W.region.labels) { const [x, y] = P(lo, la); ctx.fillText(n, sx(x), sy(y)); } ctx.textAlign = "left"; }
+  if (k < 2.6 && vw > 820) { ctx.font = "500 15px Anek"; ctx.fillStyle = rgb(c.text, .5); ctx.textAlign = "center"; for (const [n, lo, la] of W.region.labels) { const [x, y] = P(lo, la); ctx.fillText(n, sx(x), sy(y)); } ctx.textAlign = "left"; }
 }
 
 /* ---------- keeping time ---------- */
@@ -160,6 +161,7 @@ function take(f, jump) {
   trains = keep; f.late.forEach((n, i) => $("#n" + i).textContent = n);
   $("#count").innerHTML = `<b>${f.trains.length}</b> running<br><b>${f.done.toLocaleString("en-IN")}</b> of ${day.total.toLocaleString("en-IN")} finished`;
   $("[data-tab=control]").classList.toggle("alert", !!f.decision && tab !== "control");
+  $("#play").classList.toggle("waiting", !!f.decision); $("#play").setAttribute("aria-label", f.decision ? "The clock waits for your decision" : playing ? "Pause" : "Play"); $("#play").title = f.decision ? "The clock waits for your decision" : "";
   if (f.over && playing) { setPlaying(false); toast("The day is finished"); }
   if (tab === "control" && (f.decision !== null || old || jump)) panel();
   if (f.decision && !old && innerWidth > 820) { const [a, b] = f.decision.link.map(i => S[i]), x = sx((a[0] + b[0]) / 2), y = sy((a[1] + b[1]) / 2), p = room(); if (x < p.l || y < p.t || x > vw - p.r || y > vh - p.b) lookArea(); }
@@ -183,37 +185,46 @@ async function jump(to) {
   try { while (f.t < to && !f.over && !f.decision) f = await api("advance", { to }); take(f, true); } catch (e) { toast(e.message); }
 }
 
+const sheet = after => { $("#grab").onclick = e => { const small = document.body.classList.toggle("bigmap"); e.currentTarget.setAttribute("aria-expanded", !small); $("#grab span").textContent = small ? "More details" : "More map"; after(); }; };
+const seen = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+
 /* ---------- the side panel ---------- */
 const body = $("#body");
 function open(name) { tab = name; $$("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name)); if (name === "control") $("[data-tab=control]").classList.remove("alert"); panel(); body.scrollTop = 0; }
 function panel() { ({ control, find, chart, whatif, results })[tab](); }
 const boardHTML = (i, small = true) => { const s = W.stations[i]; return `<span class="nameboard ${small ? "small" : ""}">${s[2] ? `<span class="ta">${s[2]}</span>` : ""}<span class="en">${esc(s[1])}</span></span>`; };
 
+const WELCOME = `<section id="welcome"><h2>You are the controller</h2><ol><li>Trains run through one simulated day. Colour shows how late they are.</li><li>When two trains want the same track in your yellow circle, the clock stops.</li><li>Accept the advice, or choose another train and see what happens.</li></ol><div class="row"><button class="primary" id="gotit">Got it</button><a href="/story">Watch the 2-minute demo</a></div></section>`;
 function control() {
   if (selected !== null) return trainCard();
   const d = frame?.decision, t = frame?.tally || {};
   if (!d) {
     const near = [...trains.values()].filter(q => day.areaset.has(q.a)).sort((a, b) => b.late - a.late);
-    body.innerHTML = `<h1>${frame?.over ? "The day is finished" : "All clear in your area"}</h1>
+    body.innerHTML = `${seen("welcome") ? "" : WELCOME}<h1>${frame?.over ? "The day is finished" : "All clear in your area"}</h1>
       <p class="lead">${playing ? "The clock stops when a choice needs you." : "Press play to run the day."}</p>
       <label for="ask">Ask me about</label><select id="ask"><option value="important">Choices that matter</option><option value="every">Every choice in my area</option><option value="never">Nothing, let the agent decide</option></select>
       <h2>${near.length} trains in your area</h2><div class="list">${near.slice(0, 40).map(row).join("")}</div>
       <p class="soft sm" style="margin-top:14px">You accepted ${t.accepted || 0} and changed ${t.changed || 0} recommendations. The agent made ${(t.agent || 0).toLocaleString("en-IN")} routine choices across ${W.region.place}.</p>`;
+    if ($("#gotit")) $("#gotit").onclick = () => { seen("welcome", "1"); $("#welcome").remove(); setPlaying(true); panel(); };
     $("#ask").value = day.ask; $("#ask").onchange = async e => { try { const r = await api("settings", { ask: e.target.value }); day.ask = r.ask; take(r); } catch (x) { toast(x.message); } };
     return;
   }
-  const best = d.options[d.choice], f = d.facts;
-  body.innerHTML = `<h1>${best.goes_now ? `Send ${esc(best.train)} first` : `Wait for ${esc(best.train)}`}</h1>
-    <p class="lead">${esc(best.name)}</p><p class="soft">Track from ${esc(f.track.replace(/ Jn/g, ""))}, ${f.single_line ? "single line" : "double line"}</p>
-    <div class="row"><button class="primary" id="accept">Accept</button>${W.region.web ? "" : `<button class="plain" id="why">Ask the LLM to explain</button>`}</div>
-    <div class="advice"><p id="reason">${esc(d.text)}</p></div>
-    <h2>Your options</h2>${d.options.map((o, i) => `<button class="option ${i === d.choice ? "best" : ""}" data-i="${i}">
-      <b>${o.goes_now ? "Send" : "Wait for"} ${esc(o.train)}</b><span class="cost">${o.extra ? "+" + o.extra : "Best"}</span>
-      <small>${esc(o.kind)}, ${lateText(o.late_now)}</small><small>${o.extra ? "weighted late minutes" : "least delay nearby"}</small></button>`).join("")}
-    <p class="soft sm" style="margin-top:12px">${d.override ? `The agent disagrees with the normal priority rule. Expected gain: ${d.gain} weighted late minutes.` : d.agrees ? "The agent and the normal priority rule agree." : `The agent suggested ${esc(d.proposal)}, but the gain in simulation was too small, so the normal rule stands.`}</p>
-    <details><summary>Rules that apply</summary>${d.rules.map(r => `<div class="rule"><b>${esc(r.id)}: ${esc(r.title)}.</b> ${esc(r.text)} ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Source</a>` : ""}</div>`).join("")}</details>`;
+  const best = d.options[d.choice], f = d.facts, others = d.options.map((o, i) => [o, i]).filter(([, i]) => i !== d.choice), most = Math.max(...d.options.map(o => o.extra), 1);
+  const [reason, rule] = d.text.split(" Rule to remember: "), LATE = `<abbr title="Minutes late, multiplied by the importance of the train: 5 for premium trains, 1 for freight">weighted late minutes</abbr>`;
+  const cost = o => `<span class="cost">${o.extra ? "+" + o.extra : "Least delay"}</span><i class="meter"><i style="width:${Math.max(2, 100 * o.extra / most)}%"></i></i>`;
+  const facts = o => `<small>${esc(o.name)}</small><small>${esc(o.kind)}, <span class="lateness ${["", "mid", "bad"][band(o.late_now)]}">${lateText(o.late_now)}</span></small>`;
+  body.innerHTML = `<p class="ask">Your decision at ${clock(server)}</p><h1>${best.goes_now ? `Send ${esc(best.train)} first` : `Wait for ${esc(best.train)}`}</h1>
+    <p class="where">${esc(f.track.replace(/ Jn/g, ""))}, ${f.single_line ? "single line" : "double line"}</p>
+    <button class="option best" id="accept"><b>${best.goes_now ? "Send" : "Wait for"} ${esc(best.train)}</b>${cost(best)}${facts(best)}<em>Accept the advice</em></button>
+    <h2>Or choose yourself</h2>${others.map(([o, i]) => `<button class="option" data-i="${i}"><b>${o.goes_now ? "Send" : "Wait for"} ${esc(o.train)}</b>${cost(o)}${facts(o)}</button>`).join("")}
+    <p class="soft sm unit">Numbers are extra ${LATE} nearby, in simulation.</p>
+    <details class="whybox"><summary>Why this advice?</summary><p id="reason">${esc(reason)}</p>
+      <p class="soft sm">${d.override ? `The agent disagrees with the normal priority rule. Expected gain: ${d.gain}.` : d.agrees ? "The agent and the normal priority rule agree." : `The agent suggested ${esc(d.proposal)}, but the gain in simulation was too small, so the normal rule stands.`}</p>
+      ${W.region.web ? "" : `<button class="plain sm" id="why">Ask the LLM to explain</button>`}</details>
+    <details><summary>Railway rules that apply</summary>${rule && !d.rules.length ? `<p>${esc(rule)}</p>` : ""}${d.rules.map(r => `<div class="rule"><b>${esc(r.id)}: ${esc(r.title)}.</b> ${esc(r.text)} ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Source</a>` : ""}</div>`).join("")}</details>`;
+  if (seen("why-open")) $(".whybox").open = true; $(".whybox").ontoggle = e => seen("why-open", e.target.open ? "1" : "");
   const go = async i => { $$("button", body).forEach(b => b.disabled = true); try { epoch++; const r = await api("decide", { choice: i }); now = server; take(r); setPlaying(true); panel(); } catch (e) { toast(e.message); panel(); } };
-  $("#accept").onclick = () => go(d.choice); $$(".option").forEach(b => b.onclick = () => go(+b.dataset.i));
+  $("#accept").onclick = () => go(d.choice); $$(".option[data-i]").forEach(b => b.onclick = () => go(+b.dataset.i));
   if (!W.region.web) $("#why").onclick = async e => { e.target.disabled = true; e.target.textContent = "Writing"; try { const r = await api("explain", {}); $("#reason").textContent = r.text; toast(r.text_source === "template" ? (r.problems.length ? "LLM text not used: " + r.problems[0] : "No LLM is set up. See the README.") : "Written by the LLM and fact-checked"); } catch (x) { toast(x.message); } if (e.target.isConnected) { e.target.textContent = "Ask the LLM to explain"; e.target.disabled = false; } };
 }
 const row = t => `<button data-k="${t.k}"><b>${esc(t.id)}</b><span>${esc(t.name)}</span>${lateTag(t.late)}<small>${esc(t.kind)}, near ${esc(W.stations[t.a][1])}, to ${esc(day.roster[t.k][6])}</small></button>`;
@@ -381,8 +392,8 @@ setInterval(() => { if (day && tab === "control" && !frame?.decision && !body.co
 (async () => {
   try {
     resize(); [W] = await Promise.all([api("world"), document.fonts.load("600 15px Anek").catch(() => 0), document.fonts.load("600 15px Anek", "ம").catch(() => 0)]);
-    W.index = new Map(W.stations.map((s, i) => [s[0], i])); W.cityset = new Set(W.cities); S = W.stations.map(s => P(s[3], s[4])); shapes(); document.title = `${W.region.title} control room`; $("#z-state").textContent = W.region.key !== "tamilnadu" ? "All states" : "Whole state";
-    const d = await api("day"); lookState.ready = true; day = d; begin(d, true); lookState(true); setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches && !d.decision && !d.over); requestAnimationFrame(loop);
+    W.index = new Map(W.stations.map((s, i) => [s[0], i])); W.cityset = new Set(W.cities); S = W.stations.map(s => P(s[3], s[4])); shapes(); document.title = `${W.region.title} control room`; sheet(() => lookState()); $("#z-state").textContent = W.region.key !== "tamilnadu" ? "All states" : "Whole state";
+    const d = await api("day"); lookState.ready = true; day = d; begin(d, true); lookState(true); setPlaying(seen("welcome") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !d.decision && !d.over); requestAnimationFrame(loop);
     const want = new URLSearchParams(location.search).get("train"), found = want ? day.roster.findIndex((r, k) => r[0] === want && trains.has(k)) : -1; if (found >= 0) pickTrain(found);
   } catch (e) { body.innerHTML = `<h1>The control room did not open</h1><p class="lead">${esc(e.message)}. Check the terminal window, then reload this page.</p>`; }
 })();

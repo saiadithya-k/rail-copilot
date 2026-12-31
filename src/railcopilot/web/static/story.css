@@ -1,14 +1,14 @@
 /* The guided demo: a dark signal box, one question at a time */
-body.story { --ink: #f3ead6; --soft: #b3a88d; --line: #333c42; --lamp: #ffb52e; --good: #7fd08a; --late: #ff8278; background: #121619; color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+body.story { padding-top: var(--bar); --ink: #f3ead6; --soft: #b3a88d; --line: #333c42; --lamp: #ffb52e; --good: #7fd08a; --late: #ff8278; background: #121619; color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
 .story header { display: flex; align-items: center; gap: 12px 30px; padding: 16px 32px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-#clock { font-size: 42px; line-height: 1; font-weight: 600; font-stretch: 80%; color: var(--lamp); }
+body.story #clock { display: block; min-width: 0; font-size: 34px; line-height: 1; font-weight: 600; font-stretch: 80%; color: var(--lamp); }
 #steps { display: flex; gap: 6px; list-style: none; padding: 0; margin-right: auto; }
 #steps button { padding: 6px 14px 5px; color: var(--soft); border-bottom: 3px solid var(--line); position: relative; } #steps button[aria-current] { color: var(--ink); font-weight: 650; }
 #steps button i { position: absolute; left: 0; bottom: -3px; height: 3px; width: 0; background: var(--lamp); } #steps .done i { width: 100%; }
-.story header nav { border: 0; padding: 0; display: flex; gap: 18px; } .story a { color: var(--ink); }
+.story a { color: var(--ink); }
 .story :focus-visible { outline-color: var(--lamp); }
 #scene { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 30px 32px 20px; display: grid; align-content: center; gap: clamp(14px, 2.6vh, 26px); }
-#scene h1 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; max-width: 22ch; } #scene .say { font-size: 20px; max-width: 62ch; color: #ddd2b9; margin: 0; }
+#scene h1 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; max-width: 28ch; } #scene .say { font-size: 20px; max-width: 62ch; color: #ddd2b9; margin: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .train { border-top: 4px solid var(--line); padding: 14px 0 0; } .train.win { border-color: var(--lamp); } .train h2 { margin: 0; font-size: 26px; font-stretch: 88%; } .train .no { color: var(--soft); font-size: 17px; }
 .train .big { font-size: 58px; line-height: 1; font-weight: 700; font-stretch: 80%; margin-top: 14px; } .train .big small { font-size: 20px; font-weight: 500; font-stretch: 100%; margin-left: 8px; } .bad { color: var(--late); } .good { color: var(--good); }

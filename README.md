@@ -6,7 +6,7 @@
 ![trains: 4,337 a week](https://img.shields.io/badge/trains-4%2C337_a_week-4fb0f5?style=for-the-badge&labelColor=0d1216)
 ![agents: 1 master, 4 zones](https://img.shields.io/badge/agents-1_master_%2B_4_zones-b9a5f0?style=for-the-badge&labelColor=0d1216)
 ![safety violations: 0](https://img.shields.io/badge/safety_violations-0-2e9e5b?style=for-the-badge&labelColor=0d1216)
-![tests: 133 passing](https://img.shields.io/badge/tests-133_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
+![tests: 138 passing](https://img.shields.io/badge/tests-138_passing-2e9e5b?style=for-the-badge&labelColor=0d1216)
 
 ### [Watch the 2-minute demo](https://saiadithya-k.github.io/rail-copilot/#/story) &nbsp;|&nbsp; [Open the simulator](https://saiadithya-k.github.io/rail-copilot/) &nbsp;|&nbsp; [Read the report](docs/REPORT.md)
 
@@ -89,9 +89,7 @@ for 2025-26. We did not tune to it. Long delays may still be too rare, which is 
 ## See it
 
 The [live demo](https://saiadithya-k.github.io/rail-copilot/) has all five pages and all 4,337 trains, and runs entirely in your browser. The first visit downloads about 12 MB.
-To see **real delays** on the live map, paste your own free [RailRadar](https://railradar.in/docs) key. It stays in your browser. Explanations written by a language model need the version on your own computer.
-
-![A tour of the simulator, the monitor and the live page, recorded before version 4](docs/images/tour.gif)
+To see **real delays** on the live map, press **Add real delays** and paste your own free [RailRadar](https://railradar.in/docs) key. It stays in your browser. Explanations written by a language model need the version on your own computer.
 
 | Page | Who it is for | What it does |
 |---|---|---|
@@ -106,9 +104,12 @@ To see **real delays** on the live map, paste your own free [RailRadar](https://
 <td width="50%"><img src="results/control_room.png" alt="Simulator with a recommendation"></td>
 <td width="50%"><img src="results/monitor.png" alt="Monitor dashboard"></td>
 </tr>
+<tr>
+<td colspan="2"><img src="results/live_map.png" alt="Live map with the trains that should be running now"></td>
+</tr>
 </table>
 
-Longer video: [results/control_room_demo.mp4](results/control_room_demo.mp4)
+Older video, before the new design: [results/control_room_demo.mp4](results/control_room_demo.mp4)
 
 ## The agent team
 
@@ -253,7 +254,7 @@ web_demo/                runs the same Python inside the browser
 scripts/                 build the data, train, test and draw
 models/                  trained agents
 results/                 every table and chart in this README
-tests/                   133 automated tests
+tests/                   138 automated tests
 docs/                    technical report, assumptions, research, version 1
 ```
 
