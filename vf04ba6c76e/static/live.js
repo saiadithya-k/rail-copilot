@@ -97,10 +97,15 @@ const areaName = () => W.stations[W.index.get(area)][1];
 function source() {
   const n = N.trains.length, ago = N.updated === null ? "" : N.updated < 60 ? "just now" : `${Math.round(N.updated / 60)} min ago`;
   const head = `<p><b>${n}</b> trains should be on the line now. ${N.real ? `<b>${N.real}</b> show their real delay, updated ${ago}.` : "All are shown where the timetable puts them."}</p>`;
-  if (W.region.web) $("#source").innerHTML = head + `<p class="soft sm">${W.region.sample ? "This page follows the real clock, but the trains are invented." : "This page follows the real clock. Real delays need a private key, so they show only when you run the project on your own computer."}</p>`;
+  if (W.region.sample) $("#source").innerHTML = head + `<p class="soft sm">This page follows the real clock, but the trains are invented.</p>`;
+  else if (W.region.web && !N.has_key) {
+    if ($("#keybox")) return;                                        // do not disturb someone who is typing
+    $("#source").innerHTML = head + `<div id="keybox"></div>`; window.keyForm?.($("#keybox"), async () => { $("#keybox").remove(); await pull(); refresh(); });
+  }
   else if (!N.has_key) $("#source").innerHTML = head + `<p class="soft sm">To see real delays, add your RailRadar key to the <code>RAIL_API_KEY</code> line of the <code>.env</code> file, then reload this page.</p>`;
   else {
-    $("#source").innerHTML = head + `<div class="row"><button class="primary" id="ask"></button><span class="soft sm">Uses up to 3 of your ${N.left} requests</span></div>${trouble ? `<p class="trouble" role="alert"><b>No real delays.</b> ${esc(trouble)} To find the cause, close this program and double-click <code>check_live.bat</code>.</p>` : ""}`;
+    $("#source").innerHTML = head + `<div class="row"><button class="primary" id="ask"></button><span class="soft sm">Uses up to 3 of your ${N.left} requests</span></div>${trouble ? `<p class="trouble" role="alert"><b>No real delays.</b> ${esc(trouble)} ${W.region.web ? "" : "To find the cause, close this program and double-click <code>check_live.bat</code>."}</p>` : ""}`;
+    if (W.region.web) { $("#source").insertAdjacentHTML("beforeend", `<button class="link sm" id="forget">Remove my key from this browser</button>`); $("#forget").onclick = async () => { await window.forgetKey(); trouble = ""; pull(); }; }
     $("#ask").textContent = asking ? "Asking" : `Get real delays near ${areaName()}`; $("#ask").disabled = asking || N.left < 1; $("#ask").onclick = refresh;
   }
 }

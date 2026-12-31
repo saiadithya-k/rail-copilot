@@ -24,11 +24,12 @@ function draw() {
   const n = D.zones.reduce((s, z) => s + z.trains, 0), known = D.zones.reduce((s, z) => s + z.known, 0), c = D.count;
   $("#head").textContent = D.patrol < 100 && !D.plan.length ? "The agents are looking at the next hour" : `The master is watching ${num(n)} trains in four zones`;
   $("#sub").textContent = D.practice ? "Practice: the clock and the timetable are real, the delays are invented, so the agents always have work." :
-    known ? `Real delays are known for ${many(known, "train", "trains")}. All others are shown on time. ${D.note}` : D.note || (D.has_key ? "No real delays are known yet. Let the master ask for some." : "No RailRadar key is set, so every train is shown on time.");
+    known ? `Real delays are known for ${many(known, "train", "trains")}. All others are shown on time. ${D.note}` : D.note || (D.has_key ? "No real delays are known yet. Let the master ask for some." : window.keyForm ? "Every train is shown on time until you add a key." : "No RailRadar key is set, so every train is shown on time.");
   const steps = (c.SR || 0) + (c.SWR || 0) + (c.SCR || 0) + (c.SCOR || 0);
   $("#facts").innerHTML = [[num(steps), "choices made for this hour"], [num(c.master || 0), "looked at by the master"], [num(c.changed || 0), "changed by the master"]].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join("");
   $("#bar i").style.width = D.patrol + "%"; $("#bar").setAttribute("aria-valuenow", D.patrol);
-  if (D.practice || !D.has_key) $("#ask").innerHTML = "";
+  if (!D.practice && !D.has_key && window.keyForm) { if (!$("#keybox")) { $("#ask").innerHTML = `<div id="keybox"></div>`; window.keyForm($("#keybox"), () => { $("#keybox").remove(); pull("team/mode", { ask: true }); }); } }
+  else if (D.practice || !D.has_key) $("#ask").innerHTML = "";
   else {
     $("#ask").innerHTML = `<button id="watch" class="${D.watch ? "off" : ""}">${D.watch ? "Stop asking" : "Let the master ask"}</button><button id="once" class="off">Ask now${D.next ? ": " + esc(D.next) : ""}</button><small>${D.today} asked today, ${Math.max(0, D.allowance)} left for today, ${num(D.left)} this month</small>`;
     $("#watch").onclick = () => pull("team/mode", { watch: !D.watch }); $("#once").onclick = e => { e.target.disabled = true; e.target.textContent = "Asking"; pull("team/mode", { ask: true }); };
