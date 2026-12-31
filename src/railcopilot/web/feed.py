@@ -3,27 +3,33 @@
 One question about a big station returns every train due there in the next hours, so a few
 questions cover hundreds of trains. The free plan allows 500 a month, so this file counts
 them, remembers answers for ten minutes, and only asks when someone presses the button.
-The key is read from the .env file and is never sent to the browser or written to a log.
+On your computer the key is read from the .env file and is never sent to the browser or written to a log.
+On the website there is no server: a visitor may type their own key, and it goes from their browser straight to RailRadar.
 """
 from __future__ import annotations
 
+import io
 import json
+import logging
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from email.message import Message
 from pathlib import Path
 
 from ..explain import load_env
 from ..net.region import REGION
 
+log = logging.getLogger("railcopilot.feed")
 IST = timezone(timedelta(hours=5, minutes=30))
 USAGE = Path(__file__).resolve().parents[3] / "data" / "live_usage.json"
 KEEP = 600            # seconds an answer stays good
 RESERVE = 5           # requests never spent
-PROBLEM = {401: "RailRadar did not accept the key. Check RAIL_API_KEY in the .env file.",
+PROBLEM = {401: "RailRadar did not accept the key. Check it, or make a new one on railradar.in.",
            403: "RailRadar refused this key. Check it on their website.",
            404: "RailRadar does not know this station.",
            429: "The RailRadar limit is reached. Wait a minute, or until next month if the monthly limit is used up."}
@@ -38,10 +44,34 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class _Reply(io.BytesIO):
+    headers: Message
+
+
+def browser_open(request, timeout=20):
+    """The same request as urllib makes, sent by the browser. Runs in a web worker, so the page never freezes."""
+    from js import XMLHttpRequest                # exists only inside a browser
+    x = XMLHttpRequest.new()
+    try:
+        x.open("GET", request.full_url, False)
+        x.setRequestHeader("Authorization", request.get_header("Authorization"))
+        x.send()
+    except Exception:
+        raise OSError("blocked by the browser or offline") from None
+    headers = Message()
+    if left := x.getResponseHeader("X-RateLimit-Remaining-Month"):
+        headers["X-RateLimit-Remaining-Month"] = str(left)
+    if x.status != 200:
+        raise urllib.error.HTTPError(request.full_url, x.status, "", headers, None)
+    reply = _Reply(str(x.responseText).encode())
+    reply.headers = headers
+    return reply
+
+
 class Feed:
     def __init__(self):
         self.answers: dict[str, tuple[float, list]] = {}
-        self.open = urllib.request.build_opener(_NoRedirect).open
+        self.open = browser_open if sys.platform == "emscripten" else urllib.request.build_opener(_NoRedirect).open
 
     @property
     def key(self) -> str:
@@ -63,6 +93,13 @@ class Feed:
             saved = {}
         return saved if saved.get("month") == month else {"month": month, "used": 0}
 
+    def use(self, key: str, left: int | None = None) -> None:
+        """The website only: take the visitor's own key for this visit. An empty text forgets it."""
+        os.environ["RAIL_API_KEY"] = key.strip()
+        self.answers.clear()
+        if left is not None:
+            USAGE.write_text(json.dumps({**self.usage(), "left": max(0, min(left, self.limit))}))
+
     def left(self) -> int:
         u = self.usage()
         return max(0, min(self.limit - u["used"], u.get("left", self.limit)) - RESERVE)
@@ -79,6 +116,12 @@ class Feed:
         u["left"] = int(told) if told and told.isdigit() else max(0, u.get("left", self.limit) - 1)
         USAGE.write_text(json.dumps(u))
 
+    def train_history(self, number: str) -> dict | None:
+        """One train's average delay at each stop, from past runs. One request. None when the service has no history."""
+        body = self.ask(f"trains/{number}/delay")
+        data = (body or {}).get("data") or {}
+        return data if data.get("route") else None
+
     def fresh(self, code: str) -> bool:
         return code in self.answers and time.time() - self.answers[code][0] < KEEP
 
@@ -86,32 +129,37 @@ class Feed:
         """Trains at one station with their real delay. Uses one request unless the answer is still fresh."""
         if self.fresh(code):
             return self.answers[code][1]
+        if not re.fullmatch(r"[A-Z0-9]{1,10}", code):
+            raise FeedError("Unknown station code.")
+        rows = read_board(self.ask(f"stations/{code}/live?hours=4&includeIntermediate=true"))
+        self.answers[code] = (time.time(), rows)
+        log.info("%s: %d trains with a live report, %d requests left", code, len(rows), self.left())
+        return rows
+
+    def ask(self, path: str) -> dict:
+        """One request to RailRadar, counted, with a clear message when it fails. The key never appears in a message or a log."""
         if not self.key:
             raise FeedError("No RailRadar key is set.")
         if self.left() <= 0:
             raise FeedError("This month's RailRadar requests are used up.")
-        if not re.fullmatch(r"[A-Z0-9]{1,10}", code):
-            raise FeedError("Unknown station code.")
         base = os.environ.get("RAIL_API_URL") or "https://api.railradar.in/v1"
-        request = urllib.request.Request(f"{base.rstrip('/')}/stations/{code}/live?hours=4&includeIntermediate=true",
+        request = urllib.request.Request(f"{base.rstrip('/')}/{path}",
                                          headers={"Authorization": f"Bearer {self.key}", "Accept": "application/json",
                                                   "User-Agent": "rail-copilot student project"})
         try:
             with self.open(request, timeout=20) as reply:
                 self._count(reply.headers)
-                body = json.load(reply)
+                return json.load(reply)
         except urllib.error.HTTPError as error:
             if error.code not in (401, 403):
                 self._count(error.headers)
+            log.warning("RailRadar answered %s", error.code)
             raise FeedError(PROBLEM.get(error.code, f"RailRadar answered with error {error.code}.")) from None
         except ValueError:
             raise FeedError("RailRadar sent an answer this program cannot read.") from None
         except OSError as error:
             reason = getattr(error, "reason", error)
             raise FeedError(f"RailRadar could not be reached ({type(reason).__name__}). Check the internet connection, a VPN or an antivirus filter.") from None
-        rows = read_board(body)
-        self.answers[code] = (time.time(), rows)
-        return rows
 
 
 def minute(text) -> int | None:

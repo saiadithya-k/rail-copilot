@@ -11,8 +11,7 @@ from collections import defaultdict
 from heapq import heapify
 
 from ..sim import LOOKAHEAD
-from .policies import RULE
-from .sim import _ARRIVE, _ENTER_SOON, _READY, AWAY, DONE, RUN, WAIT, NetSim
+from .sim import _ARRIVE, _ENTER_SOON, _READY, DONE, RUN, WAIT, NetSim
 from .world import NetDay, Storm, build, world
 
 

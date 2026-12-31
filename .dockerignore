@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+**/__pycache__
+site
+data/raw
+data/lessons
+data/south
+data/tamilnadu

@@ -82,7 +82,7 @@ def make_train(section: Section, id: str, name: str, cls: int, dn: bool, planned
                  tuple(not_before or [0] * n), tuple(rest))
 
 
-def load_timetable() -> tuple[Section, "pd.DataFrame"]:
+def load_timetable() -> tuple[Section, pd.DataFrame]:  # noqa: F821
     import pandas as pd                      # only version 1 needs it
     return (Section.load(DATA / "section.json"),
             pd.read_csv(DATA / "timetable_daily.csv", dtype={"train": str}))

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rail co-pilot, live demo</title>
-<meta name="description" content="Who goes first when two trains want the same track? Try the simulator with invented trains.">
+<meta name="description" content="Who goes first when two trains want the same track? Try the simulator with the public timetable of South India.">
 <style>
 @font-face { font-family: "Anek"; src: url(FILES/static/anek-tamil-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
 * { margin: 0; box-sizing: border-box; }
@@ -33,7 +33,7 @@ iframe.on { opacity: 1; }
 const view = document.getElementById("view"), note = document.getElementById("now"), bar = document.querySelector("#line i");
 const worker = new Worker("FILES/worker.js", { type: "module" }), open = new Map(); let n = 0;
 window.ask = (method, path, query, body) => new Promise(done => { open.set(++n, done); worker.postMessage({ id: n, method, path, query, body }); });
-const PAGES = { "/": "FILES/simulator.html", "/monitor": "FILES/monitor.html", "/live": "FILES/live.html", "/agents": "FILES/agents.html" };
+const PAGES = { "/": "FILES/simulator.html", "/monitor": "FILES/monitor.html", "/live": "FILES/live.html", "/agents": "FILES/agents.html", "/story": "FILES/story.html" };
 window.go = (link, keep) => {
   const u = new URL(link, "http://demo"), page = PAGES[u.pathname]; if (!page) return;
   view.contentWindow.location.replace(new URL(page + u.search, document.baseURI).href);
@@ -42,11 +42,16 @@ window.go = (link, keep) => {
 const here = () => location.hash.startsWith("#/") ? location.hash.slice(1) : "/";
 addEventListener("popstate", () => go(here(), true));
 view.onload = () => { if (view.contentWindow.location.href !== "about:blank") { view.classList.add("on"); document.title = view.contentDocument.title; view.focus(); } };
+const useKey = async () => {                                  // a key saved by this visitor on this device
+  let k = null; for (const s of [localStorage, sessionStorage]) try { k ??= JSON.parse(s.getItem("rail-key")); } catch { /* storage is off */ }
+  const month = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 7);
+  if (k?.key) await ask("POST", "/api/key", "", JSON.stringify({ key: k.key, left: k.month === month ? k.left : null }));
+};
 const stop = text => { note.innerHTML = ""; note.append(text + " "); const a = document.createElement("a"); a.href = "https://github.com/saiadithya-k/rail-copilot"; a.textContent = "See pictures and a video instead"; note.append(a); };
 worker.onerror = () => stop("The demo could not start in this browser.");
 worker.onmessage = ({ data: m }) => {
   if (m.say) { note.textContent = m.say; bar.style.width = m.say.startsWith("Load") ? "70%" : "95%"; }
-  else if (m.ready) go(here(), true);
+  else if (m.ready) useKey().finally(() => go(here(), true));
   else if (m.failed) { console.error(m.failed); stop("The demo could not start. Check your connection and reload."); }
   else { open.get(m.id)?.(m); open.delete(m.id); }
 };

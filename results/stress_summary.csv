@@ -1,0 +1,41 @@
+case,method,change_pct,low,high,better_days,days,on_time_pct,violations,stuck_days
+Normal day,Index rule,-15.1,-16.3,-12.9,3.0,3.0,94.5,0,0
+Normal day,Neural agent,-25.9,-26.1,-25.8,3.0,3.0,95.3,0,0
+Normal day,Patient priority,0.0,0.0,0.0,0.0,3.0,93.2,0,0
+Normal day,Points card,-25.1,-28.3,-23.5,3.0,3.0,95.2,0,0
+Heavy freight (400 trains),Index rule,-16.5,-18.8,-13.6,3.0,3.0,93.7,0,0
+Heavy freight (400 trains),Neural agent,-28.9,-31.6,-26.7,3.0,3.0,94.7,0,0
+Heavy freight (400 trains),Patient priority,0.0,0.0,0.0,0.0,3.0,92.3,0,0
+Heavy freight (400 trains),Points card,-21.8,-25.3,-18.5,3.0,3.0,93.9,0,0
+Double the heavy freight (800),Index rule,-9.9,-17.3,-4.1,3.0,3.0,88.3,0,0
+Double the heavy freight (800),Neural agent,-12.9,-25.1,-4.0,3.0,3.0,89.2,0,0
+Double the heavy freight (800),Patient priority,0.0,0.0,0.0,0.0,3.0,86.7,0,0
+Double the heavy freight (800),Points card,-2.4,-7.1,4.3,2.0,3.0,88.4,0,0
+40 tracks fail,Index rule,-14.1,-19.2,-10.0,3.0,3.0,92.2,0,0
+40 tracks fail,Neural agent,-23.4,-30.7,-19.3,3.0,3.0,92.9,0,0
+40 tracks fail,Patient priority,0.0,0.0,0.0,0.0,3.0,90.8,0,0
+40 tracks fail,Points card,-21.0,-29.4,-15.5,3.0,3.0,92.5,0,0
+150 tracks fail,Index rule,-8.3,-10.6,-4.7,3.0,3.0,84.9,0,0
+150 tracks fail,Neural agent,-13.9,-16.7,-10.0,3.0,3.0,85.8,0,0
+150 tracks fail,Patient priority,0.0,0.0,0.0,0.0,3.0,83.6,0,0
+150 tracks fail,Points card,-12.5,-16.0,-9.1,3.0,3.0,85.3,0,0
+Delay data wrong by about 10 min,Index rule,-2.9,-4.5,0.0,2.0,3.0,92.9,0,0
+Delay data wrong by about 10 min,Neural agent,-16.4,-17.6,-15.0,3.0,3.0,93.9,0,0
+Delay data wrong by about 10 min,Patient priority,0.0,0.0,0.0,0.0,3.0,93.2,0,0
+Delay data wrong by about 10 min,Points card,-13.2,-15.6,-11.2,3.0,3.0,93.4,0,0
+Delay data wrong by about 30 min,Index rule,18.5,16.2,22.2,0.0,3.0,88.4,0,0
+Delay data wrong by about 30 min,Neural agent,4.2,2.5,6.1,0.0,3.0,90.5,0,0
+Delay data wrong by about 30 min,Patient priority,0.0,0.0,0.0,0.0,3.0,93.2,0,0
+Delay data wrong by about 30 min,Points card,11.3,8.3,15.2,0.0,3.0,88.9,0,0
+Half the delay data missing,Index rule,-13.4,-15.2,-11.1,3.0,3.0,94.4,0,0
+Half the delay data missing,Neural agent,-17.3,-19.2,-15.0,3.0,3.0,93.9,0,0
+Half the delay data missing,Patient priority,0.0,0.0,0.0,0.0,3.0,93.2,0,0
+Half the delay data missing,Points card,-16.5,-18.4,-14.2,3.0,3.0,94.2,0,0
+All delay data missing,Index rule,-6.1,-7.8,-3.0,3.0,3.0,93.8,0,0
+All delay data missing,Neural agent,-9.2,-11.0,-7.1,3.0,3.0,94.1,0,0
+All delay data missing,Patient priority,0.0,0.0,0.0,0.0,3.0,93.2,0,0
+All delay data missing,Points card,-6.6,-10.1,-2.3,3.0,3.0,94.1,0,0
+Several at once,Index rule,4.1,-1.5,11.4,1.0,3.0,82.0,0,0
+Several at once,Neural agent,13.3,-0.6,38.5,1.0,3.0,80.6,0,0
+Several at once,Patient priority,0.0,0.0,0.0,0.0,3.0,81.9,0,0
+Several at once,Points card,15.9,2.9,36.1,0.0,3.0,79.8,0,0

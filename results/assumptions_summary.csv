@@ -1,0 +1,41 @@
+case,method,change_pct,low,high,better_days,days,on_time_pct,violations,stuck_days
+As assumed,Index rule,-15.4,-17.6,-13.3,7.0,7.0,94.2,0,0
+As assumed,Neural agent,-27.1,-29.5,-24.8,7.0,7.0,95.4,0,0
+As assumed,Patient priority,0.0,0.0,0.0,0.0,7.0,93.2,0,0
+As assumed,Points card,-25.3,-28.3,-21.9,7.0,7.0,94.9,0,0
+Half as many late trains,Index rule,-15.5,-18.6,-12.6,7.0,7.0,94.8,0,0
+Half as many late trains,Neural agent,-28.4,-32.2,-24.8,7.0,7.0,95.9,0,0
+Half as many late trains,Patient priority,0.0,0.0,0.0,0.0,7.0,94.0,0,0
+Half as many late trains,Points card,-25.3,-29.2,-21.4,7.0,7.0,95.5,0,0
+Delays twice as long,Index rule,-11.0,-12.8,-9.0,7.0,7.0,91.7,0,0
+Delays twice as long,Neural agent,-22.6,-24.9,-19.9,7.0,7.0,93.3,0,0
+Delays twice as long,Patient priority,0.0,0.0,0.0,0.0,7.0,90.9,0,0
+Delays twice as long,Points card,-19.8,-22.3,-17.5,7.0,7.0,92.2,0,0
+All-India delays of 2024,Index rule,-9.9,-11.5,-8.4,7.0,7.0,91.6,0,0
+All-India delays of 2024,Neural agent,-19.5,-21.4,-17.7,7.0,7.0,93.0,0,0
+All-India delays of 2024,Patient priority,0.0,0.0,0.0,0.0,7.0,90.5,0,0
+All-India delays of 2024,Points card,-18.2,-20.2,-16.4,7.0,7.0,92.4,0,0
+No small losses on the way,Index rule,-22.0,-24.8,-19.5,7.0,7.0,97.2,0,0
+No small losses on the way,Neural agent,-33.5,-37.2,-30.0,7.0,7.0,97.8,0,0
+No small losses on the way,Patient priority,0.0,0.0,0.0,0.0,7.0,96.1,0,0
+No small losses on the way,Points card,-32.0,-36.0,-28.2,7.0,7.0,97.9,0,0
+Three times the small losses,Index rule,-7.3,-9.3,-5.7,7.0,7.0,84.5,0,0
+Three times the small losses,Neural agent,-20.0,-22.2,-18.4,7.0,7.0,87.6,0,0
+Three times the small losses,Patient priority,0.0,0.0,0.0,0.0,7.0,84.6,0,0
+Three times the small losses,Points card,-14.1,-16.3,-12.2,7.0,7.0,84.6,0,0
+No freight,Index rule,-10.3,-12.5,-8.4,7.0,7.0,94.7,0,0
+No freight,Neural agent,-24.1,-26.5,-21.8,7.0,7.0,95.9,0,0
+No freight,Patient priority,0.0,0.0,0.0,0.0,7.0,94.0,0,0
+No freight,Points card,-21.1,-23.5,-18.8,7.0,7.0,95.4,0,0
+Every train equally important,Index rule,-9.2,-10.3,-7.9,7.0,7.0,94.0,0,0
+Every train equally important,Neural agent,-23.8,-25.8,-21.9,7.0,7.0,95.9,0,0
+Every train equally important,Patient priority,0.0,0.0,0.0,0.0,7.0,93.2,0,0
+Every train equally important,Points card,-16.5,-18.5,-14.6,7.0,7.0,94.3,0,0
+Importance much steeper,Index rule,-22.1,-23.7,-20.3,7.0,7.0,93.9,0,0
+Importance much steeper,Neural agent,-24.2,-27.4,-20.8,7.0,7.0,93.0,0,0
+Importance much steeper,Patient priority,0.0,0.0,0.0,0.0,7.0,93.2,0,0
+Importance much steeper,Points card,-22.5,-25.2,-19.7,7.0,7.0,92.9,0,0
+One more line at every station,Index rule,-15.6,-18.8,-13.1,7.0,7.0,94.3,0,0
+One more line at every station,Neural agent,-27.2,-30.6,-24.0,7.0,7.0,95.7,0,0
+One more line at every station,Patient priority,0.0,0.0,0.0,0.0,7.0,93.6,0,0
+One more line at every station,Points card,-25.6,-29.3,-22.1,7.0,7.0,95.3,0,0

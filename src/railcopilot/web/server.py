@@ -6,6 +6,7 @@ simulation forward, stops when a choice in your area matters, and answers questi
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import secrets
@@ -27,7 +28,8 @@ from ..net.facts import compare, make_facts
 from ..net.policies import MARGIN, RULE, WEIGHTS, RLPolicy
 from ..net.region import REGION
 from ..net.sim import AWAY, DONE, RUN, WAIT, NetSim, play
-from ..net.world import DATA, WEATHER, Storm, make_day, world
+from ..net.world import DATA, Storm, make_day, world
+from .. import __version__ as VERSION
 from .names import BOARD, CITIES, SOUTH_CITIES, place, title
 
 HERE = Path(__file__).parent
@@ -52,6 +54,14 @@ def called(t):
     sv = t.service
     return title(t.name, sv["kind"], sv["a"], sv["b"], sv["from"], sv["to"]) if "a" in sv else "Freight train (simulated)"
 lock = threading.Lock()
+
+
+@app.get("/api/health")
+def api_health():
+    """Is the program ready, and which model and railway does it run?"""
+    ready = WEIGHTS.exists()
+    return {"status": "ok" if ready else "no trained agent", "version": VERSION, "region": REGION.key, "trains": len(world().services),
+            "model": hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()[:12] if ready else None}
 
 
 @lru_cache(maxsize=1)
@@ -151,7 +161,7 @@ class Room:
 
     # ---------- what the browser needs to draw ----------
     def frame(self):
-        sim, w = self.sim, world()
+        sim, _w = self.sim, world()
         rows, late = [], [0, 0, 0]
         for k, status in enumerate(sim.status):
             if status not in (WAIT, RUN):
@@ -171,7 +181,7 @@ class Room:
 
     def day_info(self):
         sim = self.sim
-        w, storm = world(), sim.day.storm
+        _w, storm = world(), sim.day.storm
         load = [0] * 96                                               # trains on the line, every 15 minutes
         for t in sim.day.trains:
             for q in range(max(0, t.due_dep[0] // 15), min(95, t.due_arr[-1] // 15) + 1):
@@ -230,6 +240,20 @@ def html(name: str) -> HTMLResponse:
         text = re.sub(r"<body(?: class=\"([\w ]+)\")?>", lambda m: f'<body class="{m[1] or ""} is-sample on-web">\n<p id="sample">Demo with invented trains. '
                       '<a href="https://github.com/saiadithya-k/rail-copilot" target="_blank" rel="noopener">See the full project</a></p>', text, count=1)
     return HTMLResponse(text)
+
+
+@app.get("/story")
+def story_page():
+    return html("story")
+
+
+@app.get("/api/story")
+def api_story():
+    """The guided demo: one decision from an unseen day with both futures, and the measured result."""
+    try:
+        return {name: json.loads((RESULTS / f"{file}.json").read_text(encoding="utf-8")) for name, file in (("story", "story"), ("results", "headline"))}
+    except OSError:
+        raise HTTPException(404, "Run scripts/make_story.py first") from None
 
 
 class Start(BaseModel):
@@ -383,7 +407,7 @@ def api_station(code: str):
 def api_live(k: int):
     """One train on this day: every station with booked, actual or expected time."""
     with lock:
-        w, sim = world(), get().sim
+        _w, sim = world(), get().sim
         if not 0 <= k < len(sim.day.trains):
             raise HTTPException(404, "Unknown train")
         t, i, m = sim.day.trains[k], sim.pos[k], sim.lateness(k)

@@ -51,7 +51,7 @@ class Section:
         path.write_text(json.dumps(asdict(self), indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: Path) -> "Section":
+    def load(cls, path: Path) -> Section:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls(
             name=raw["name"],

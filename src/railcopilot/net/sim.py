@@ -52,6 +52,9 @@ class NetSim:
         for k, t in enumerate(day.trains):
             heappush(self.heap, (t.entry - LOOKAHEAD, _ENTER_SOON, k))
             heappush(self.heap, (t.entry, _READY, k))
+        self.closed = day.closed
+        for r, (start, end) in day.closed.items():
+            heappush(self.heap, (end, _CLEAR, r))
         self.members = None
         self.over = False
 
@@ -97,6 +100,8 @@ class NetSim:
             return "train is not ready to leave yet"
         train, i = self.day.trains[k], self.pos[k]
         r = train.res[i]
+        if r in self.closed and self.closed[r][0] <= self.t < self.closed[r][1]:
+            return "track is closed"
         if self.busy[r] >= self.capacity[r]:
             return "track is occupied"
         if self.t < self.clear_at[r]:
@@ -300,7 +305,7 @@ class NetSim:
             heappush(self.heap, (max(self.t + 1, min(self.t + 5, self.ready[k])), _LOOK, d.res))
 
     # ---------- what-if copies ----------
-    def local_copy(self, res: int, horizon: int, forecast: bool = True, radius: float = 80) -> "NetSim":
+    def local_copy(self, res: int, horizon: int, forecast: bool = True, radius: float = 80) -> NetSim:
         """A small copy with only the trains near this track. Far trains cannot matter
         within the horizon, and leaving them out makes 'what if' runs many times faster."""
         w = self.day.world
@@ -349,6 +354,10 @@ class NetSim:
         for r, when in enumerate(self.clear_at):
             if when > self.t:
                 c.heap.append((when, _CLEAR, r))
+        c.closed = {r: x for r, x in self.closed.items() if not forecast or x[0] <= self.t}      # nobody can foresee a failure
+        for r, (start, end) in c.closed.items():
+            if end > self.t:
+                c.heap.append((end, _CLEAR, r))
         c.heap.sort()
         return c
 
@@ -390,6 +399,8 @@ def audit(sim: NetSim) -> list[str]:
         train = sim.day.trains[k]
         i = legs[k]
         legs[k] += 1
+        if r in sim.day.closed and sim.day.closed[r][0] <= enter < sim.day.closed[r][1]:
+            problems.append(f"{train.id} entered a closed track")
         track[r] += [(enter, 1), (leave + CLEARANCE if w.capacity[r] == 1 else leave, -1)]
         if i > 0:
             station[train.pools[i]].append((enter, -1))

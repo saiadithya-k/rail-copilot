@@ -16,8 +16,6 @@ import numpy as np
 import torch
 from torch import nn
 
-from .policies import priority
-from .scenario import make_day
 from .sim import LOOKAHEAD, MAX_HOLD, Sim
 
 MAX_OPTIONS = 8

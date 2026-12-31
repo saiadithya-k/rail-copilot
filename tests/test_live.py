@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from railcopilot.net.live import key, runs, snapshot
 from railcopilot.net.policies import RULE
-from railcopilot.net.sim import DONE, RUN, WAIT
+from railcopilot.net.sim import RUN, WAIT
 from railcopilot.net.world import world
 from railcopilot.web import now as live
 from railcopilot.web.feed import Feed, FeedError, minute, read_board
@@ -134,7 +134,9 @@ def test_the_next_hour(feed):
 
 def test_real_answer_for_a_very_late_train():
     """The first real answer, 31 December 2026 at 00:56: a train due at 03:20 and expected at 09:10. The app once ignored it."""
-    import os, subprocess, sys
+    import os
+    import subprocess
+    import sys
     if not (ROOT / "data/south/trains.json.gz").exists():
         pytest.skip("needs the five-state data")
     code = '''

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railcopilot"
-version = "3.0.0"
+version = "4.0.0"
 description = "Who goes first when two trains want the same track? A learned dispatcher for the railways of South India."
 requires-python = ">=3.10"
 # The control room needs only these. Training, experiments and version 1 are in "dev".
@@ -22,3 +22,9 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 300
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "I"]
+ignore = ["E731", "E741", "E702", "E402", "B905", "B008", "E701", "B023", "B007", "UP031", "I001", "B019"]

@@ -12,7 +12,7 @@ from math import ceil
 from ortools.sat.python import cp_model
 
 from .safety import CLEARANCE
-from .scenario import FOG_LIMIT, Day, Fog
+from .scenario import FOG_LIMIT, Day
 from .sim import RESTART
 
 

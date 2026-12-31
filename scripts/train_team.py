@@ -18,7 +18,7 @@ import torch
 
 from railcopilot.net.policies import LAYERS, MODEL, RLPolicy, features, option_costs, save_weights
 from railcopilot.net.sim import NetSim, results, run_day
-from railcopilot.net.team import HALF, N_VIEW, TEAM, Team, both, look, master_input, pack, save_team, score
+from railcopilot.net.team import HALF, N_VIEW, TEAM, Team, look, master_input, pack, save_team, score
 from railcopilot.net.world import make_day
 from railcopilot.net.zones import ZONES
 from railcopilot.rl import MAX_OPTIONS, Agent, pad

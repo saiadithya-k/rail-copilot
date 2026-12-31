@@ -1,0 +1,22 @@
+{
+ "south_agent.npz": {
+  "sha256": "79ea2c68fe3b56d30be65105899233d36bfcbe4638560ddb36c28a4afb1d672e",
+  "about": "The agent for five states. Started from the Tamil Nadu agent, one more round (results/south_training.log)"
+ },
+ "south_agent_more.npz": {
+  "sha256": "99e0da63c0d019a888123443ac7a335711814f922b38d269fbd731895b633838",
+  "about": "The same agent with the team's extra lessons. Used only as a comparison"
+ },
+ "south_team.npz": {
+  "sha256": "03b33c45e39cbf08100a7255ca088ca9745982ea18f1cb6096a74fa36b275aa0",
+  "about": "Master and four zone agents (scripts/train_team.py, pick_team.py)"
+ },
+ "tamilnadu_agent.npz": {
+  "sha256": "9d20ee7544766b1e2a8330aa4f30716522c437a43d031771a4c95ba1e45c096f",
+  "about": "Trained only on Tamil Nadu (results/tamilnadu_training.log)"
+ },
+ "south_index_rule.json": {
+  "sha256": "31a1108ecac635d3bc3a86748b5f7e94132acf8da3f939da96720ed8b36f1c6d",
+  "about": "Settings of the tuned index rule (results/index_rule_tuning.log)"
+ }
+}

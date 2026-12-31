@@ -4,7 +4,6 @@ Cyclone days were never used in training. Two rules are baselines: plain priorit
 patient priority, which may hold a train a few minutes for a more important one (4 in Tamil Nadu, 2 for five states).
 """
 import argparse
-import json
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -66,7 +65,7 @@ if __name__ == "__main__":
     if args.add:
         old = pd.read_csv(OUT / f"{REGION.key}_days.csv")
         table = pd.concat([old, table]).drop_duplicates(["seed", "weather", "traffic", "method"], keep="last")
-    order = ["FCFS", "Priority", BASE, "Look-ahead", "RL", "Co-pilot", *OTHERS]
+    order = ["FCFS", "Protect on-time trains", "Priority", BASE, "Look-ahead", "Index rule", "Points card", "RL", "Co-pilot", *OTHERS]
     table = table.sort_values("method", key=lambda c: c.map(order.index), kind="stable")
     table.to_csv(OUT / f"{REGION.key}_days.csv", index=False)
     out = []
@@ -81,7 +80,7 @@ if __name__ == "__main__":
             out.append({"weather": w, "traffic": t, "method": name, "weighted_delay": round(pair[name].mean()),
                         "vs_patient_pct": round(100 * diff.mean() / b, 1), "ci_low_pct": round(100 * low / b, 1),
                         "ci_high_pct": round(100 * high / b, 1), "days_better": int((diff < 0).sum()), "days": len(diff),
-                        "exit_weighted_delay": round(p.exit_weighted_delay.mean()),
+                        "exit_weighted_delay": "" if p.exit_weighted_delay.isna().any() else round(p.exit_weighted_delay.mean()),
                         "passenger_min": round(p.passenger_delay.mean(), 1), "freight_min": round(p.freight_delay.mean(), 1),
                         "on_time_pct": round(p.on_time_pct.mean(), 1), "violations": int(p.violations.sum())})
     out = pd.DataFrame(out)

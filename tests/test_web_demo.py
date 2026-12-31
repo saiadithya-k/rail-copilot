@@ -56,3 +56,60 @@ def test_real_timetable_is_not_inside(tmp_path):
     names = zipfile.ZipFile(next((tmp_path / "site").glob("*/app.zip"))).namelist()
     assert "data/sample/trains.json.gz" in names
     assert not [n for n in names if n.startswith(("data/south", "data/tamilnadu", "data/raw")) or ".env" in n]
+
+
+def test_real_delays_on_the_website():
+    """The visitor's key goes only to RailRadar, a wrong key gives a clear message, and the normal server refuses keys from pages."""
+    script = """
+import json, sys, types
+from datetime import datetime, timedelta
+sys.path.insert(0, "web_demo")
+import shim
+from railcopilot.web import feed, server
+from railcopilot.web.server import app
+from railcopilot.web import agents, now
+from railcopilot.net.live import runs
+from railcopilot.net.world import world
+feed.USAGE = __import__("pathlib").Path(sys.argv[1]) / "usage.json"
+ask = lambda m, p, b=None: shim.call(app, m, p, "", json.dumps(b or {}))
+assert ask("POST", "/api/key", {"key": "rg_test_key_1"})[0] == 404          # a computer keeps its key in .env
+server.ON_WEB = True
+seen = []
+class X:
+    status, responseText = 200, ""
+    @staticmethod
+    def new(): return X()
+    def open(self, method, url, wait): self.url = url
+    def setRequestHeader(self, name, value): seen.append((self.url, name, value))
+    def getResponseHeader(self, name): return "321"
+    def send(self):
+        if "bad" in seen[-1][2]: self.status = 401; return
+        code = self.url.split("/stations/")[1].split("/")[0]
+        minute, weekday, t = now.clock()
+        rows = []
+        for s, shift in runs(weekday, minute):
+            for c, a, d, stop in s["path"]:
+                if c == code and stop and minute <= d + shift <= minute + 200 and len(rows) < 20:
+                    when = t.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(minutes=d + shift + 12)
+                    rows.append({"train": {"number": s["id"]}, "stop": {"departure": f"{d % 1440 // 60:02}:{d % 60:02}"}, "live": {"type": "expected", "delayMinutes": 12, "expectedDepartureTime": when.isoformat()}})
+        self.responseText = json.dumps({"data": {"trains": rows}})
+sys.modules["js"] = types.SimpleNamespace(XMLHttpRequest=X)
+now.feed.open = feed.browser_open
+assert ask("POST", "/api/key", {"key": "x"})[0] == 422
+assert json.loads(ask("POST", "/api/key", {"key": "rg_bad_key_1"})[1])["has_key"]
+s, text = ask("POST", "/api/now/refresh/MAS")
+assert s == 502 and "did not accept" in text
+assert ask("POST", "/api/key", {"key": "rg_good_key_1", "left": 400})[0] == 200
+s, text = ask("POST", "/api/now/refresh/MAS")
+assert s == 200 and json.loads(text)["matched"] > 0, text
+assert json.loads(ask("GET", "/api/now")[1])["left"] == 316
+s, text = ask("POST", "/api/team/mode", {"ask": True})
+assert s == 200 and json.loads(text)["practice"] is False
+assert all(u.startswith("https://api.railradar.in/v1/stations/") and "key" not in u for u, _, _ in seen)
+assert not json.loads(ask("POST", "/api/key", {"key": ""})[1])["has_key"]
+"""
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        env = {k: v for k, v in os.environ.items() if not k.startswith("RAIL_API")}
+        run = subprocess.run([sys.executable, "-c", script, folder], cwd=ROOT, env={**env, "RAIL_REGION": "south"}, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr[-1500:]

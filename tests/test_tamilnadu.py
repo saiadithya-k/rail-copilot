@@ -5,8 +5,8 @@ import pytest
 
 from railcopilot.explain import Rules, check, template
 from railcopilot.net.facts import compare, make_facts
-from railcopilot.net.policies import RULE, CoPilot, RLPolicy, option_costs
-from railcopilot.net.sim import NetSim, audit, results, run_day
+from railcopilot.net.policies import RULE, RLPolicy, option_costs
+from railcopilot.net.sim import NetSim, audit, run_day
 from railcopilot.net.world import make_day, without_luck, world
 from railcopilot.policies import fcfs, priority
 from railcopilot.safety import UnsafeMove

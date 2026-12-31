@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import calendar
 import random
+import re
 import time
 from collections import Counter, deque
 
@@ -19,8 +20,8 @@ from pydantic import BaseModel
 
 from ..net.facts import compare
 from ..net.live import key, runs, snapshot
-from ..net.policies import RULE, option_costs
-from ..net.sim import DONE, RUN, WAIT
+from ..net.policies import option_costs
+from ..net.sim import RUN, WAIT
 from ..net.team import TEAM, Team, next_border
 from ..net.world import world
 from ..net.zones import DIVISION, ZONES, borders, divisions, zone_of
@@ -75,7 +76,7 @@ class Desk:
         if self.start is None or (self.done and (minute - self.start) % 1440 >= AGAIN):
             self.begin()
         stop = time.monotonic() + seconds
-        w = world()
+        world()
         while not self.done and time.monotonic() < stop:
             sim = self.sim
             d = sim.next_decision(self.start + AHEAD)
@@ -255,6 +256,26 @@ def api_mode(m: Mode):
             d.practice = False
             d.ask()
     return api_team()
+
+
+class Key(BaseModel):
+    key: str
+    left: int | None = None
+
+
+@router.post("/api/key")
+def api_key(k: Key):
+    """The website only. On a computer the key stays in the .env file, so no page can change it."""
+    global desk
+    if not S.ON_WEB or S.REGION.sample:
+        raise HTTPException(404, "Not found")
+    if k.key and not re.fullmatch(r"[\w.\-]{8,200}", k.key.strip()):
+        raise HTTPException(422, "That does not look like a RailRadar key.")
+    with live.lock:
+        live.feed.use(k.key, k.left)
+        live.known.clear()
+        desk = None                                # the team starts again, now with real delays (or practice)
+    return {"has_key": bool(live.feed.key), "left": live.feed.left()}
 
 
 class Order(BaseModel):

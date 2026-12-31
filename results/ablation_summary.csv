@@ -1,0 +1,12 @@
+case,method,change_pct,low,high,better_days,days,on_time_pct,violations,stuck_days
+ablation,Agent without congestion,-27.3,-29.4,-25.0,7.0,7.0,95.3,0,0
+ablation,Agent without importance,-26.6,-28.9,-24.2,7.0,7.0,96.1,0,0
+ablation,Agent without lateness,-11.2,-13.6,-8.7,7.0,7.0,93.8,0,0
+ablation,Agent without track time,-18.0,-20.1,-15.8,7.0,7.0,94.3,0,0
+ablation,Card without importance and track time,-4.0,-6.4,-1.3,6.0,7.0,90.7,0,0
+ablation,Card without lateness,-5.5,-7.9,-2.7,6.0,7.0,93.9,0,0
+ablation,Card without long delays,-25.4,-27.9,-22.5,7.0,7.0,95.3,0,0
+ablation,Card without the waiting penalty,-21.9,-26.1,-17.7,7.0,7.0,93.9,0,0
+ablation,Neural agent,-27.1,-29.5,-24.8,7.0,7.0,95.4,0,0
+ablation,Patient priority,0.0,0.0,0.0,0.0,7.0,93.2,0,0
+ablation,Points card,-25.3,-28.3,-21.9,7.0,7.0,94.9,0,0

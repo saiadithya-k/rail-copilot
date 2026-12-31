@@ -10,9 +10,9 @@ import heapq
 import json
 import random
 from bisect import bisect_left
-from dataclasses import dataclass, replace
-from functools import lru_cache
-from math import asin, ceil, cos, radians, sin, sqrt
+from dataclasses import dataclass, field, replace
+from functools import lru_cache, cache
+from math import asin, ceil, cos, exp, log, radians, sin, sqrt
 from pathlib import Path
 
 from ..scenario import SLOWNESS, WEIGHT
@@ -22,6 +22,20 @@ DATA = Path(__file__).resolve().parents[3] / "data" / REGION.key
 FREIGHT = dict(zip(("normal", "heavy"), REGION.freight))    # SIMULATED freight trains per day
 COAST = ((13.9, 79.3), (14.5, 79.5), (15.5, 79.8), (16.3, 80.5), (16.9, 81.6), (17.7, 82.7), (18.9, 83.9))   # latitude, longitude
 WEATHER = {"clear": (None, 0), "rain": (60, 70), "cyclone": (30, 130)}   # ASSUMED km/h limit, radius in km
+
+
+@dataclass
+class Assumptions:
+    """What we do not know about the real railway. The tests in scripts/robustness.py change these one at a time."""
+    local_late: tuple = (0.12, 8)        # share of local trains that join late, and by how many minutes on average
+    long_late: tuple = (0.40, 25)        # the same for long-distance trains
+    heavy_tail: tuple | None = None      # (median, mean): long-distance delays from a long-tailed curve instead
+    slips: float = 1.0                   # how often small losses on the way happen, 1 = normal
+    breakdown: float = 0.001             # chance of a 10 to 30 minute stop on each leg
+    closures: int = 0                    # tracks that fail during the day
+
+
+ASSUME = Assumptions()
 RESTART = 2    # ASSUMED minutes lost when a stopped train starts again
 EARLY = 5      # a train may run at most this many minutes early where it does not stop
 
@@ -69,11 +83,12 @@ class Storm:
 
 @dataclass(frozen=True)
 class NetDay:
-    world: "World"
+    world: World
     trains: tuple[NetTrain, ...]
     storm: Storm
     label: str = ""
     weekday: int = 0             # 0 = Monday
+    closed: dict = field(default_factory=dict)      # track -> (from, until): nothing may enter
 
 
 def dist(p, q) -> float:
@@ -127,7 +142,7 @@ class World:
         with gzip.open(DATA / "trains.json.gz", "rt", encoding="utf-8") as f:
             self.services = json.load(f)
 
-    @lru_cache(maxsize=None)
+    @cache
     def near(self, s: int, radius: float = 80) -> frozenset:
         return frozenset(i for i, p in enumerate(self.xy) if dist(self.xy[s], p) <= radius)
 
@@ -188,8 +203,8 @@ def build(w: World, id, name, cls, stops, delay, rng, service=None) -> NetTrain:
     dwell[0] = dwell[-1] = 0
     dwell = [min(x, 30) if 0 < i < n - 1 else 0 for i, x in enumerate(dwell)]
     # Hidden bad luck. Local trains stop every few km, so each stop adds less of it.
-    slip, linger = (0.06, 0.08) if cls == 4 else (0.15, 0.5)
-    extra = [int(rng.random() < slip) + (rng.randint(10, 30) if rng.random() < 0.001 else 0) for _ in legs]
+    slip, linger = (min(1, ASSUME.slips * x) for x in ((0.06, 0.08) if cls == 4 else (0.15, 0.5)))
+    extra = [int(rng.random() < slip) + (rng.randint(10, 30) if rng.random() < ASSUME.breakdown else 0) for _ in legs]
     slow = [rng.choice([1, 1, 2]) if d and rng.random() < linger else 0 for d in dwell]
     res = tuple(w.link[e][2] for e in legs)
     pools = (-1, *(w.pool(r, s) for r, s in zip(res, path[1:])))
@@ -223,7 +238,10 @@ def make_day(seed: int, weather: str = "clear", traffic: str = "normal", weekday
     def late(t, rng):
         """How late a train joins the network. Trains from far away are late more often."""
         local = t["cls"] == 4 and t["scope"].startswith("within")
-        often, mean = (0.12, 8) if local else (0.40, 25)
+        if ASSUME.heavy_tail and not local:
+            median, average = ASSUME.heavy_tail
+            return min(600, int(median * exp(rng.gauss(0, sqrt(2 * log(average / median))))))
+        often, mean = ASSUME.local_late if local else ASSUME.long_late
         if weather != "clear":
             often, mean = often * 1.3, mean * 1.3
         return min(240, int(rng.expovariate(1 / mean))) if rng.random() < often else rng.randint(0, 1 if local else 4)
@@ -255,7 +273,11 @@ def make_day(seed: int, weather: str = "clear", traffic: str = "normal", weekday
             stops.append((v, t, t))
         trains.append(build(w, f"F{made:03d}", "Freight (simulated)", 5, stops, 0, luck("run", made)))
     trains.sort(key=lambda x: (x.entry, x.id))
-    return NetDay(w, tuple(trains), storm, f"seed {seed}, {weather}, {traffic} freight", today)
+    rng, closed = luck("closures"), {}
+    for r in rng.sample(range(len(w.capacity)), ASSUME.closures):
+        start = rng.randint(240, 1080)
+        closed[r] = (start, start + rng.randint(60, 180))
+    return NetDay(w, tuple(trains), storm, f"seed {seed}, {weather}, {traffic} freight", today, closed)
 
 
 _CLEAN: dict = {}

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 import train_team as T
-from railcopilot.net.policies import LAYERS, MODEL, save_weights
+from railcopilot.net.policies import MODEL, save_weights
 from railcopilot.net.team import TEAM, save_team
 
 NEW = ("SWR", "SCOR")

@@ -1,0 +1,31 @@
+{
+ "trains_that_day": 3493,
+ "load_network_s": 0.12,
+ "peak_memory_mb": 152,
+ "python": "3.13.18",
+ "methods": {
+  "Patient priority": {
+   "choices": 20377,
+   "median_ms": 0.002,
+   "p99_ms": 0.005,
+   "whole_day_s": 6.4
+  },
+  "Points card": {
+   "choices": 20464,
+   "median_ms": 0.005,
+   "p99_ms": 0.015,
+   "whole_day_s": 6.1
+  },
+  "Neural agent": {
+   "choices": 20196,
+   "median_ms": 0.063,
+   "p99_ms": 0.188,
+   "whole_day_s": 8.6
+  },
+  "What-if check": {
+   "choices": 100,
+   "median_ms": 17.8,
+   "p99_ms": 183.3
+  }
+ }
+}

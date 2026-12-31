@@ -1,0 +1,19 @@
+{
+ "simulated_trains": 5843,
+ "punctual_pct": 91.2,
+ "average_delay_min": 5.8,
+ "average_delay_of_late_trains_min": 61.2,
+ "published": {
+  "Southern Railway, Mail and Express, 2025-26, % punctual": 91.3,
+  "Average Mail and Express delay, Jan-Jun 2018, minutes": {
+   "Southern": 26,
+   "South Western": 29,
+   "South Central": 20
+  }
+ },
+ "sources": [
+  "dtnext.in, Southern Railway 2025-26 performance",
+  "Answer to Lok Sabha starred question 112, 25 July 2018 (it does not define 'average delay')"
+ ],
+ "reading": "The share of late trains fits. The published average delay is larger than ours unless it covers late trains only, so long delays may be too rare here. scripts/robustness.py tests longer delays."
+}

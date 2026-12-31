@@ -57,7 +57,7 @@ class Sim:
         """The two end stations are the edge of our model, with unlimited space."""
         return 0 < station < self.last
 
-    def clone(self) -> "Sim":
+    def clone(self) -> Sim:
         """Copy for 'what if' runs. Used by the look-ahead method and the dashboard."""
         c = object.__new__(Sim)
         c.__dict__.update(self.__dict__)

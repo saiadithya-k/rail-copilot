@@ -21,3 +21,6 @@ _to_delete/
 site/
 data/live_check.txt
 data/lessons/
+data/real_delays.json
+railcopilot.log
+docs/career/

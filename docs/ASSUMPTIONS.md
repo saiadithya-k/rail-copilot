@@ -69,7 +69,15 @@ This is a study tool. It is not a signalling or safety system.
 ## The website
 
 The website runs in the visitor's own browser (`scripts/build_web_demo.py`), so there is no server to fall asleep. It has the five-state railway with the
-public 2026 timetable copies, which have no confirmed licence. Delays, freight and weather are simulated. It never uses RailRadar or a language model.
+public 2026 timetable copies, which have no confirmed licence. Delays, freight and weather are simulated. It uses RailRadar only with a key the visitor types in, and never a language model.
 
 `--region sample` builds the same site with 680 invented trains instead (`scripts/make_sample.py`): towns are real with approximate positions, and the stops
 between towns, track counts, train numbers, times and running days are made up. The agent was not tested formally on that railway.
+
+## Version 4: tested assumptions
+
+`scripts/robustness.py` changes these one at a time: how many trains are late and by how much, small losses on the way, freight, importance, and lines at stations. The results are in the
+[report](REPORT.md). One published figure was compared with the simulator (`scripts/check_realism.py`): 91.2% of simulated Mail and Express trains are punctual, against 91.3% reported by Southern Railway for 2025-26.
+Published average delays are not defined well enough to compare.
+
+On the website, a visitor may use their own RailRadar key. It stays in the browser and is sent only to RailRadar.

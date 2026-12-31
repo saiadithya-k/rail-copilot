@@ -138,12 +138,18 @@ dialog::backdrop { background: rgba(8, 26, 34, .45); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Public website: says what is real and what is simulated */
-#sample { position: fixed; z-index: 6; left: 190px; top: 14px; background: #16181a; color: #fff; padding: 6px 12px 4px; border-radius: 4px; font-size: 15px; font-weight: 500; max-width: min(500px, calc(100vw - 640px)); }
+#sample { position: fixed; z-index: 6; left: 17px; top: 100px; background: #16181a; color: #fff; padding: 6px 12px 4px; border-radius: 4px; font-size: 15px; font-weight: 500; max-width: min(500px, calc(100vw - 640px)); }
 #sample a { color: #ffcf0d; font-weight: 600; }
 .monitor #sample { position: static; max-width: none; border-radius: 0; text-align: center; background: #ffcf0d; color: #16181a; }
 .monitor #sample a { color: inherit; }
 @media (max-width: 820px) {
-  #sample { left: 136px; right: 10px; max-width: none; font-size: 14px; }
+  #sample { left: 10px; right: auto; top: 84px; max-width: calc(100vw - 20px); font-size: 14px; }
   .on-web #legend { bottom: calc(46vh + 108px); }
    .on-web #zoom { flex-wrap: nowrap; } .on-web #zoom #z-state, .on-web #zoom #z-area { display: none; }
 }
+
+/* The visitor's own key for real delays, website only */
+.keyform { margin-top: 12px; display: grid; gap: 7px; text-align: left; max-width: 460px; } .keyform > label:first-child { font-weight: 650; }
+.keyform .row { margin: 0; display: flex; gap: 8px; } .keyform input[type=password] { flex: 1; min-width: 0; padding: 9px 11px 8px; border: 1.5px solid var(--line); border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.keyform button { white-space: nowrap; } .keyform p { margin: 0; } #forget { background: none; border: 0; padding: 8px 0 0; color: var(--blue); cursor: pointer; }
+.on-web #area-note { top: 142px; }

@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 
-import pytest
 
 os.environ.setdefault("RAIL_REGION", "tamilnadu")      # the statewide tests check known Tamil Nadu trains
 READY = (Path(__file__).resolve().parents[1] / "data" / "tamilnadu" / "trains.json.gz").exists()

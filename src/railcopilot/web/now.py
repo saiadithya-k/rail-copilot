@@ -92,7 +92,7 @@ def api_now():
 def match(code: str, rows: list[dict]) -> int:
     """Join a station's real report to our trains, by number and booked time at that station."""
     w, (now, weekday, t0) = world(), clock()
-    s, today, by = w.code[code], day_key(t0), {}
+    _s, today, by = w.code[code], day_key(t0), {}
     for t, shift in runs(weekday, now, VERY_LATE):
         for c, arr, dep, _ in t["path"]:
             if c == code:

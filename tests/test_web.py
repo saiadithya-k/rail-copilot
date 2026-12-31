@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from fastapi.testclient import TestClient
 
-from railcopilot.web.names import BOARD, CITIES, SOUTH_CITIES, CITIES, title
+from railcopilot.web.names import BOARD, SOUTH_CITIES, CITIES, title
 from railcopilot.web.server import app
 
 web = TestClient(app)
